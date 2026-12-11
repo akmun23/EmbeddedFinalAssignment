@@ -2,7 +2,7 @@
 """Regenerate the selected training mixture from the original export and raw captures.
 
 Use prepareTrainingMixture.py instead to install the immutable, checksum-verified
-release. This reconstruction never overwrites that release or reads TestData.
+release. This reconstruction never overwrites that release.
 The release selection table fixes the original split, generated IDs and weights.
 """
 import argparse

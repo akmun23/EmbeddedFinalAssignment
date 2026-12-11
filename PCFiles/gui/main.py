@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IMU Gesture Analyzer — FPGA capture and synchronized recording replay."""
+"""IMU Gesture Analyzer: FPGA capture and synchronized recording replay."""
 import argparse
 from functools import partial
 import os
@@ -80,7 +80,7 @@ def group(title, layout):
 
 def prediction_display(raw, confirmed, use_confirmed):
     if raw == UNKNOWN:
-        return "—", UNKNOWN, False
+        return "n/a", UNKNOWN, False
     if use_confirmed and confirmed == UNKNOWN:
         return CLASSES[raw].title() + " ·", raw, True
     value = confirmed if use_confirmed else raw
@@ -258,7 +258,7 @@ class MainWindow(Q.QMainWindow):
             w = label("■ " + c.title())
             w.setStyleSheet(f"color: {color};")
             legend.addWidget(w)
-        legend.addWidget(label("· / faded: Pending    —: No prediction", True))
+        legend.addWidget(label("· / faded: Pending    n/a: No prediction", True))
         legend.addStretch()
         timeline_layout.addLayout(legend)
         layout.addWidget(group("Classification", timeline_layout))
@@ -613,8 +613,8 @@ class MainWindow(Q.QMainWindow):
         n, m = self.ref_net.currentIndex(), self.ref_mode.currentIndex()
         name, _, _ = prediction_display(int(r.predictions[index,n,m]), int(self.confirmed[index,n,m]), self.prediction_view.currentIndex() == 0)
         self.detail_title.setText(f"{name}  ·  {t:.2f} s")
-        self.window_info.setText(f"Window {index-HISTORY}–{index}")
-        self.window_info.setToolTip(f"147 samples · {t-HISTORY/r.rate:.3f}–{t:.3f} s")
+        self.window_info.setText(f"Window {index-HISTORY} to {index}")
+        self.window_info.setToolTip(f"147 samples · {t-HISTORY/r.rate:.3f} to {t:.3f} s")
         if row >= 0:
             _, _, confirmed_at = self.events[row]
             self.window_info.setToolTip(self.window_info.toolTip()+f"\nConfirmed at {r.times[confirmed_at]:.3f} s, {confirmed_at-index} windows later; dated back to the start of the run")

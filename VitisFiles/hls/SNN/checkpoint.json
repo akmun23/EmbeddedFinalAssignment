@@ -20,11 +20,6 @@
     "FIR",
     "IIR"
   ],
-  "test_accuracy": {
-    "unfiltered": 0.948,
-    "FIR": 0.958,
-    "IIR": 0.952
-  },
   "vectors": 1500,
   "validation_accuracy": 0.9866220735785953,
   "training_settings": {

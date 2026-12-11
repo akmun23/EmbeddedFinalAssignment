@@ -1,0 +1,2692 @@
+network,mode,recording_id,expected,prediction
+GeoCNN,unfiltered,idle/idle_20261208_083822_911707,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_083930_247217,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_083951_127427,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085158_051719,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085205_011991,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085218_915625,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085225_859518,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085300_612003,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085307_555819,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085349_267985,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085403_172236,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085437_924405,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085451_828426,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085526_596696,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085622_196561,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085649_988779,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085703_908382,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085806_468952,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085813_413179,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085841_220606,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085848_180520,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085855_125158,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085909_028727,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_085922_932821,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090046_340738,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090107_206037,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090121_093367,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090141_957587,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090202_805271,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090209_765111,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090223_669270,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090230_613422,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090258_421305,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090305_381317,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090326_229368,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090333_189271,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090340_133415,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090354_037151,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090414_900614,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090435_733552,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090503_540935,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090510_501174,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090531_364997,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090538_293109,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090626_964775,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090701_717251,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090736_485206,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090743_429450,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090750_389045,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090757_349797,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090825_141415,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090832_101544,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090839_045482,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090845_988967,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090859_893851,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090906_853519,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_090941_605729,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_091002_454225,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_091009_414400,idle,idle
+GeoCNN,unfiltered,idle/idle_20261208_101908_544311,idle,idle
+GeoCNN,unfiltered,square/square_20261208_091559_494628,square,square
+GeoCNN,unfiltered,square/square_20261208_091613_399339,square,square
+GeoCNN,unfiltered,square/square_20261208_091627_287114,square,square
+GeoCNN,unfiltered,square/square_20261208_091655_111296,square,square
+GeoCNN,unfiltered,square/square_20261208_091750_711443,square,square
+GeoCNN,unfiltered,square/square_20261208_091804_630668,square,square
+GeoCNN,unfiltered,square/square_20261208_091825_478931,square,square
+GeoCNN,unfiltered,square/square_20261208_091832_422932,square,square
+GeoCNN,unfiltered,square/square_20261208_091911_799638,square,square
+GeoCNN,unfiltered,square/square_20261208_091932_664148,square,square
+GeoCNN,unfiltered,square/square_20261208_091953_512188,square,square
+GeoCNN,unfiltered,square/square_20261208_092007_432320,square,square
+GeoCNN,unfiltered,square/square_20261208_092021_336343,square,square
+GeoCNN,unfiltered,square/square_20261208_092410_180692,square,square
+GeoCNN,unfiltered,square/square_20261208_092417_156649,square,square
+GeoCNN,unfiltered,square/square_20261208_092939_527455,square,square
+GeoCNN,unfiltered,square/square_20261208_093000_440305,square,square
+GeoCNN,unfiltered,square/square_20261208_093014_376107,square,square
+GeoCNN,unfiltered,square/square_20261208_093042_263936,square,square
+GeoCNN,unfiltered,square/square_20261208_093117_111498,square,square
+GeoCNN,unfiltered,square/square_20261208_093144_997621,square,square
+GeoCNN,unfiltered,square/square_20261208_093158_934077,square,square
+GeoCNN,unfiltered,square/square_20261208_093205_912060,square,square
+GeoCNN,unfiltered,square/square_20261208_093240_757930,square,square
+GeoCNN,unfiltered,square/square_20261208_093247_733963,square,square
+GeoCNN,unfiltered,square/square_20261208_093254_711518,square,square
+GeoCNN,unfiltered,square/square_20261208_095242_113755,square,square
+GeoCNN,unfiltered,square/square_20261208_095316_912736,square,square
+GeoCNN,unfiltered,square/square_20261208_095351_729214,square,square
+GeoCNN,unfiltered,square/square_20261208_095358_689328,square,square
+GeoCNN,unfiltered,square/square_20261208_095405_649583,square,square
+GeoCNN,unfiltered,square/square_20261208_095412_610032,square,square
+GeoCNN,unfiltered,square/square_20261208_095433_506079,square,square
+GeoCNN,unfiltered,square/square_20261208_095447_425038,square,square
+GeoCNN,unfiltered,square/square_20261208_095529_186255,square,square
+GeoCNN,unfiltered,square/square_20261208_095624_882454,square,square
+GeoCNN,unfiltered,square/square_20261208_095652_722594,square,square
+GeoCNN,unfiltered,square/square_20261208_095659_697778,square,square
+GeoCNN,unfiltered,square/square_20261208_095734_498187,square,square
+GeoCNN,unfiltered,square/square_20261208_095741_458472,square,square
+GeoCNN,unfiltered,square/square_20261208_095816_274631,square,square
+GeoCNN,unfiltered,square/square_20261208_095844_114812,square,square
+GeoCNN,unfiltered,square/square_20261208_095851_075311,square,square
+GeoCNN,unfiltered,square/square_20261208_100035_491236,square,square
+GeoCNN,unfiltered,square/square_20261208_100056_387905,square,square
+GeoCNN,unfiltered,square/square_20261208_100103_347206,square,square
+GeoCNN,unfiltered,square/square_20261208_100110_291558,square,square
+GeoCNN,unfiltered,square/square_20261208_100117_267508,square,square
+GeoCNN,unfiltered,square/square_20261208_100131_187141,square,square
+GeoCNN,unfiltered,square/square_20261208_100138_147230,square,square
+GeoCNN,unfiltered,square/square_20261208_100322_579554,square,square
+GeoCNN,unfiltered,square/square_20261208_100432_195714,square,square
+GeoCNN,unfiltered,square/square_20261208_100446_115642,square,square
+GeoCNN,unfiltered,square/square_20261208_100453_075574,square,square
+GeoCNN,unfiltered,square/square_20261208_100506_995411,square,square
+GeoCNN,unfiltered,square/square_20261208_100534_835745,square,square
+GeoCNN,unfiltered,square/square_20261208_100555_715598,square,square
+GeoCNN,unfiltered,square/square_20261208_100609_651734,square,square
+GeoCNN,unfiltered,square/square_20261208_100651_427773,square,square
+GeoCNN,unfiltered,square/square_20261208_100712_307658,square,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_101928_128372,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_101942_063740,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_101956_016977,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102030_847583,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102126_576593,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102215_360543,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,square
+GeoCNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102257_169039,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102325_040704,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102352_912534,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102406_848419,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102413_824898,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102448_656642,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102502_592875,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102516_528768,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102523_504858,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102530_464916,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102551_360593,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102612_273182,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102647_120644,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_102701_056498,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_105707_660300,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_105735_499581,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_105831_164174,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_105852_044619,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_105905_980079,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_105933_804193,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110001_644549,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110029_484230,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110057_308455,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110132_108469,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110139_068645,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110159_933059,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110234_732921,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110255_611912,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110337_357528,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110344_333616,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110358_237614,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110412_173367,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110426_077168,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110500_877452,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110521_756697,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110528_717188,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110542_621407,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110603_501727,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110645_261699,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110737_285954,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110744_327027,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110840_647544,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110847_703554,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110901_766873,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110922_887104,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_110929_941420,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_111012_182966,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_111115_542479,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_111122_581457,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_111129_638426,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_111157_798362,triangle,triangle
+GeoCNN,unfiltered,triangle/triangle_20261208_111211_878792,triangle,triangle
+GeoCNN,unfiltered,circle/circle_20261208_111540_375221,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111547_414072,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111554_454491,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111601_510760,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111629_669918,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111636_710991,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111650_806487,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111733_046264,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111747_110390,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111808_230405,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111815_286521,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111822_325111,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111857_526166,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111939_766641,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_111953_861871,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112014_981554,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112029_062461,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112036_102180,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112043_142286,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112118_342568,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112125_398188,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112139_462211,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_112146_517989,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113109_166739,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113137_022765,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113150_958541,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113211_870692,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113218_831261,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113321_534744,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113328_510889,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113335_486760,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113356_398973,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113459_103105,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113513_039498,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113608_767233,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113622_703150,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113629_679590,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113704_511404,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113711_487165,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113753_295601,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113821_167929,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113835_103830,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113849_040114,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_113930_847872,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114012_655837,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114033_568023,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114047_502728,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114108_416268,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114136_287682,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114143_247953,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114157_183948,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114204_160237,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114218_096122,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114225_072200,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114232_048031,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114239_008638,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114259_904321,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114306_880739,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114320_816285,circle,circle
+GeoCNN,unfiltered,circle/circle_20261208_114327_776591,circle,circle
+GeoCNN,unfiltered,stroke/stroke_20261208_101032_068000,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101045_988220,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101059_923862,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101113_844185,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101127_764587,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101141_684404,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101223_460291,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101251_300756,stroke,square
+GeoCNN,unfiltered,stroke/stroke_20261208_101258_276364,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101319_155532,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101333_076169,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101340_036168,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101347_012167,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101353_956831,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_101449_652599,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_103959_044959,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104006_005365,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104040_806779,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104047_765875,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104157_366854,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104204_310600,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104211_285830,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104225_191468,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104253_030762,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104341_736111,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104348_711406,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104355_671382,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104451_335918,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104505_255945,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104519_175929,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104533_095962,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104600_936928,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104607_880498,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104614_856511,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104621_816736,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104649_640696,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104656_600616,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104724_456946,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104731_401571,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104745_321011,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104752_280646,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104806_201797,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104834_025179,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104847_945323,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104908_825997,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104922_745566,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104950_569665,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_104957_545706,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105100_169644,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105114_089025,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105121_050920,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105141_930513,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105148_890570,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105223_690541,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105258_474677,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105340_234773,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105401_098925,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105421_979052,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105428_954963,stroke,stroke
+GeoCNN,FIR,idle/idle_20261208_083822_911707,idle,idle
+GeoCNN,FIR,idle/idle_20261208_083930_247217,idle,idle
+GeoCNN,FIR,idle/idle_20261208_083951_127427,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085158_051719,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085205_011991,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085218_915625,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085225_859518,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085300_612003,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085307_555819,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085349_267985,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085403_172236,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085437_924405,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085451_828426,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085526_596696,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085622_196561,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085649_988779,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085703_908382,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085806_468952,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085813_413179,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085841_220606,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085848_180520,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085855_125158,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085909_028727,idle,idle
+GeoCNN,FIR,idle/idle_20261208_085922_932821,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090046_340738,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090107_206037,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090121_093367,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090141_957587,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090202_805271,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090209_765111,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090223_669270,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090230_613422,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090258_421305,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090305_381317,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090326_229368,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090333_189271,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090340_133415,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090354_037151,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090414_900614,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090435_733552,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090503_540935,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090510_501174,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090531_364997,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090538_293109,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090626_964775,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090701_717251,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090736_485206,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090743_429450,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090750_389045,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090757_349797,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090825_141415,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090832_101544,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090839_045482,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090845_988967,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090859_893851,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090906_853519,idle,idle
+GeoCNN,FIR,idle/idle_20261208_090941_605729,idle,idle
+GeoCNN,FIR,idle/idle_20261208_091002_454225,idle,idle
+GeoCNN,FIR,idle/idle_20261208_091009_414400,idle,idle
+GeoCNN,FIR,idle/idle_20261208_101908_544311,idle,idle
+GeoCNN,FIR,square/square_20261208_091559_494628,square,square
+GeoCNN,FIR,square/square_20261208_091613_399339,square,square
+GeoCNN,FIR,square/square_20261208_091627_287114,square,square
+GeoCNN,FIR,square/square_20261208_091655_111296,square,square
+GeoCNN,FIR,square/square_20261208_091750_711443,square,square
+GeoCNN,FIR,square/square_20261208_091804_630668,square,square
+GeoCNN,FIR,square/square_20261208_091825_478931,square,square
+GeoCNN,FIR,square/square_20261208_091832_422932,square,square
+GeoCNN,FIR,square/square_20261208_091911_799638,square,square
+GeoCNN,FIR,square/square_20261208_091932_664148,square,square
+GeoCNN,FIR,square/square_20261208_091953_512188,square,square
+GeoCNN,FIR,square/square_20261208_092007_432320,square,square
+GeoCNN,FIR,square/square_20261208_092021_336343,square,square
+GeoCNN,FIR,square/square_20261208_092410_180692,square,square
+GeoCNN,FIR,square/square_20261208_092417_156649,square,square
+GeoCNN,FIR,square/square_20261208_092939_527455,square,square
+GeoCNN,FIR,square/square_20261208_093000_440305,square,square
+GeoCNN,FIR,square/square_20261208_093014_376107,square,square
+GeoCNN,FIR,square/square_20261208_093042_263936,square,square
+GeoCNN,FIR,square/square_20261208_093117_111498,square,square
+GeoCNN,FIR,square/square_20261208_093144_997621,square,square
+GeoCNN,FIR,square/square_20261208_093158_934077,square,square
+GeoCNN,FIR,square/square_20261208_093205_912060,square,square
+GeoCNN,FIR,square/square_20261208_093240_757930,square,square
+GeoCNN,FIR,square/square_20261208_093247_733963,square,square
+GeoCNN,FIR,square/square_20261208_093254_711518,square,square
+GeoCNN,FIR,square/square_20261208_095242_113755,square,square
+GeoCNN,FIR,square/square_20261208_095316_912736,square,square
+GeoCNN,FIR,square/square_20261208_095351_729214,square,square
+GeoCNN,FIR,square/square_20261208_095358_689328,square,square
+GeoCNN,FIR,square/square_20261208_095405_649583,square,square
+GeoCNN,FIR,square/square_20261208_095412_610032,square,square
+GeoCNN,FIR,square/square_20261208_095433_506079,square,square
+GeoCNN,FIR,square/square_20261208_095447_425038,square,square
+GeoCNN,FIR,square/square_20261208_095529_186255,square,square
+GeoCNN,FIR,square/square_20261208_095624_882454,square,square
+GeoCNN,FIR,square/square_20261208_095652_722594,square,square
+GeoCNN,FIR,square/square_20261208_095659_697778,square,square
+GeoCNN,FIR,square/square_20261208_095734_498187,square,square
+GeoCNN,FIR,square/square_20261208_095741_458472,square,square
+GeoCNN,FIR,square/square_20261208_095816_274631,square,square
+GeoCNN,FIR,square/square_20261208_095844_114812,square,square
+GeoCNN,FIR,square/square_20261208_095851_075311,square,square
+GeoCNN,FIR,square/square_20261208_100035_491236,square,square
+GeoCNN,FIR,square/square_20261208_100056_387905,square,square
+GeoCNN,FIR,square/square_20261208_100103_347206,square,square
+GeoCNN,FIR,square/square_20261208_100110_291558,square,square
+GeoCNN,FIR,square/square_20261208_100117_267508,square,square
+GeoCNN,FIR,square/square_20261208_100131_187141,square,square
+GeoCNN,FIR,square/square_20261208_100138_147230,square,square
+GeoCNN,FIR,square/square_20261208_100322_579554,square,square
+GeoCNN,FIR,square/square_20261208_100432_195714,square,square
+GeoCNN,FIR,square/square_20261208_100446_115642,square,square
+GeoCNN,FIR,square/square_20261208_100453_075574,square,square
+GeoCNN,FIR,square/square_20261208_100506_995411,square,square
+GeoCNN,FIR,square/square_20261208_100534_835745,square,square
+GeoCNN,FIR,square/square_20261208_100555_715598,square,square
+GeoCNN,FIR,square/square_20261208_100609_651734,square,square
+GeoCNN,FIR,square/square_20261208_100651_427773,square,square
+GeoCNN,FIR,square/square_20261208_100712_307658,square,square
+GeoCNN,FIR,triangle/triangle_20261208_101928_128372,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_101942_063740,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_101956_016977,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102030_847583,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102126_576593,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102215_360543,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102229_296703,triangle,square
+GeoCNN,FIR,triangle/triangle_20261208_102250_192880,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102257_169039,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102325_040704,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102406_848419,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102413_824898,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102448_656642,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102502_592875,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102516_528768,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102523_504858,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102530_464916,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102551_360593,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102612_273182,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102647_120644,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_102701_056498,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_105707_660300,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_105735_499581,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_105831_164174,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_105852_044619,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_105905_980079,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_105933_804193,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110001_644549,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110029_484230,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110057_308455,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110132_108469,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110139_068645,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110159_933059,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110234_732921,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110255_611912,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110337_357528,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110344_333616,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110358_237614,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110412_173367,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110426_077168,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110521_756697,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110528_717188,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110542_621407,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110603_501727,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110645_261699,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110737_285954,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110744_327027,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110840_647544,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110847_703554,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110901_766873,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110922_887104,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_110929_941420,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_111012_182966,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_111115_542479,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_111122_581457,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_111129_638426,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_111157_798362,triangle,triangle
+GeoCNN,FIR,triangle/triangle_20261208_111211_878792,triangle,triangle
+GeoCNN,FIR,circle/circle_20261208_111540_375221,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111547_414072,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111554_454491,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111601_510760,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111629_669918,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111636_710991,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111650_806487,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111733_046264,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111747_110390,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111808_230405,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111815_286521,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111822_325111,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111857_526166,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111939_766641,circle,circle
+GeoCNN,FIR,circle/circle_20261208_111953_861871,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112014_981554,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112029_062461,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112036_102180,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112043_142286,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112118_342568,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112125_398188,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112139_462211,circle,circle
+GeoCNN,FIR,circle/circle_20261208_112146_517989,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113109_166739,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113137_022765,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113150_958541,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113211_870692,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113218_831261,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113321_534744,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113328_510889,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113335_486760,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113356_398973,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113459_103105,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113513_039498,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113608_767233,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113622_703150,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113629_679590,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113704_511404,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113711_487165,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113753_295601,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113821_167929,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113835_103830,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113849_040114,circle,circle
+GeoCNN,FIR,circle/circle_20261208_113930_847872,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114012_655837,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114033_568023,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114047_502728,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114108_416268,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114136_287682,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114143_247953,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114157_183948,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114204_160237,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114218_096122,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114225_072200,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114232_048031,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114239_008638,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114259_904321,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114306_880739,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114320_816285,circle,circle
+GeoCNN,FIR,circle/circle_20261208_114327_776591,circle,circle
+GeoCNN,FIR,stroke/stroke_20261208_101032_068000,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101045_988220,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101059_923862,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101113_844185,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101127_764587,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101141_684404,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101223_460291,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101251_300756,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101258_276364,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101319_155532,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101333_076169,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101340_036168,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101347_012167,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101353_956831,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_101449_652599,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_103959_044959,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104006_005365,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104040_806779,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104047_765875,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104157_366854,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104204_310600,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104211_285830,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104225_191468,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104253_030762,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104341_736111,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104348_711406,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104355_671382,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104451_335918,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104505_255945,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104519_175929,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104533_095962,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104600_936928,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104607_880498,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104614_856511,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104621_816736,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104649_640696,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104656_600616,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104724_456946,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104731_401571,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104745_321011,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104752_280646,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104806_201797,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104834_025179,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104847_945323,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104908_825997,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104922_745566,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104950_569665,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_104957_545706,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105100_169644,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105114_089025,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105121_050920,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105141_930513,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105148_890570,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105223_690541,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105258_474677,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105340_234773,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105401_098925,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105421_979052,stroke,stroke
+GeoCNN,FIR,stroke/stroke_20261208_105428_954963,stroke,stroke
+GeoCNN,IIR,idle/idle_20261208_083822_911707,idle,idle
+GeoCNN,IIR,idle/idle_20261208_083930_247217,idle,idle
+GeoCNN,IIR,idle/idle_20261208_083951_127427,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085158_051719,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085205_011991,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085218_915625,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085225_859518,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085300_612003,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085307_555819,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085349_267985,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085403_172236,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085437_924405,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085451_828426,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085526_596696,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085622_196561,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085649_988779,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085703_908382,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085806_468952,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085813_413179,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085841_220606,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085848_180520,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085855_125158,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085909_028727,idle,idle
+GeoCNN,IIR,idle/idle_20261208_085922_932821,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090046_340738,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090107_206037,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090121_093367,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090141_957587,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090202_805271,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090209_765111,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090223_669270,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090230_613422,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090258_421305,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090305_381317,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090326_229368,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090333_189271,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090340_133415,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090354_037151,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090414_900614,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090435_733552,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090503_540935,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090510_501174,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090531_364997,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090538_293109,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090626_964775,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090701_717251,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090736_485206,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090743_429450,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090750_389045,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090757_349797,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090825_141415,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090832_101544,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090839_045482,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090845_988967,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090859_893851,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090906_853519,idle,idle
+GeoCNN,IIR,idle/idle_20261208_090941_605729,idle,idle
+GeoCNN,IIR,idle/idle_20261208_091002_454225,idle,idle
+GeoCNN,IIR,idle/idle_20261208_091009_414400,idle,idle
+GeoCNN,IIR,idle/idle_20261208_101908_544311,idle,idle
+GeoCNN,IIR,square/square_20261208_091559_494628,square,square
+GeoCNN,IIR,square/square_20261208_091613_399339,square,square
+GeoCNN,IIR,square/square_20261208_091627_287114,square,square
+GeoCNN,IIR,square/square_20261208_091655_111296,square,square
+GeoCNN,IIR,square/square_20261208_091750_711443,square,square
+GeoCNN,IIR,square/square_20261208_091804_630668,square,square
+GeoCNN,IIR,square/square_20261208_091825_478931,square,square
+GeoCNN,IIR,square/square_20261208_091832_422932,square,square
+GeoCNN,IIR,square/square_20261208_091911_799638,square,square
+GeoCNN,IIR,square/square_20261208_091932_664148,square,square
+GeoCNN,IIR,square/square_20261208_091953_512188,square,square
+GeoCNN,IIR,square/square_20261208_092007_432320,square,square
+GeoCNN,IIR,square/square_20261208_092021_336343,square,square
+GeoCNN,IIR,square/square_20261208_092410_180692,square,square
+GeoCNN,IIR,square/square_20261208_092417_156649,square,square
+GeoCNN,IIR,square/square_20261208_092939_527455,square,square
+GeoCNN,IIR,square/square_20261208_093000_440305,square,square
+GeoCNN,IIR,square/square_20261208_093014_376107,square,square
+GeoCNN,IIR,square/square_20261208_093042_263936,square,square
+GeoCNN,IIR,square/square_20261208_093117_111498,square,square
+GeoCNN,IIR,square/square_20261208_093144_997621,square,square
+GeoCNN,IIR,square/square_20261208_093158_934077,square,square
+GeoCNN,IIR,square/square_20261208_093205_912060,square,square
+GeoCNN,IIR,square/square_20261208_093240_757930,square,square
+GeoCNN,IIR,square/square_20261208_093247_733963,square,square
+GeoCNN,IIR,square/square_20261208_093254_711518,square,square
+GeoCNN,IIR,square/square_20261208_095242_113755,square,square
+GeoCNN,IIR,square/square_20261208_095316_912736,square,square
+GeoCNN,IIR,square/square_20261208_095351_729214,square,square
+GeoCNN,IIR,square/square_20261208_095358_689328,square,square
+GeoCNN,IIR,square/square_20261208_095405_649583,square,square
+GeoCNN,IIR,square/square_20261208_095412_610032,square,square
+GeoCNN,IIR,square/square_20261208_095433_506079,square,square
+GeoCNN,IIR,square/square_20261208_095447_425038,square,square
+GeoCNN,IIR,square/square_20261208_095529_186255,square,square
+GeoCNN,IIR,square/square_20261208_095624_882454,square,square
+GeoCNN,IIR,square/square_20261208_095652_722594,square,square
+GeoCNN,IIR,square/square_20261208_095659_697778,square,square
+GeoCNN,IIR,square/square_20261208_095734_498187,square,square
+GeoCNN,IIR,square/square_20261208_095741_458472,square,square
+GeoCNN,IIR,square/square_20261208_095816_274631,square,square
+GeoCNN,IIR,square/square_20261208_095844_114812,square,square
+GeoCNN,IIR,square/square_20261208_095851_075311,square,square
+GeoCNN,IIR,square/square_20261208_100035_491236,square,square
+GeoCNN,IIR,square/square_20261208_100056_387905,square,square
+GeoCNN,IIR,square/square_20261208_100103_347206,square,square
+GeoCNN,IIR,square/square_20261208_100110_291558,square,square
+GeoCNN,IIR,square/square_20261208_100117_267508,square,square
+GeoCNN,IIR,square/square_20261208_100131_187141,square,square
+GeoCNN,IIR,square/square_20261208_100138_147230,square,square
+GeoCNN,IIR,square/square_20261208_100322_579554,square,square
+GeoCNN,IIR,square/square_20261208_100432_195714,square,square
+GeoCNN,IIR,square/square_20261208_100446_115642,square,square
+GeoCNN,IIR,square/square_20261208_100453_075574,square,square
+GeoCNN,IIR,square/square_20261208_100506_995411,square,square
+GeoCNN,IIR,square/square_20261208_100534_835745,square,square
+GeoCNN,IIR,square/square_20261208_100555_715598,square,square
+GeoCNN,IIR,square/square_20261208_100609_651734,square,square
+GeoCNN,IIR,square/square_20261208_100651_427773,square,square
+GeoCNN,IIR,square/square_20261208_100712_307658,square,square
+GeoCNN,IIR,triangle/triangle_20261208_101928_128372,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_101942_063740,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_101956_016977,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102030_847583,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102126_576593,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102215_360543,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102229_296703,triangle,square
+GeoCNN,IIR,triangle/triangle_20261208_102250_192880,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102257_169039,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102325_040704,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102406_848419,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102413_824898,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102448_656642,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102502_592875,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102516_528768,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102523_504858,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102530_464916,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102551_360593,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102612_273182,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102647_120644,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_102701_056498,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_105707_660300,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_105735_499581,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_105831_164174,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_105852_044619,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_105905_980079,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_105933_804193,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110001_644549,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110029_484230,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110057_308455,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110132_108469,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110139_068645,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110159_933059,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110234_732921,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110255_611912,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110337_357528,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110344_333616,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110358_237614,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110412_173367,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110426_077168,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110521_756697,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110528_717188,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110542_621407,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110603_501727,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110645_261699,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110737_285954,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110744_327027,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110840_647544,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110847_703554,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110901_766873,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110922_887104,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_110929_941420,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_111012_182966,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_111115_542479,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_111122_581457,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_111129_638426,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_111157_798362,triangle,triangle
+GeoCNN,IIR,triangle/triangle_20261208_111211_878792,triangle,triangle
+GeoCNN,IIR,circle/circle_20261208_111540_375221,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111547_414072,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111554_454491,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111601_510760,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111629_669918,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111636_710991,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111650_806487,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111733_046264,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111747_110390,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111808_230405,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111815_286521,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111822_325111,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111857_526166,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111939_766641,circle,circle
+GeoCNN,IIR,circle/circle_20261208_111953_861871,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112014_981554,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112029_062461,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112036_102180,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112043_142286,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112118_342568,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112125_398188,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112139_462211,circle,circle
+GeoCNN,IIR,circle/circle_20261208_112146_517989,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113109_166739,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113137_022765,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113150_958541,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113211_870692,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113218_831261,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113321_534744,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113328_510889,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113335_486760,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113356_398973,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113459_103105,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113513_039498,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113608_767233,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113622_703150,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113629_679590,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113704_511404,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113711_487165,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113753_295601,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113821_167929,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113835_103830,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113849_040114,circle,circle
+GeoCNN,IIR,circle/circle_20261208_113930_847872,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114012_655837,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114033_568023,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114047_502728,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114108_416268,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114136_287682,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114143_247953,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114157_183948,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114204_160237,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114218_096122,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114225_072200,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114232_048031,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114239_008638,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114259_904321,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114306_880739,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114320_816285,circle,circle
+GeoCNN,IIR,circle/circle_20261208_114327_776591,circle,circle
+GeoCNN,IIR,stroke/stroke_20261208_101032_068000,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101045_988220,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101059_923862,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101113_844185,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101127_764587,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101141_684404,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101223_460291,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101251_300756,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101258_276364,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101319_155532,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101333_076169,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101340_036168,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101347_012167,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101353_956831,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_101449_652599,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_103959_044959,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104006_005365,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104040_806779,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104047_765875,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104157_366854,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104204_310600,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104211_285830,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104225_191468,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104253_030762,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104341_736111,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104348_711406,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104355_671382,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104451_335918,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104505_255945,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104519_175929,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104533_095962,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104600_936928,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104607_880498,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104614_856511,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104621_816736,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104649_640696,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104656_600616,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104724_456946,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104731_401571,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104745_321011,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104752_280646,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104806_201797,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104834_025179,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104847_945323,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104908_825997,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104922_745566,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104950_569665,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_104957_545706,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105100_169644,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105114_089025,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105121_050920,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105141_930513,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105148_890570,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105223_690541,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105258_474677,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105340_234773,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105401_098925,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105421_979052,stroke,stroke
+GeoCNN,IIR,stroke/stroke_20261208_105428_954963,stroke,stroke
+Direct CNN,unfiltered,idle/idle_20261208_083822_911707,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_083930_247217,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_083951_127427,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085158_051719,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085205_011991,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085218_915625,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085225_859518,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085300_612003,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085307_555819,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085349_267985,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085403_172236,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085437_924405,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085451_828426,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085526_596696,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085622_196561,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085649_988779,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085703_908382,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085806_468952,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085813_413179,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085841_220606,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085848_180520,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085855_125158,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085909_028727,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_085922_932821,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090046_340738,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090107_206037,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090121_093367,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090141_957587,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090202_805271,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090209_765111,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090223_669270,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090230_613422,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090258_421305,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090305_381317,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090326_229368,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090333_189271,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090340_133415,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090354_037151,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090414_900614,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090435_733552,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090503_540935,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090510_501174,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090531_364997,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090538_293109,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090626_964775,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090701_717251,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090736_485206,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090743_429450,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090750_389045,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090757_349797,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090825_141415,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090832_101544,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090839_045482,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090845_988967,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090859_893851,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090906_853519,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_090941_605729,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_091002_454225,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_091009_414400,idle,idle
+Direct CNN,unfiltered,idle/idle_20261208_101908_544311,idle,idle
+Direct CNN,unfiltered,square/square_20261208_091559_494628,square,square
+Direct CNN,unfiltered,square/square_20261208_091613_399339,square,square
+Direct CNN,unfiltered,square/square_20261208_091627_287114,square,square
+Direct CNN,unfiltered,square/square_20261208_091655_111296,square,square
+Direct CNN,unfiltered,square/square_20261208_091750_711443,square,square
+Direct CNN,unfiltered,square/square_20261208_091804_630668,square,square
+Direct CNN,unfiltered,square/square_20261208_091825_478931,square,square
+Direct CNN,unfiltered,square/square_20261208_091832_422932,square,triangle
+Direct CNN,unfiltered,square/square_20261208_091911_799638,square,square
+Direct CNN,unfiltered,square/square_20261208_091932_664148,square,square
+Direct CNN,unfiltered,square/square_20261208_091953_512188,square,triangle
+Direct CNN,unfiltered,square/square_20261208_092007_432320,square,square
+Direct CNN,unfiltered,square/square_20261208_092021_336343,square,square
+Direct CNN,unfiltered,square/square_20261208_092410_180692,square,square
+Direct CNN,unfiltered,square/square_20261208_092417_156649,square,square
+Direct CNN,unfiltered,square/square_20261208_092939_527455,square,square
+Direct CNN,unfiltered,square/square_20261208_093000_440305,square,square
+Direct CNN,unfiltered,square/square_20261208_093014_376107,square,square
+Direct CNN,unfiltered,square/square_20261208_093042_263936,square,square
+Direct CNN,unfiltered,square/square_20261208_093117_111498,square,square
+Direct CNN,unfiltered,square/square_20261208_093144_997621,square,square
+Direct CNN,unfiltered,square/square_20261208_093158_934077,square,square
+Direct CNN,unfiltered,square/square_20261208_093205_912060,square,square
+Direct CNN,unfiltered,square/square_20261208_093240_757930,square,square
+Direct CNN,unfiltered,square/square_20261208_093247_733963,square,square
+Direct CNN,unfiltered,square/square_20261208_093254_711518,square,square
+Direct CNN,unfiltered,square/square_20261208_095242_113755,square,square
+Direct CNN,unfiltered,square/square_20261208_095316_912736,square,square
+Direct CNN,unfiltered,square/square_20261208_095351_729214,square,square
+Direct CNN,unfiltered,square/square_20261208_095358_689328,square,square
+Direct CNN,unfiltered,square/square_20261208_095405_649583,square,square
+Direct CNN,unfiltered,square/square_20261208_095412_610032,square,square
+Direct CNN,unfiltered,square/square_20261208_095433_506079,square,square
+Direct CNN,unfiltered,square/square_20261208_095447_425038,square,triangle
+Direct CNN,unfiltered,square/square_20261208_095529_186255,square,square
+Direct CNN,unfiltered,square/square_20261208_095624_882454,square,square
+Direct CNN,unfiltered,square/square_20261208_095652_722594,square,square
+Direct CNN,unfiltered,square/square_20261208_095659_697778,square,square
+Direct CNN,unfiltered,square/square_20261208_095734_498187,square,square
+Direct CNN,unfiltered,square/square_20261208_095741_458472,square,square
+Direct CNN,unfiltered,square/square_20261208_095816_274631,square,square
+Direct CNN,unfiltered,square/square_20261208_095844_114812,square,square
+Direct CNN,unfiltered,square/square_20261208_095851_075311,square,square
+Direct CNN,unfiltered,square/square_20261208_100035_491236,square,square
+Direct CNN,unfiltered,square/square_20261208_100056_387905,square,square
+Direct CNN,unfiltered,square/square_20261208_100103_347206,square,square
+Direct CNN,unfiltered,square/square_20261208_100110_291558,square,square
+Direct CNN,unfiltered,square/square_20261208_100117_267508,square,square
+Direct CNN,unfiltered,square/square_20261208_100131_187141,square,square
+Direct CNN,unfiltered,square/square_20261208_100138_147230,square,square
+Direct CNN,unfiltered,square/square_20261208_100322_579554,square,square
+Direct CNN,unfiltered,square/square_20261208_100432_195714,square,square
+Direct CNN,unfiltered,square/square_20261208_100446_115642,square,square
+Direct CNN,unfiltered,square/square_20261208_100453_075574,square,square
+Direct CNN,unfiltered,square/square_20261208_100506_995411,square,square
+Direct CNN,unfiltered,square/square_20261208_100534_835745,square,square
+Direct CNN,unfiltered,square/square_20261208_100555_715598,square,square
+Direct CNN,unfiltered,square/square_20261208_100609_651734,square,square
+Direct CNN,unfiltered,square/square_20261208_100651_427773,square,square
+Direct CNN,unfiltered,square/square_20261208_100712_307658,square,square
+Direct CNN,unfiltered,triangle/triangle_20261208_101928_128372,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_101942_063740,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_101956_016977,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102030_847583,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102126_576593,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102215_360543,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102257_169039,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102325_040704,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102352_912534,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102406_848419,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102413_824898,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102448_656642,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102502_592875,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102516_528768,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102523_504858,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102530_464916,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102551_360593,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102612_273182,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102647_120644,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102701_056498,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_105707_660300,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_105735_499581,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_105831_164174,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_105852_044619,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_105905_980079,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_105933_804193,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110001_644549,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110029_484230,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110057_308455,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110132_108469,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110139_068645,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110159_933059,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110234_732921,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110255_611912,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110337_357528,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110344_333616,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110358_237614,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110412_173367,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_110426_077168,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110500_877452,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_110521_756697,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110528_717188,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_110542_621407,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110603_501727,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110645_261699,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110737_285954,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110744_327027,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110840_647544,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110847_703554,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110901_766873,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110922_887104,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_110929_941420,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_111012_182966,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_111115_542479,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_111122_581457,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_111129_638426,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_111157_798362,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_111211_878792,triangle,triangle
+Direct CNN,unfiltered,circle/circle_20261208_111540_375221,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111547_414072,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111554_454491,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111601_510760,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111629_669918,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111636_710991,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111650_806487,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111733_046264,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111747_110390,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111808_230405,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111815_286521,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111822_325111,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111857_526166,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111939_766641,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_111953_861871,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112014_981554,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112029_062461,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112036_102180,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112043_142286,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112118_342568,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112125_398188,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112139_462211,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_112146_517989,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113109_166739,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113137_022765,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113150_958541,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113211_870692,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113218_831261,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113321_534744,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113328_510889,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113335_486760,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113356_398973,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113459_103105,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113513_039498,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113608_767233,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113622_703150,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113629_679590,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113704_511404,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113711_487165,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113753_295601,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113821_167929,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113835_103830,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113849_040114,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_113930_847872,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114012_655837,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114033_568023,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114047_502728,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114108_416268,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114136_287682,circle,triangle
+Direct CNN,unfiltered,circle/circle_20261208_114143_247953,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114157_183948,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114204_160237,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114218_096122,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114225_072200,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114232_048031,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114239_008638,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114259_904321,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114306_880739,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114320_816285,circle,circle
+Direct CNN,unfiltered,circle/circle_20261208_114327_776591,circle,circle
+Direct CNN,unfiltered,stroke/stroke_20261208_101032_068000,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101045_988220,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101059_923862,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101113_844185,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101127_764587,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101141_684404,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101223_460291,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101251_300756,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101258_276364,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101319_155532,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101333_076169,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101340_036168,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101347_012167,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101353_956831,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_101449_652599,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_103959_044959,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104006_005365,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104040_806779,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104047_765875,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104157_366854,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104204_310600,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104211_285830,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104225_191468,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104253_030762,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104341_736111,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104348_711406,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104355_671382,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104451_335918,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104505_255945,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104519_175929,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104533_095962,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104600_936928,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104607_880498,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104614_856511,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104621_816736,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104649_640696,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104656_600616,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104724_456946,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104731_401571,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104745_321011,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104752_280646,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104806_201797,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104834_025179,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104847_945323,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104908_825997,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104922_745566,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104950_569665,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_104957_545706,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105100_169644,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105114_089025,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105121_050920,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105141_930513,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105148_890570,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105223_690541,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105258_474677,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105340_234773,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105401_098925,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105421_979052,stroke,stroke
+Direct CNN,unfiltered,stroke/stroke_20261208_105428_954963,stroke,stroke
+Direct CNN,FIR,idle/idle_20261208_083822_911707,idle,idle
+Direct CNN,FIR,idle/idle_20261208_083930_247217,idle,idle
+Direct CNN,FIR,idle/idle_20261208_083951_127427,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085158_051719,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085205_011991,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085218_915625,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085225_859518,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085300_612003,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085307_555819,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085349_267985,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085403_172236,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085437_924405,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085451_828426,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085526_596696,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085622_196561,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085649_988779,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085703_908382,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085806_468952,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085813_413179,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085841_220606,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085848_180520,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085855_125158,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085909_028727,idle,idle
+Direct CNN,FIR,idle/idle_20261208_085922_932821,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090046_340738,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090107_206037,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090121_093367,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090141_957587,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090202_805271,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090209_765111,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090223_669270,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090230_613422,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090258_421305,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090305_381317,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090326_229368,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090333_189271,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090340_133415,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090354_037151,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090414_900614,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090435_733552,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090503_540935,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090510_501174,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090531_364997,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090538_293109,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090626_964775,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090701_717251,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090736_485206,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090743_429450,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090750_389045,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090757_349797,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090825_141415,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090832_101544,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090839_045482,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090845_988967,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090859_893851,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090906_853519,idle,idle
+Direct CNN,FIR,idle/idle_20261208_090941_605729,idle,idle
+Direct CNN,FIR,idle/idle_20261208_091002_454225,idle,idle
+Direct CNN,FIR,idle/idle_20261208_091009_414400,idle,idle
+Direct CNN,FIR,idle/idle_20261208_101908_544311,idle,idle
+Direct CNN,FIR,square/square_20261208_091559_494628,square,square
+Direct CNN,FIR,square/square_20261208_091613_399339,square,square
+Direct CNN,FIR,square/square_20261208_091627_287114,square,square
+Direct CNN,FIR,square/square_20261208_091655_111296,square,square
+Direct CNN,FIR,square/square_20261208_091750_711443,square,square
+Direct CNN,FIR,square/square_20261208_091804_630668,square,square
+Direct CNN,FIR,square/square_20261208_091825_478931,square,square
+Direct CNN,FIR,square/square_20261208_091832_422932,square,triangle
+Direct CNN,FIR,square/square_20261208_091911_799638,square,square
+Direct CNN,FIR,square/square_20261208_091932_664148,square,square
+Direct CNN,FIR,square/square_20261208_091953_512188,square,square
+Direct CNN,FIR,square/square_20261208_092007_432320,square,square
+Direct CNN,FIR,square/square_20261208_092021_336343,square,square
+Direct CNN,FIR,square/square_20261208_092410_180692,square,square
+Direct CNN,FIR,square/square_20261208_092417_156649,square,square
+Direct CNN,FIR,square/square_20261208_092939_527455,square,square
+Direct CNN,FIR,square/square_20261208_093000_440305,square,square
+Direct CNN,FIR,square/square_20261208_093014_376107,square,square
+Direct CNN,FIR,square/square_20261208_093042_263936,square,square
+Direct CNN,FIR,square/square_20261208_093117_111498,square,square
+Direct CNN,FIR,square/square_20261208_093144_997621,square,square
+Direct CNN,FIR,square/square_20261208_093158_934077,square,square
+Direct CNN,FIR,square/square_20261208_093205_912060,square,square
+Direct CNN,FIR,square/square_20261208_093240_757930,square,square
+Direct CNN,FIR,square/square_20261208_093247_733963,square,square
+Direct CNN,FIR,square/square_20261208_093254_711518,square,square
+Direct CNN,FIR,square/square_20261208_095242_113755,square,square
+Direct CNN,FIR,square/square_20261208_095316_912736,square,square
+Direct CNN,FIR,square/square_20261208_095351_729214,square,square
+Direct CNN,FIR,square/square_20261208_095358_689328,square,square
+Direct CNN,FIR,square/square_20261208_095405_649583,square,square
+Direct CNN,FIR,square/square_20261208_095412_610032,square,square
+Direct CNN,FIR,square/square_20261208_095433_506079,square,square
+Direct CNN,FIR,square/square_20261208_095447_425038,square,square
+Direct CNN,FIR,square/square_20261208_095529_186255,square,square
+Direct CNN,FIR,square/square_20261208_095624_882454,square,square
+Direct CNN,FIR,square/square_20261208_095652_722594,square,square
+Direct CNN,FIR,square/square_20261208_095659_697778,square,square
+Direct CNN,FIR,square/square_20261208_095734_498187,square,square
+Direct CNN,FIR,square/square_20261208_095741_458472,square,square
+Direct CNN,FIR,square/square_20261208_095816_274631,square,square
+Direct CNN,FIR,square/square_20261208_095844_114812,square,square
+Direct CNN,FIR,square/square_20261208_095851_075311,square,square
+Direct CNN,FIR,square/square_20261208_100035_491236,square,square
+Direct CNN,FIR,square/square_20261208_100056_387905,square,square
+Direct CNN,FIR,square/square_20261208_100103_347206,square,square
+Direct CNN,FIR,square/square_20261208_100110_291558,square,square
+Direct CNN,FIR,square/square_20261208_100117_267508,square,square
+Direct CNN,FIR,square/square_20261208_100131_187141,square,square
+Direct CNN,FIR,square/square_20261208_100138_147230,square,square
+Direct CNN,FIR,square/square_20261208_100322_579554,square,square
+Direct CNN,FIR,square/square_20261208_100432_195714,square,square
+Direct CNN,FIR,square/square_20261208_100446_115642,square,square
+Direct CNN,FIR,square/square_20261208_100453_075574,square,square
+Direct CNN,FIR,square/square_20261208_100506_995411,square,square
+Direct CNN,FIR,square/square_20261208_100534_835745,square,square
+Direct CNN,FIR,square/square_20261208_100555_715598,square,square
+Direct CNN,FIR,square/square_20261208_100609_651734,square,square
+Direct CNN,FIR,square/square_20261208_100651_427773,square,square
+Direct CNN,FIR,square/square_20261208_100712_307658,square,square
+Direct CNN,FIR,triangle/triangle_20261208_101928_128372,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_101942_063740,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_101956_016977,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102030_847583,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102126_576593,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102215_360543,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102229_296703,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102250_192880,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102257_169039,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102325_040704,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102406_848419,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102413_824898,triangle,square
+Direct CNN,FIR,triangle/triangle_20261208_102448_656642,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102502_592875,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102516_528768,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102523_504858,triangle,square
+Direct CNN,FIR,triangle/triangle_20261208_102530_464916,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102551_360593,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102612_273182,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102647_120644,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_102701_056498,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_105707_660300,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_105735_499581,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_105831_164174,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_105852_044619,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_105905_980079,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_105933_804193,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110001_644549,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110029_484230,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110057_308455,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110132_108469,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110139_068645,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110159_933059,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110234_732921,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110255_611912,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110337_357528,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110344_333616,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110358_237614,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110412_173367,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110426_077168,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110521_756697,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110528_717188,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110542_621407,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110603_501727,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110645_261699,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110737_285954,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110744_327027,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110840_647544,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110847_703554,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110901_766873,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110922_887104,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_110929_941420,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_111012_182966,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_111115_542479,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_111122_581457,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_111129_638426,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_111157_798362,triangle,triangle
+Direct CNN,FIR,triangle/triangle_20261208_111211_878792,triangle,triangle
+Direct CNN,FIR,circle/circle_20261208_111540_375221,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111547_414072,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111554_454491,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111601_510760,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111629_669918,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111636_710991,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111650_806487,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111733_046264,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111747_110390,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111808_230405,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111815_286521,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111822_325111,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111857_526166,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111939_766641,circle,circle
+Direct CNN,FIR,circle/circle_20261208_111953_861871,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112014_981554,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112029_062461,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112036_102180,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112043_142286,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112118_342568,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112125_398188,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112139_462211,circle,circle
+Direct CNN,FIR,circle/circle_20261208_112146_517989,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113109_166739,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113137_022765,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113150_958541,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113211_870692,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113218_831261,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113321_534744,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113328_510889,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113335_486760,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113356_398973,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113459_103105,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113513_039498,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113608_767233,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113622_703150,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113629_679590,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113704_511404,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113711_487165,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113753_295601,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113821_167929,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113835_103830,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113849_040114,circle,circle
+Direct CNN,FIR,circle/circle_20261208_113930_847872,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114012_655837,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114033_568023,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114047_502728,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114108_416268,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114136_287682,circle,triangle
+Direct CNN,FIR,circle/circle_20261208_114143_247953,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114157_183948,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114204_160237,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114218_096122,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114225_072200,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114232_048031,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114239_008638,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114259_904321,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114306_880739,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114320_816285,circle,circle
+Direct CNN,FIR,circle/circle_20261208_114327_776591,circle,circle
+Direct CNN,FIR,stroke/stroke_20261208_101032_068000,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101045_988220,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101059_923862,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101113_844185,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101127_764587,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101141_684404,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101223_460291,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101251_300756,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101258_276364,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101319_155532,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101333_076169,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101340_036168,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101347_012167,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101353_956831,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_101449_652599,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_103959_044959,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104006_005365,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104040_806779,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104047_765875,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104157_366854,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104204_310600,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104211_285830,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104225_191468,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104253_030762,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104341_736111,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104348_711406,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104355_671382,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104451_335918,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104505_255945,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104519_175929,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104533_095962,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104600_936928,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104607_880498,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104614_856511,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104621_816736,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104649_640696,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104656_600616,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104724_456946,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104731_401571,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104745_321011,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104752_280646,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104806_201797,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104834_025179,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104847_945323,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104908_825997,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104922_745566,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104950_569665,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_104957_545706,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105100_169644,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105114_089025,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105121_050920,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105141_930513,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105148_890570,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105223_690541,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105258_474677,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105340_234773,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105401_098925,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105421_979052,stroke,stroke
+Direct CNN,FIR,stroke/stroke_20261208_105428_954963,stroke,stroke
+Direct CNN,IIR,idle/idle_20261208_083822_911707,idle,idle
+Direct CNN,IIR,idle/idle_20261208_083930_247217,idle,idle
+Direct CNN,IIR,idle/idle_20261208_083951_127427,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085158_051719,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085205_011991,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085218_915625,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085225_859518,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085300_612003,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085307_555819,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085349_267985,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085403_172236,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085437_924405,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085451_828426,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085526_596696,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085622_196561,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085649_988779,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085703_908382,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085806_468952,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085813_413179,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085841_220606,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085848_180520,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085855_125158,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085909_028727,idle,idle
+Direct CNN,IIR,idle/idle_20261208_085922_932821,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090046_340738,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090107_206037,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090121_093367,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090141_957587,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090202_805271,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090209_765111,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090223_669270,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090230_613422,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090258_421305,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090305_381317,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090326_229368,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090333_189271,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090340_133415,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090354_037151,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090414_900614,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090435_733552,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090503_540935,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090510_501174,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090531_364997,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090538_293109,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090626_964775,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090701_717251,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090736_485206,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090743_429450,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090750_389045,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090757_349797,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090825_141415,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090832_101544,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090839_045482,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090845_988967,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090859_893851,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090906_853519,idle,idle
+Direct CNN,IIR,idle/idle_20261208_090941_605729,idle,idle
+Direct CNN,IIR,idle/idle_20261208_091002_454225,idle,idle
+Direct CNN,IIR,idle/idle_20261208_091009_414400,idle,idle
+Direct CNN,IIR,idle/idle_20261208_101908_544311,idle,idle
+Direct CNN,IIR,square/square_20261208_091559_494628,square,square
+Direct CNN,IIR,square/square_20261208_091613_399339,square,square
+Direct CNN,IIR,square/square_20261208_091627_287114,square,square
+Direct CNN,IIR,square/square_20261208_091655_111296,square,square
+Direct CNN,IIR,square/square_20261208_091750_711443,square,square
+Direct CNN,IIR,square/square_20261208_091804_630668,square,square
+Direct CNN,IIR,square/square_20261208_091825_478931,square,square
+Direct CNN,IIR,square/square_20261208_091832_422932,square,triangle
+Direct CNN,IIR,square/square_20261208_091911_799638,square,square
+Direct CNN,IIR,square/square_20261208_091932_664148,square,square
+Direct CNN,IIR,square/square_20261208_091953_512188,square,square
+Direct CNN,IIR,square/square_20261208_092007_432320,square,square
+Direct CNN,IIR,square/square_20261208_092021_336343,square,square
+Direct CNN,IIR,square/square_20261208_092410_180692,square,square
+Direct CNN,IIR,square/square_20261208_092417_156649,square,square
+Direct CNN,IIR,square/square_20261208_092939_527455,square,square
+Direct CNN,IIR,square/square_20261208_093000_440305,square,square
+Direct CNN,IIR,square/square_20261208_093014_376107,square,square
+Direct CNN,IIR,square/square_20261208_093042_263936,square,square
+Direct CNN,IIR,square/square_20261208_093117_111498,square,square
+Direct CNN,IIR,square/square_20261208_093144_997621,square,square
+Direct CNN,IIR,square/square_20261208_093158_934077,square,square
+Direct CNN,IIR,square/square_20261208_093205_912060,square,square
+Direct CNN,IIR,square/square_20261208_093240_757930,square,square
+Direct CNN,IIR,square/square_20261208_093247_733963,square,square
+Direct CNN,IIR,square/square_20261208_093254_711518,square,square
+Direct CNN,IIR,square/square_20261208_095242_113755,square,square
+Direct CNN,IIR,square/square_20261208_095316_912736,square,square
+Direct CNN,IIR,square/square_20261208_095351_729214,square,square
+Direct CNN,IIR,square/square_20261208_095358_689328,square,square
+Direct CNN,IIR,square/square_20261208_095405_649583,square,square
+Direct CNN,IIR,square/square_20261208_095412_610032,square,square
+Direct CNN,IIR,square/square_20261208_095433_506079,square,square
+Direct CNN,IIR,square/square_20261208_095447_425038,square,square
+Direct CNN,IIR,square/square_20261208_095529_186255,square,square
+Direct CNN,IIR,square/square_20261208_095624_882454,square,square
+Direct CNN,IIR,square/square_20261208_095652_722594,square,square
+Direct CNN,IIR,square/square_20261208_095659_697778,square,square
+Direct CNN,IIR,square/square_20261208_095734_498187,square,square
+Direct CNN,IIR,square/square_20261208_095741_458472,square,square
+Direct CNN,IIR,square/square_20261208_095816_274631,square,square
+Direct CNN,IIR,square/square_20261208_095844_114812,square,square
+Direct CNN,IIR,square/square_20261208_095851_075311,square,square
+Direct CNN,IIR,square/square_20261208_100035_491236,square,square
+Direct CNN,IIR,square/square_20261208_100056_387905,square,square
+Direct CNN,IIR,square/square_20261208_100103_347206,square,square
+Direct CNN,IIR,square/square_20261208_100110_291558,square,square
+Direct CNN,IIR,square/square_20261208_100117_267508,square,square
+Direct CNN,IIR,square/square_20261208_100131_187141,square,square
+Direct CNN,IIR,square/square_20261208_100138_147230,square,square
+Direct CNN,IIR,square/square_20261208_100322_579554,square,square
+Direct CNN,IIR,square/square_20261208_100432_195714,square,square
+Direct CNN,IIR,square/square_20261208_100446_115642,square,square
+Direct CNN,IIR,square/square_20261208_100453_075574,square,square
+Direct CNN,IIR,square/square_20261208_100506_995411,square,square
+Direct CNN,IIR,square/square_20261208_100534_835745,square,square
+Direct CNN,IIR,square/square_20261208_100555_715598,square,square
+Direct CNN,IIR,square/square_20261208_100609_651734,square,square
+Direct CNN,IIR,square/square_20261208_100651_427773,square,square
+Direct CNN,IIR,square/square_20261208_100712_307658,square,square
+Direct CNN,IIR,triangle/triangle_20261208_101928_128372,triangle,square
+Direct CNN,IIR,triangle/triangle_20261208_101942_063740,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_101956_016977,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102030_847583,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102126_576593,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102215_360543,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102229_296703,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102250_192880,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102257_169039,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102325_040704,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102406_848419,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102413_824898,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102448_656642,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102502_592875,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102516_528768,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102523_504858,triangle,square
+Direct CNN,IIR,triangle/triangle_20261208_102530_464916,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102551_360593,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102612_273182,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102647_120644,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_102701_056498,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_105707_660300,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_105735_499581,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_105831_164174,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_105852_044619,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_105905_980079,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_105933_804193,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110001_644549,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110029_484230,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110057_308455,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110132_108469,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110139_068645,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110159_933059,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110234_732921,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110255_611912,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110337_357528,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110344_333616,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110358_237614,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110412_173367,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110426_077168,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110521_756697,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110528_717188,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110542_621407,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110603_501727,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110645_261699,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110737_285954,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110744_327027,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110840_647544,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110847_703554,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110901_766873,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110922_887104,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110929_941420,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_111012_182966,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_111115_542479,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_111122_581457,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_111129_638426,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_111157_798362,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_111211_878792,triangle,triangle
+Direct CNN,IIR,circle/circle_20261208_111540_375221,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111547_414072,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111554_454491,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111601_510760,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111629_669918,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111636_710991,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111650_806487,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111733_046264,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111747_110390,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111808_230405,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111815_286521,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111822_325111,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111857_526166,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111939_766641,circle,circle
+Direct CNN,IIR,circle/circle_20261208_111953_861871,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112014_981554,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112029_062461,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112036_102180,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112043_142286,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112118_342568,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112125_398188,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112139_462211,circle,circle
+Direct CNN,IIR,circle/circle_20261208_112146_517989,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113109_166739,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113137_022765,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113150_958541,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113211_870692,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113218_831261,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113321_534744,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113328_510889,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113335_486760,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113356_398973,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113459_103105,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113513_039498,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113608_767233,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113622_703150,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113629_679590,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113704_511404,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113711_487165,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113753_295601,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113821_167929,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113835_103830,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113849_040114,circle,circle
+Direct CNN,IIR,circle/circle_20261208_113930_847872,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114012_655837,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114033_568023,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114047_502728,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114108_416268,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114136_287682,circle,triangle
+Direct CNN,IIR,circle/circle_20261208_114143_247953,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114157_183948,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114204_160237,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114218_096122,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114225_072200,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114232_048031,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114239_008638,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114259_904321,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114306_880739,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114320_816285,circle,circle
+Direct CNN,IIR,circle/circle_20261208_114327_776591,circle,circle
+Direct CNN,IIR,stroke/stroke_20261208_101032_068000,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101045_988220,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101059_923862,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101113_844185,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101127_764587,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101141_684404,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101223_460291,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101251_300756,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101258_276364,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101319_155532,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101333_076169,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101340_036168,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101347_012167,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101353_956831,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_101449_652599,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_103959_044959,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104006_005365,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104040_806779,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104047_765875,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104157_366854,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104204_310600,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104211_285830,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104225_191468,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104253_030762,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104341_736111,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104348_711406,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104355_671382,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104451_335918,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104505_255945,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104519_175929,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104533_095962,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104600_936928,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104607_880498,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104614_856511,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104621_816736,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104649_640696,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104656_600616,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104724_456946,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104731_401571,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104745_321011,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104752_280646,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104806_201797,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104834_025179,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104847_945323,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104908_825997,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104922_745566,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104950_569665,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_104957_545706,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105100_169644,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105114_089025,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105121_050920,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105141_930513,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105148_890570,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105223_690541,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105258_474677,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105340_234773,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105401_098925,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105421_979052,stroke,stroke
+Direct CNN,IIR,stroke/stroke_20261208_105428_954963,stroke,stroke
+SNN,unfiltered,idle/idle_20261208_083822_911707,idle,idle
+SNN,unfiltered,idle/idle_20261208_083930_247217,idle,idle
+SNN,unfiltered,idle/idle_20261208_083951_127427,idle,idle
+SNN,unfiltered,idle/idle_20261208_085158_051719,idle,idle
+SNN,unfiltered,idle/idle_20261208_085205_011991,idle,idle
+SNN,unfiltered,idle/idle_20261208_085218_915625,idle,idle
+SNN,unfiltered,idle/idle_20261208_085225_859518,idle,idle
+SNN,unfiltered,idle/idle_20261208_085300_612003,idle,idle
+SNN,unfiltered,idle/idle_20261208_085307_555819,idle,idle
+SNN,unfiltered,idle/idle_20261208_085349_267985,idle,idle
+SNN,unfiltered,idle/idle_20261208_085403_172236,idle,idle
+SNN,unfiltered,idle/idle_20261208_085437_924405,idle,idle
+SNN,unfiltered,idle/idle_20261208_085451_828426,idle,idle
+SNN,unfiltered,idle/idle_20261208_085526_596696,idle,idle
+SNN,unfiltered,idle/idle_20261208_085622_196561,idle,idle
+SNN,unfiltered,idle/idle_20261208_085649_988779,idle,idle
+SNN,unfiltered,idle/idle_20261208_085703_908382,idle,idle
+SNN,unfiltered,idle/idle_20261208_085806_468952,idle,idle
+SNN,unfiltered,idle/idle_20261208_085813_413179,idle,idle
+SNN,unfiltered,idle/idle_20261208_085841_220606,idle,idle
+SNN,unfiltered,idle/idle_20261208_085848_180520,idle,idle
+SNN,unfiltered,idle/idle_20261208_085855_125158,idle,idle
+SNN,unfiltered,idle/idle_20261208_085909_028727,idle,idle
+SNN,unfiltered,idle/idle_20261208_085922_932821,idle,idle
+SNN,unfiltered,idle/idle_20261208_090046_340738,idle,idle
+SNN,unfiltered,idle/idle_20261208_090107_206037,idle,idle
+SNN,unfiltered,idle/idle_20261208_090121_093367,idle,idle
+SNN,unfiltered,idle/idle_20261208_090141_957587,idle,idle
+SNN,unfiltered,idle/idle_20261208_090202_805271,idle,idle
+SNN,unfiltered,idle/idle_20261208_090209_765111,idle,idle
+SNN,unfiltered,idle/idle_20261208_090223_669270,idle,idle
+SNN,unfiltered,idle/idle_20261208_090230_613422,idle,idle
+SNN,unfiltered,idle/idle_20261208_090258_421305,idle,idle
+SNN,unfiltered,idle/idle_20261208_090305_381317,idle,idle
+SNN,unfiltered,idle/idle_20261208_090326_229368,idle,idle
+SNN,unfiltered,idle/idle_20261208_090333_189271,idle,idle
+SNN,unfiltered,idle/idle_20261208_090340_133415,idle,idle
+SNN,unfiltered,idle/idle_20261208_090354_037151,idle,idle
+SNN,unfiltered,idle/idle_20261208_090414_900614,idle,idle
+SNN,unfiltered,idle/idle_20261208_090435_733552,idle,idle
+SNN,unfiltered,idle/idle_20261208_090503_540935,idle,idle
+SNN,unfiltered,idle/idle_20261208_090510_501174,idle,idle
+SNN,unfiltered,idle/idle_20261208_090531_364997,idle,idle
+SNN,unfiltered,idle/idle_20261208_090538_293109,idle,idle
+SNN,unfiltered,idle/idle_20261208_090626_964775,idle,idle
+SNN,unfiltered,idle/idle_20261208_090701_717251,idle,idle
+SNN,unfiltered,idle/idle_20261208_090736_485206,idle,idle
+SNN,unfiltered,idle/idle_20261208_090743_429450,idle,idle
+SNN,unfiltered,idle/idle_20261208_090750_389045,idle,idle
+SNN,unfiltered,idle/idle_20261208_090757_349797,idle,idle
+SNN,unfiltered,idle/idle_20261208_090825_141415,idle,idle
+SNN,unfiltered,idle/idle_20261208_090832_101544,idle,idle
+SNN,unfiltered,idle/idle_20261208_090839_045482,idle,idle
+SNN,unfiltered,idle/idle_20261208_090845_988967,idle,idle
+SNN,unfiltered,idle/idle_20261208_090859_893851,idle,idle
+SNN,unfiltered,idle/idle_20261208_090906_853519,idle,idle
+SNN,unfiltered,idle/idle_20261208_090941_605729,idle,idle
+SNN,unfiltered,idle/idle_20261208_091002_454225,idle,idle
+SNN,unfiltered,idle/idle_20261208_091009_414400,idle,idle
+SNN,unfiltered,idle/idle_20261208_101908_544311,idle,idle
+SNN,unfiltered,square/square_20261208_091559_494628,square,square
+SNN,unfiltered,square/square_20261208_091613_399339,square,square
+SNN,unfiltered,square/square_20261208_091627_287114,square,square
+SNN,unfiltered,square/square_20261208_091655_111296,square,square
+SNN,unfiltered,square/square_20261208_091750_711443,square,square
+SNN,unfiltered,square/square_20261208_091804_630668,square,square
+SNN,unfiltered,square/square_20261208_091825_478931,square,square
+SNN,unfiltered,square/square_20261208_091832_422932,square,triangle
+SNN,unfiltered,square/square_20261208_091911_799638,square,square
+SNN,unfiltered,square/square_20261208_091932_664148,square,square
+SNN,unfiltered,square/square_20261208_091953_512188,square,square
+SNN,unfiltered,square/square_20261208_092007_432320,square,square
+SNN,unfiltered,square/square_20261208_092021_336343,square,square
+SNN,unfiltered,square/square_20261208_092410_180692,square,square
+SNN,unfiltered,square/square_20261208_092417_156649,square,square
+SNN,unfiltered,square/square_20261208_092939_527455,square,square
+SNN,unfiltered,square/square_20261208_093000_440305,square,square
+SNN,unfiltered,square/square_20261208_093014_376107,square,square
+SNN,unfiltered,square/square_20261208_093042_263936,square,square
+SNN,unfiltered,square/square_20261208_093117_111498,square,square
+SNN,unfiltered,square/square_20261208_093144_997621,square,square
+SNN,unfiltered,square/square_20261208_093158_934077,square,square
+SNN,unfiltered,square/square_20261208_093205_912060,square,square
+SNN,unfiltered,square/square_20261208_093240_757930,square,square
+SNN,unfiltered,square/square_20261208_093247_733963,square,square
+SNN,unfiltered,square/square_20261208_093254_711518,square,square
+SNN,unfiltered,square/square_20261208_095242_113755,square,square
+SNN,unfiltered,square/square_20261208_095316_912736,square,square
+SNN,unfiltered,square/square_20261208_095351_729214,square,square
+SNN,unfiltered,square/square_20261208_095358_689328,square,square
+SNN,unfiltered,square/square_20261208_095405_649583,square,square
+SNN,unfiltered,square/square_20261208_095412_610032,square,square
+SNN,unfiltered,square/square_20261208_095433_506079,square,square
+SNN,unfiltered,square/square_20261208_095447_425038,square,triangle
+SNN,unfiltered,square/square_20261208_095529_186255,square,square
+SNN,unfiltered,square/square_20261208_095624_882454,square,square
+SNN,unfiltered,square/square_20261208_095652_722594,square,square
+SNN,unfiltered,square/square_20261208_095659_697778,square,square
+SNN,unfiltered,square/square_20261208_095734_498187,square,square
+SNN,unfiltered,square/square_20261208_095741_458472,square,square
+SNN,unfiltered,square/square_20261208_095816_274631,square,square
+SNN,unfiltered,square/square_20261208_095844_114812,square,square
+SNN,unfiltered,square/square_20261208_095851_075311,square,square
+SNN,unfiltered,square/square_20261208_100035_491236,square,square
+SNN,unfiltered,square/square_20261208_100056_387905,square,square
+SNN,unfiltered,square/square_20261208_100103_347206,square,square
+SNN,unfiltered,square/square_20261208_100110_291558,square,square
+SNN,unfiltered,square/square_20261208_100117_267508,square,square
+SNN,unfiltered,square/square_20261208_100131_187141,square,square
+SNN,unfiltered,square/square_20261208_100138_147230,square,square
+SNN,unfiltered,square/square_20261208_100322_579554,square,square
+SNN,unfiltered,square/square_20261208_100432_195714,square,square
+SNN,unfiltered,square/square_20261208_100446_115642,square,square
+SNN,unfiltered,square/square_20261208_100453_075574,square,square
+SNN,unfiltered,square/square_20261208_100506_995411,square,square
+SNN,unfiltered,square/square_20261208_100534_835745,square,square
+SNN,unfiltered,square/square_20261208_100555_715598,square,square
+SNN,unfiltered,square/square_20261208_100609_651734,square,square
+SNN,unfiltered,square/square_20261208_100651_427773,square,square
+SNN,unfiltered,square/square_20261208_100712_307658,square,square
+SNN,unfiltered,triangle/triangle_20261208_101928_128372,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_101942_063740,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_101956_016977,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102030_847583,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102126_576593,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102215_360543,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102257_169039,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102325_040704,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102352_912534,triangle,square
+SNN,unfiltered,triangle/triangle_20261208_102406_848419,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102413_824898,triangle,square
+SNN,unfiltered,triangle/triangle_20261208_102448_656642,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102502_592875,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102516_528768,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102523_504858,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102530_464916,triangle,square
+SNN,unfiltered,triangle/triangle_20261208_102551_360593,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102612_273182,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102647_120644,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_102701_056498,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_105707_660300,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_105735_499581,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_105831_164174,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_105852_044619,triangle,square
+SNN,unfiltered,triangle/triangle_20261208_105905_980079,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_105933_804193,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110001_644549,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110029_484230,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110057_308455,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110132_108469,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110139_068645,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110159_933059,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110234_732921,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110255_611912,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110337_357528,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110344_333616,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110358_237614,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110412_173367,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110426_077168,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110500_877452,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110521_756697,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110528_717188,triangle,square
+SNN,unfiltered,triangle/triangle_20261208_110542_621407,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110603_501727,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110645_261699,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110737_285954,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110744_327027,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110840_647544,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110847_703554,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110901_766873,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110922_887104,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110929_941420,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_111012_182966,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_111115_542479,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_111122_581457,triangle,circle
+SNN,unfiltered,triangle/triangle_20261208_111129_638426,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_111157_798362,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_111211_878792,triangle,triangle
+SNN,unfiltered,circle/circle_20261208_111540_375221,circle,triangle
+SNN,unfiltered,circle/circle_20261208_111547_414072,circle,circle
+SNN,unfiltered,circle/circle_20261208_111554_454491,circle,triangle
+SNN,unfiltered,circle/circle_20261208_111601_510760,circle,circle
+SNN,unfiltered,circle/circle_20261208_111629_669918,circle,circle
+SNN,unfiltered,circle/circle_20261208_111636_710991,circle,circle
+SNN,unfiltered,circle/circle_20261208_111650_806487,circle,circle
+SNN,unfiltered,circle/circle_20261208_111733_046264,circle,circle
+SNN,unfiltered,circle/circle_20261208_111747_110390,circle,circle
+SNN,unfiltered,circle/circle_20261208_111808_230405,circle,circle
+SNN,unfiltered,circle/circle_20261208_111815_286521,circle,circle
+SNN,unfiltered,circle/circle_20261208_111822_325111,circle,circle
+SNN,unfiltered,circle/circle_20261208_111857_526166,circle,circle
+SNN,unfiltered,circle/circle_20261208_111939_766641,circle,circle
+SNN,unfiltered,circle/circle_20261208_111953_861871,circle,circle
+SNN,unfiltered,circle/circle_20261208_112014_981554,circle,circle
+SNN,unfiltered,circle/circle_20261208_112029_062461,circle,circle
+SNN,unfiltered,circle/circle_20261208_112036_102180,circle,circle
+SNN,unfiltered,circle/circle_20261208_112043_142286,circle,circle
+SNN,unfiltered,circle/circle_20261208_112118_342568,circle,circle
+SNN,unfiltered,circle/circle_20261208_112125_398188,circle,stroke
+SNN,unfiltered,circle/circle_20261208_112139_462211,circle,circle
+SNN,unfiltered,circle/circle_20261208_112146_517989,circle,circle
+SNN,unfiltered,circle/circle_20261208_113109_166739,circle,circle
+SNN,unfiltered,circle/circle_20261208_113137_022765,circle,circle
+SNN,unfiltered,circle/circle_20261208_113150_958541,circle,circle
+SNN,unfiltered,circle/circle_20261208_113211_870692,circle,circle
+SNN,unfiltered,circle/circle_20261208_113218_831261,circle,circle
+SNN,unfiltered,circle/circle_20261208_113321_534744,circle,circle
+SNN,unfiltered,circle/circle_20261208_113328_510889,circle,circle
+SNN,unfiltered,circle/circle_20261208_113335_486760,circle,circle
+SNN,unfiltered,circle/circle_20261208_113356_398973,circle,circle
+SNN,unfiltered,circle/circle_20261208_113459_103105,circle,circle
+SNN,unfiltered,circle/circle_20261208_113513_039498,circle,circle
+SNN,unfiltered,circle/circle_20261208_113608_767233,circle,circle
+SNN,unfiltered,circle/circle_20261208_113622_703150,circle,circle
+SNN,unfiltered,circle/circle_20261208_113629_679590,circle,circle
+SNN,unfiltered,circle/circle_20261208_113704_511404,circle,circle
+SNN,unfiltered,circle/circle_20261208_113711_487165,circle,circle
+SNN,unfiltered,circle/circle_20261208_113753_295601,circle,circle
+SNN,unfiltered,circle/circle_20261208_113821_167929,circle,circle
+SNN,unfiltered,circle/circle_20261208_113835_103830,circle,circle
+SNN,unfiltered,circle/circle_20261208_113849_040114,circle,circle
+SNN,unfiltered,circle/circle_20261208_113930_847872,circle,circle
+SNN,unfiltered,circle/circle_20261208_114012_655837,circle,circle
+SNN,unfiltered,circle/circle_20261208_114033_568023,circle,circle
+SNN,unfiltered,circle/circle_20261208_114047_502728,circle,circle
+SNN,unfiltered,circle/circle_20261208_114108_416268,circle,circle
+SNN,unfiltered,circle/circle_20261208_114136_287682,circle,circle
+SNN,unfiltered,circle/circle_20261208_114143_247953,circle,circle
+SNN,unfiltered,circle/circle_20261208_114157_183948,circle,circle
+SNN,unfiltered,circle/circle_20261208_114204_160237,circle,circle
+SNN,unfiltered,circle/circle_20261208_114218_096122,circle,circle
+SNN,unfiltered,circle/circle_20261208_114225_072200,circle,circle
+SNN,unfiltered,circle/circle_20261208_114232_048031,circle,triangle
+SNN,unfiltered,circle/circle_20261208_114239_008638,circle,triangle
+SNN,unfiltered,circle/circle_20261208_114259_904321,circle,circle
+SNN,unfiltered,circle/circle_20261208_114306_880739,circle,circle
+SNN,unfiltered,circle/circle_20261208_114320_816285,circle,circle
+SNN,unfiltered,circle/circle_20261208_114327_776591,circle,circle
+SNN,unfiltered,stroke/stroke_20261208_101032_068000,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101045_988220,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101059_923862,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101113_844185,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101127_764587,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101141_684404,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101223_460291,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101251_300756,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101258_276364,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101319_155532,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101333_076169,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101340_036168,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101347_012167,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101353_956831,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_101449_652599,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_103959_044959,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104006_005365,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104040_806779,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104047_765875,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104157_366854,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104204_310600,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104211_285830,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104225_191468,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104253_030762,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104341_736111,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104348_711406,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104355_671382,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104451_335918,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104505_255945,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104519_175929,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104533_095962,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104600_936928,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104607_880498,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104614_856511,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104621_816736,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104649_640696,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104656_600616,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104724_456946,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104731_401571,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104745_321011,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104752_280646,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104806_201797,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104834_025179,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104847_945323,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104908_825997,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104922_745566,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104950_569665,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_104957_545706,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105100_169644,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105114_089025,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105121_050920,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105141_930513,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105148_890570,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105223_690541,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105258_474677,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105340_234773,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105401_098925,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105421_979052,stroke,stroke
+SNN,unfiltered,stroke/stroke_20261208_105428_954963,stroke,stroke
+SNN,FIR,idle/idle_20261208_083822_911707,idle,idle
+SNN,FIR,idle/idle_20261208_083930_247217,idle,idle
+SNN,FIR,idle/idle_20261208_083951_127427,idle,idle
+SNN,FIR,idle/idle_20261208_085158_051719,idle,idle
+SNN,FIR,idle/idle_20261208_085205_011991,idle,idle
+SNN,FIR,idle/idle_20261208_085218_915625,idle,idle
+SNN,FIR,idle/idle_20261208_085225_859518,idle,idle
+SNN,FIR,idle/idle_20261208_085300_612003,idle,idle
+SNN,FIR,idle/idle_20261208_085307_555819,idle,idle
+SNN,FIR,idle/idle_20261208_085349_267985,idle,idle
+SNN,FIR,idle/idle_20261208_085403_172236,idle,idle
+SNN,FIR,idle/idle_20261208_085437_924405,idle,idle
+SNN,FIR,idle/idle_20261208_085451_828426,idle,idle
+SNN,FIR,idle/idle_20261208_085526_596696,idle,idle
+SNN,FIR,idle/idle_20261208_085622_196561,idle,idle
+SNN,FIR,idle/idle_20261208_085649_988779,idle,idle
+SNN,FIR,idle/idle_20261208_085703_908382,idle,idle
+SNN,FIR,idle/idle_20261208_085806_468952,idle,idle
+SNN,FIR,idle/idle_20261208_085813_413179,idle,idle
+SNN,FIR,idle/idle_20261208_085841_220606,idle,idle
+SNN,FIR,idle/idle_20261208_085848_180520,idle,idle
+SNN,FIR,idle/idle_20261208_085855_125158,idle,idle
+SNN,FIR,idle/idle_20261208_085909_028727,idle,idle
+SNN,FIR,idle/idle_20261208_085922_932821,idle,idle
+SNN,FIR,idle/idle_20261208_090046_340738,idle,idle
+SNN,FIR,idle/idle_20261208_090107_206037,idle,idle
+SNN,FIR,idle/idle_20261208_090121_093367,idle,idle
+SNN,FIR,idle/idle_20261208_090141_957587,idle,idle
+SNN,FIR,idle/idle_20261208_090202_805271,idle,idle
+SNN,FIR,idle/idle_20261208_090209_765111,idle,idle
+SNN,FIR,idle/idle_20261208_090223_669270,idle,idle
+SNN,FIR,idle/idle_20261208_090230_613422,idle,idle
+SNN,FIR,idle/idle_20261208_090258_421305,idle,idle
+SNN,FIR,idle/idle_20261208_090305_381317,idle,idle
+SNN,FIR,idle/idle_20261208_090326_229368,idle,idle
+SNN,FIR,idle/idle_20261208_090333_189271,idle,idle
+SNN,FIR,idle/idle_20261208_090340_133415,idle,idle
+SNN,FIR,idle/idle_20261208_090354_037151,idle,idle
+SNN,FIR,idle/idle_20261208_090414_900614,idle,idle
+SNN,FIR,idle/idle_20261208_090435_733552,idle,idle
+SNN,FIR,idle/idle_20261208_090503_540935,idle,idle
+SNN,FIR,idle/idle_20261208_090510_501174,idle,idle
+SNN,FIR,idle/idle_20261208_090531_364997,idle,idle
+SNN,FIR,idle/idle_20261208_090538_293109,idle,idle
+SNN,FIR,idle/idle_20261208_090626_964775,idle,idle
+SNN,FIR,idle/idle_20261208_090701_717251,idle,idle
+SNN,FIR,idle/idle_20261208_090736_485206,idle,idle
+SNN,FIR,idle/idle_20261208_090743_429450,idle,idle
+SNN,FIR,idle/idle_20261208_090750_389045,idle,idle
+SNN,FIR,idle/idle_20261208_090757_349797,idle,idle
+SNN,FIR,idle/idle_20261208_090825_141415,idle,idle
+SNN,FIR,idle/idle_20261208_090832_101544,idle,idle
+SNN,FIR,idle/idle_20261208_090839_045482,idle,idle
+SNN,FIR,idle/idle_20261208_090845_988967,idle,idle
+SNN,FIR,idle/idle_20261208_090859_893851,idle,idle
+SNN,FIR,idle/idle_20261208_090906_853519,idle,idle
+SNN,FIR,idle/idle_20261208_090941_605729,idle,idle
+SNN,FIR,idle/idle_20261208_091002_454225,idle,idle
+SNN,FIR,idle/idle_20261208_091009_414400,idle,idle
+SNN,FIR,idle/idle_20261208_101908_544311,idle,idle
+SNN,FIR,square/square_20261208_091559_494628,square,square
+SNN,FIR,square/square_20261208_091613_399339,square,square
+SNN,FIR,square/square_20261208_091627_287114,square,square
+SNN,FIR,square/square_20261208_091655_111296,square,square
+SNN,FIR,square/square_20261208_091750_711443,square,square
+SNN,FIR,square/square_20261208_091804_630668,square,square
+SNN,FIR,square/square_20261208_091825_478931,square,square
+SNN,FIR,square/square_20261208_091832_422932,square,triangle
+SNN,FIR,square/square_20261208_091911_799638,square,square
+SNN,FIR,square/square_20261208_091932_664148,square,square
+SNN,FIR,square/square_20261208_091953_512188,square,square
+SNN,FIR,square/square_20261208_092007_432320,square,square
+SNN,FIR,square/square_20261208_092021_336343,square,square
+SNN,FIR,square/square_20261208_092410_180692,square,square
+SNN,FIR,square/square_20261208_092417_156649,square,square
+SNN,FIR,square/square_20261208_092939_527455,square,square
+SNN,FIR,square/square_20261208_093000_440305,square,square
+SNN,FIR,square/square_20261208_093014_376107,square,square
+SNN,FIR,square/square_20261208_093042_263936,square,square
+SNN,FIR,square/square_20261208_093117_111498,square,square
+SNN,FIR,square/square_20261208_093144_997621,square,square
+SNN,FIR,square/square_20261208_093158_934077,square,square
+SNN,FIR,square/square_20261208_093205_912060,square,square
+SNN,FIR,square/square_20261208_093240_757930,square,square
+SNN,FIR,square/square_20261208_093247_733963,square,square
+SNN,FIR,square/square_20261208_093254_711518,square,square
+SNN,FIR,square/square_20261208_095242_113755,square,square
+SNN,FIR,square/square_20261208_095316_912736,square,square
+SNN,FIR,square/square_20261208_095351_729214,square,square
+SNN,FIR,square/square_20261208_095358_689328,square,square
+SNN,FIR,square/square_20261208_095405_649583,square,square
+SNN,FIR,square/square_20261208_095412_610032,square,square
+SNN,FIR,square/square_20261208_095433_506079,square,square
+SNN,FIR,square/square_20261208_095447_425038,square,triangle
+SNN,FIR,square/square_20261208_095529_186255,square,square
+SNN,FIR,square/square_20261208_095624_882454,square,square
+SNN,FIR,square/square_20261208_095652_722594,square,square
+SNN,FIR,square/square_20261208_095659_697778,square,square
+SNN,FIR,square/square_20261208_095734_498187,square,square
+SNN,FIR,square/square_20261208_095741_458472,square,square
+SNN,FIR,square/square_20261208_095816_274631,square,square
+SNN,FIR,square/square_20261208_095844_114812,square,square
+SNN,FIR,square/square_20261208_095851_075311,square,square
+SNN,FIR,square/square_20261208_100035_491236,square,square
+SNN,FIR,square/square_20261208_100056_387905,square,square
+SNN,FIR,square/square_20261208_100103_347206,square,square
+SNN,FIR,square/square_20261208_100110_291558,square,square
+SNN,FIR,square/square_20261208_100117_267508,square,square
+SNN,FIR,square/square_20261208_100131_187141,square,square
+SNN,FIR,square/square_20261208_100138_147230,square,square
+SNN,FIR,square/square_20261208_100322_579554,square,square
+SNN,FIR,square/square_20261208_100432_195714,square,square
+SNN,FIR,square/square_20261208_100446_115642,square,square
+SNN,FIR,square/square_20261208_100453_075574,square,square
+SNN,FIR,square/square_20261208_100506_995411,square,square
+SNN,FIR,square/square_20261208_100534_835745,square,square
+SNN,FIR,square/square_20261208_100555_715598,square,square
+SNN,FIR,square/square_20261208_100609_651734,square,square
+SNN,FIR,square/square_20261208_100651_427773,square,square
+SNN,FIR,square/square_20261208_100712_307658,square,square
+SNN,FIR,triangle/triangle_20261208_101928_128372,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_101942_063740,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_101956_016977,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102030_847583,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102126_576593,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102215_360543,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102229_296703,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102250_192880,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102257_169039,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102325_040704,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102406_848419,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102413_824898,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102448_656642,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102502_592875,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102516_528768,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102523_504858,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102530_464916,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102551_360593,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102612_273182,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102647_120644,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102701_056498,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_105707_660300,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_105735_499581,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_105831_164174,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_105852_044619,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_105905_980079,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_105933_804193,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110001_644549,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110029_484230,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110057_308455,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110132_108469,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110139_068645,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110159_933059,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110234_732921,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110255_611912,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110337_357528,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110344_333616,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110358_237614,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110412_173367,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110426_077168,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110521_756697,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110528_717188,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110542_621407,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110603_501727,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110645_261699,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110737_285954,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110744_327027,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110840_647544,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110847_703554,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110901_766873,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110922_887104,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_110929_941420,triangle,circle
+SNN,FIR,triangle/triangle_20261208_111012_182966,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_111115_542479,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_111122_581457,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_111129_638426,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_111157_798362,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_111211_878792,triangle,triangle
+SNN,FIR,circle/circle_20261208_111540_375221,circle,circle
+SNN,FIR,circle/circle_20261208_111547_414072,circle,circle
+SNN,FIR,circle/circle_20261208_111554_454491,circle,circle
+SNN,FIR,circle/circle_20261208_111601_510760,circle,circle
+SNN,FIR,circle/circle_20261208_111629_669918,circle,circle
+SNN,FIR,circle/circle_20261208_111636_710991,circle,circle
+SNN,FIR,circle/circle_20261208_111650_806487,circle,circle
+SNN,FIR,circle/circle_20261208_111733_046264,circle,circle
+SNN,FIR,circle/circle_20261208_111747_110390,circle,circle
+SNN,FIR,circle/circle_20261208_111808_230405,circle,circle
+SNN,FIR,circle/circle_20261208_111815_286521,circle,circle
+SNN,FIR,circle/circle_20261208_111822_325111,circle,circle
+SNN,FIR,circle/circle_20261208_111857_526166,circle,circle
+SNN,FIR,circle/circle_20261208_111939_766641,circle,circle
+SNN,FIR,circle/circle_20261208_111953_861871,circle,circle
+SNN,FIR,circle/circle_20261208_112014_981554,circle,circle
+SNN,FIR,circle/circle_20261208_112029_062461,circle,circle
+SNN,FIR,circle/circle_20261208_112036_102180,circle,circle
+SNN,FIR,circle/circle_20261208_112043_142286,circle,circle
+SNN,FIR,circle/circle_20261208_112118_342568,circle,circle
+SNN,FIR,circle/circle_20261208_112125_398188,circle,circle
+SNN,FIR,circle/circle_20261208_112139_462211,circle,circle
+SNN,FIR,circle/circle_20261208_112146_517989,circle,circle
+SNN,FIR,circle/circle_20261208_113109_166739,circle,circle
+SNN,FIR,circle/circle_20261208_113137_022765,circle,circle
+SNN,FIR,circle/circle_20261208_113150_958541,circle,circle
+SNN,FIR,circle/circle_20261208_113211_870692,circle,circle
+SNN,FIR,circle/circle_20261208_113218_831261,circle,circle
+SNN,FIR,circle/circle_20261208_113321_534744,circle,circle
+SNN,FIR,circle/circle_20261208_113328_510889,circle,circle
+SNN,FIR,circle/circle_20261208_113335_486760,circle,circle
+SNN,FIR,circle/circle_20261208_113356_398973,circle,circle
+SNN,FIR,circle/circle_20261208_113459_103105,circle,circle
+SNN,FIR,circle/circle_20261208_113513_039498,circle,circle
+SNN,FIR,circle/circle_20261208_113608_767233,circle,circle
+SNN,FIR,circle/circle_20261208_113622_703150,circle,circle
+SNN,FIR,circle/circle_20261208_113629_679590,circle,circle
+SNN,FIR,circle/circle_20261208_113704_511404,circle,circle
+SNN,FIR,circle/circle_20261208_113711_487165,circle,circle
+SNN,FIR,circle/circle_20261208_113753_295601,circle,circle
+SNN,FIR,circle/circle_20261208_113821_167929,circle,circle
+SNN,FIR,circle/circle_20261208_113835_103830,circle,circle
+SNN,FIR,circle/circle_20261208_113849_040114,circle,circle
+SNN,FIR,circle/circle_20261208_113930_847872,circle,circle
+SNN,FIR,circle/circle_20261208_114012_655837,circle,circle
+SNN,FIR,circle/circle_20261208_114033_568023,circle,circle
+SNN,FIR,circle/circle_20261208_114047_502728,circle,circle
+SNN,FIR,circle/circle_20261208_114108_416268,circle,circle
+SNN,FIR,circle/circle_20261208_114136_287682,circle,circle
+SNN,FIR,circle/circle_20261208_114143_247953,circle,circle
+SNN,FIR,circle/circle_20261208_114157_183948,circle,circle
+SNN,FIR,circle/circle_20261208_114204_160237,circle,circle
+SNN,FIR,circle/circle_20261208_114218_096122,circle,circle
+SNN,FIR,circle/circle_20261208_114225_072200,circle,circle
+SNN,FIR,circle/circle_20261208_114232_048031,circle,triangle
+SNN,FIR,circle/circle_20261208_114239_008638,circle,triangle
+SNN,FIR,circle/circle_20261208_114259_904321,circle,circle
+SNN,FIR,circle/circle_20261208_114306_880739,circle,circle
+SNN,FIR,circle/circle_20261208_114320_816285,circle,circle
+SNN,FIR,circle/circle_20261208_114327_776591,circle,circle
+SNN,FIR,stroke/stroke_20261208_101032_068000,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101045_988220,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101059_923862,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101113_844185,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101127_764587,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101141_684404,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101223_460291,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101251_300756,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101258_276364,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101319_155532,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101333_076169,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101340_036168,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101347_012167,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101353_956831,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_101449_652599,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_103959_044959,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104006_005365,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104040_806779,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104047_765875,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104157_366854,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104204_310600,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104211_285830,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104225_191468,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104253_030762,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104341_736111,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104348_711406,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104355_671382,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104451_335918,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104505_255945,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104519_175929,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104533_095962,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104600_936928,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104607_880498,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104614_856511,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104621_816736,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104649_640696,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104656_600616,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104724_456946,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104731_401571,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104745_321011,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104752_280646,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104806_201797,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104834_025179,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104847_945323,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104908_825997,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104922_745566,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104950_569665,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_104957_545706,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105100_169644,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105114_089025,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105121_050920,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105141_930513,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105148_890570,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105223_690541,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105258_474677,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105340_234773,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105401_098925,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105421_979052,stroke,stroke
+SNN,FIR,stroke/stroke_20261208_105428_954963,stroke,stroke
+SNN,IIR,idle/idle_20261208_083822_911707,idle,idle
+SNN,IIR,idle/idle_20261208_083930_247217,idle,idle
+SNN,IIR,idle/idle_20261208_083951_127427,idle,idle
+SNN,IIR,idle/idle_20261208_085158_051719,idle,idle
+SNN,IIR,idle/idle_20261208_085205_011991,idle,idle
+SNN,IIR,idle/idle_20261208_085218_915625,idle,idle
+SNN,IIR,idle/idle_20261208_085225_859518,idle,idle
+SNN,IIR,idle/idle_20261208_085300_612003,idle,idle
+SNN,IIR,idle/idle_20261208_085307_555819,idle,idle
+SNN,IIR,idle/idle_20261208_085349_267985,idle,idle
+SNN,IIR,idle/idle_20261208_085403_172236,idle,idle
+SNN,IIR,idle/idle_20261208_085437_924405,idle,idle
+SNN,IIR,idle/idle_20261208_085451_828426,idle,idle
+SNN,IIR,idle/idle_20261208_085526_596696,idle,idle
+SNN,IIR,idle/idle_20261208_085622_196561,idle,idle
+SNN,IIR,idle/idle_20261208_085649_988779,idle,idle
+SNN,IIR,idle/idle_20261208_085703_908382,idle,idle
+SNN,IIR,idle/idle_20261208_085806_468952,idle,idle
+SNN,IIR,idle/idle_20261208_085813_413179,idle,idle
+SNN,IIR,idle/idle_20261208_085841_220606,idle,idle
+SNN,IIR,idle/idle_20261208_085848_180520,idle,idle
+SNN,IIR,idle/idle_20261208_085855_125158,idle,idle
+SNN,IIR,idle/idle_20261208_085909_028727,idle,idle
+SNN,IIR,idle/idle_20261208_085922_932821,idle,idle
+SNN,IIR,idle/idle_20261208_090046_340738,idle,idle
+SNN,IIR,idle/idle_20261208_090107_206037,idle,idle
+SNN,IIR,idle/idle_20261208_090121_093367,idle,idle
+SNN,IIR,idle/idle_20261208_090141_957587,idle,idle
+SNN,IIR,idle/idle_20261208_090202_805271,idle,idle
+SNN,IIR,idle/idle_20261208_090209_765111,idle,idle
+SNN,IIR,idle/idle_20261208_090223_669270,idle,idle
+SNN,IIR,idle/idle_20261208_090230_613422,idle,idle
+SNN,IIR,idle/idle_20261208_090258_421305,idle,idle
+SNN,IIR,idle/idle_20261208_090305_381317,idle,idle
+SNN,IIR,idle/idle_20261208_090326_229368,idle,idle
+SNN,IIR,idle/idle_20261208_090333_189271,idle,idle
+SNN,IIR,idle/idle_20261208_090340_133415,idle,idle
+SNN,IIR,idle/idle_20261208_090354_037151,idle,idle
+SNN,IIR,idle/idle_20261208_090414_900614,idle,idle
+SNN,IIR,idle/idle_20261208_090435_733552,idle,idle
+SNN,IIR,idle/idle_20261208_090503_540935,idle,idle
+SNN,IIR,idle/idle_20261208_090510_501174,idle,idle
+SNN,IIR,idle/idle_20261208_090531_364997,idle,idle
+SNN,IIR,idle/idle_20261208_090538_293109,idle,idle
+SNN,IIR,idle/idle_20261208_090626_964775,idle,idle
+SNN,IIR,idle/idle_20261208_090701_717251,idle,idle
+SNN,IIR,idle/idle_20261208_090736_485206,idle,idle
+SNN,IIR,idle/idle_20261208_090743_429450,idle,idle
+SNN,IIR,idle/idle_20261208_090750_389045,idle,idle
+SNN,IIR,idle/idle_20261208_090757_349797,idle,idle
+SNN,IIR,idle/idle_20261208_090825_141415,idle,idle
+SNN,IIR,idle/idle_20261208_090832_101544,idle,idle
+SNN,IIR,idle/idle_20261208_090839_045482,idle,idle
+SNN,IIR,idle/idle_20261208_090845_988967,idle,idle
+SNN,IIR,idle/idle_20261208_090859_893851,idle,idle
+SNN,IIR,idle/idle_20261208_090906_853519,idle,idle
+SNN,IIR,idle/idle_20261208_090941_605729,idle,idle
+SNN,IIR,idle/idle_20261208_091002_454225,idle,idle
+SNN,IIR,idle/idle_20261208_091009_414400,idle,idle
+SNN,IIR,idle/idle_20261208_101908_544311,idle,idle
+SNN,IIR,square/square_20261208_091559_494628,square,square
+SNN,IIR,square/square_20261208_091613_399339,square,square
+SNN,IIR,square/square_20261208_091627_287114,square,square
+SNN,IIR,square/square_20261208_091655_111296,square,square
+SNN,IIR,square/square_20261208_091750_711443,square,square
+SNN,IIR,square/square_20261208_091804_630668,square,square
+SNN,IIR,square/square_20261208_091825_478931,square,square
+SNN,IIR,square/square_20261208_091832_422932,square,triangle
+SNN,IIR,square/square_20261208_091911_799638,square,square
+SNN,IIR,square/square_20261208_091932_664148,square,square
+SNN,IIR,square/square_20261208_091953_512188,square,square
+SNN,IIR,square/square_20261208_092007_432320,square,square
+SNN,IIR,square/square_20261208_092021_336343,square,square
+SNN,IIR,square/square_20261208_092410_180692,square,square
+SNN,IIR,square/square_20261208_092417_156649,square,square
+SNN,IIR,square/square_20261208_092939_527455,square,square
+SNN,IIR,square/square_20261208_093000_440305,square,square
+SNN,IIR,square/square_20261208_093014_376107,square,square
+SNN,IIR,square/square_20261208_093042_263936,square,square
+SNN,IIR,square/square_20261208_093117_111498,square,square
+SNN,IIR,square/square_20261208_093144_997621,square,square
+SNN,IIR,square/square_20261208_093158_934077,square,square
+SNN,IIR,square/square_20261208_093205_912060,square,square
+SNN,IIR,square/square_20261208_093240_757930,square,square
+SNN,IIR,square/square_20261208_093247_733963,square,square
+SNN,IIR,square/square_20261208_093254_711518,square,square
+SNN,IIR,square/square_20261208_095242_113755,square,square
+SNN,IIR,square/square_20261208_095316_912736,square,square
+SNN,IIR,square/square_20261208_095351_729214,square,square
+SNN,IIR,square/square_20261208_095358_689328,square,square
+SNN,IIR,square/square_20261208_095405_649583,square,square
+SNN,IIR,square/square_20261208_095412_610032,square,square
+SNN,IIR,square/square_20261208_095433_506079,square,square
+SNN,IIR,square/square_20261208_095447_425038,square,triangle
+SNN,IIR,square/square_20261208_095529_186255,square,square
+SNN,IIR,square/square_20261208_095624_882454,square,square
+SNN,IIR,square/square_20261208_095652_722594,square,square
+SNN,IIR,square/square_20261208_095659_697778,square,square
+SNN,IIR,square/square_20261208_095734_498187,square,square
+SNN,IIR,square/square_20261208_095741_458472,square,square
+SNN,IIR,square/square_20261208_095816_274631,square,square
+SNN,IIR,square/square_20261208_095844_114812,square,square
+SNN,IIR,square/square_20261208_095851_075311,square,square
+SNN,IIR,square/square_20261208_100035_491236,square,square
+SNN,IIR,square/square_20261208_100056_387905,square,square
+SNN,IIR,square/square_20261208_100103_347206,square,square
+SNN,IIR,square/square_20261208_100110_291558,square,square
+SNN,IIR,square/square_20261208_100117_267508,square,square
+SNN,IIR,square/square_20261208_100131_187141,square,square
+SNN,IIR,square/square_20261208_100138_147230,square,square
+SNN,IIR,square/square_20261208_100322_579554,square,square
+SNN,IIR,square/square_20261208_100432_195714,square,square
+SNN,IIR,square/square_20261208_100446_115642,square,square
+SNN,IIR,square/square_20261208_100453_075574,square,square
+SNN,IIR,square/square_20261208_100506_995411,square,square
+SNN,IIR,square/square_20261208_100534_835745,square,square
+SNN,IIR,square/square_20261208_100555_715598,square,square
+SNN,IIR,square/square_20261208_100609_651734,square,square
+SNN,IIR,square/square_20261208_100651_427773,square,square
+SNN,IIR,square/square_20261208_100712_307658,square,square
+SNN,IIR,triangle/triangle_20261208_101928_128372,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_101942_063740,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_101956_016977,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102030_847583,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102126_576593,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102215_360543,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102229_296703,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102250_192880,triangle,square
+SNN,IIR,triangle/triangle_20261208_102257_169039,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102325_040704,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102406_848419,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102413_824898,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102448_656642,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102502_592875,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102516_528768,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102523_504858,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102530_464916,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102551_360593,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102612_273182,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102647_120644,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102701_056498,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_105707_660300,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_105735_499581,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_105831_164174,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_105852_044619,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_105905_980079,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_105933_804193,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110001_644549,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110029_484230,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110057_308455,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110132_108469,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110139_068645,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110159_933059,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110234_732921,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110255_611912,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110337_357528,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110344_333616,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110358_237614,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110412_173367,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110426_077168,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110521_756697,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110528_717188,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110542_621407,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110603_501727,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110645_261699,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110737_285954,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110744_327027,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110840_647544,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110847_703554,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110901_766873,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110922_887104,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_110929_941420,triangle,circle
+SNN,IIR,triangle/triangle_20261208_111012_182966,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_111115_542479,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_111122_581457,triangle,circle
+SNN,IIR,triangle/triangle_20261208_111129_638426,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_111157_798362,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_111211_878792,triangle,triangle
+SNN,IIR,circle/circle_20261208_111540_375221,circle,triangle
+SNN,IIR,circle/circle_20261208_111547_414072,circle,circle
+SNN,IIR,circle/circle_20261208_111554_454491,circle,circle
+SNN,IIR,circle/circle_20261208_111601_510760,circle,circle
+SNN,IIR,circle/circle_20261208_111629_669918,circle,circle
+SNN,IIR,circle/circle_20261208_111636_710991,circle,circle
+SNN,IIR,circle/circle_20261208_111650_806487,circle,circle
+SNN,IIR,circle/circle_20261208_111733_046264,circle,circle
+SNN,IIR,circle/circle_20261208_111747_110390,circle,circle
+SNN,IIR,circle/circle_20261208_111808_230405,circle,circle
+SNN,IIR,circle/circle_20261208_111815_286521,circle,circle
+SNN,IIR,circle/circle_20261208_111822_325111,circle,circle
+SNN,IIR,circle/circle_20261208_111857_526166,circle,circle
+SNN,IIR,circle/circle_20261208_111939_766641,circle,circle
+SNN,IIR,circle/circle_20261208_111953_861871,circle,circle
+SNN,IIR,circle/circle_20261208_112014_981554,circle,circle
+SNN,IIR,circle/circle_20261208_112029_062461,circle,circle
+SNN,IIR,circle/circle_20261208_112036_102180,circle,circle
+SNN,IIR,circle/circle_20261208_112043_142286,circle,circle
+SNN,IIR,circle/circle_20261208_112118_342568,circle,circle
+SNN,IIR,circle/circle_20261208_112125_398188,circle,circle
+SNN,IIR,circle/circle_20261208_112139_462211,circle,circle
+SNN,IIR,circle/circle_20261208_112146_517989,circle,circle
+SNN,IIR,circle/circle_20261208_113109_166739,circle,circle
+SNN,IIR,circle/circle_20261208_113137_022765,circle,circle
+SNN,IIR,circle/circle_20261208_113150_958541,circle,circle
+SNN,IIR,circle/circle_20261208_113211_870692,circle,circle
+SNN,IIR,circle/circle_20261208_113218_831261,circle,circle
+SNN,IIR,circle/circle_20261208_113321_534744,circle,circle
+SNN,IIR,circle/circle_20261208_113328_510889,circle,circle
+SNN,IIR,circle/circle_20261208_113335_486760,circle,circle
+SNN,IIR,circle/circle_20261208_113356_398973,circle,circle
+SNN,IIR,circle/circle_20261208_113459_103105,circle,circle
+SNN,IIR,circle/circle_20261208_113513_039498,circle,circle
+SNN,IIR,circle/circle_20261208_113608_767233,circle,circle
+SNN,IIR,circle/circle_20261208_113622_703150,circle,circle
+SNN,IIR,circle/circle_20261208_113629_679590,circle,circle
+SNN,IIR,circle/circle_20261208_113704_511404,circle,circle
+SNN,IIR,circle/circle_20261208_113711_487165,circle,circle
+SNN,IIR,circle/circle_20261208_113753_295601,circle,circle
+SNN,IIR,circle/circle_20261208_113821_167929,circle,circle
+SNN,IIR,circle/circle_20261208_113835_103830,circle,circle
+SNN,IIR,circle/circle_20261208_113849_040114,circle,circle
+SNN,IIR,circle/circle_20261208_113930_847872,circle,circle
+SNN,IIR,circle/circle_20261208_114012_655837,circle,circle
+SNN,IIR,circle/circle_20261208_114033_568023,circle,circle
+SNN,IIR,circle/circle_20261208_114047_502728,circle,circle
+SNN,IIR,circle/circle_20261208_114108_416268,circle,circle
+SNN,IIR,circle/circle_20261208_114136_287682,circle,circle
+SNN,IIR,circle/circle_20261208_114143_247953,circle,circle
+SNN,IIR,circle/circle_20261208_114157_183948,circle,circle
+SNN,IIR,circle/circle_20261208_114204_160237,circle,circle
+SNN,IIR,circle/circle_20261208_114218_096122,circle,circle
+SNN,IIR,circle/circle_20261208_114225_072200,circle,circle
+SNN,IIR,circle/circle_20261208_114232_048031,circle,triangle
+SNN,IIR,circle/circle_20261208_114239_008638,circle,circle
+SNN,IIR,circle/circle_20261208_114259_904321,circle,circle
+SNN,IIR,circle/circle_20261208_114306_880739,circle,circle
+SNN,IIR,circle/circle_20261208_114320_816285,circle,circle
+SNN,IIR,circle/circle_20261208_114327_776591,circle,circle
+SNN,IIR,stroke/stroke_20261208_101032_068000,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101045_988220,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101059_923862,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101113_844185,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101127_764587,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101141_684404,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101223_460291,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101251_300756,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101258_276364,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101319_155532,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101333_076169,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101340_036168,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101347_012167,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101353_956831,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_101449_652599,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_103959_044959,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104006_005365,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104040_806779,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104047_765875,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104157_366854,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104204_310600,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104211_285830,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104225_191468,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104253_030762,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104341_736111,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104348_711406,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104355_671382,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104451_335918,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104505_255945,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104519_175929,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104533_095962,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104600_936928,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104607_880498,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104614_856511,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104621_816736,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104649_640696,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104656_600616,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104724_456946,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104731_401571,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104745_321011,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104752_280646,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104806_201797,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104834_025179,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104847_945323,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104908_825997,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104922_745566,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104950_569665,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_104957_545706,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105100_169644,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105114_089025,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105121_050920,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105141_930513,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105148_890570,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105223_690541,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105258_474677,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105340_234773,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105401_098925,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105421_979052,stroke,stroke
+SNN,IIR,stroke/stroke_20261208_105428_954963,stroke,stroke

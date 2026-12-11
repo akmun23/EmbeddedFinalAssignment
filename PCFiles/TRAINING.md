@@ -13,7 +13,7 @@ Preparation downloads the exact processed training archive from the
 versioned GitHub release `gesture-training-data-v2`, verifies SHA-256, and
 installs it at `.build/trainingData_OAS_v2/`. The trainers also install it
 automatically on first use. All three final network trainers use
-this dataset by default, with their own sampling recipes. Previous caches are not silently reused.
+this dataset by default, with their own sampling recipes. Caches of other archive versions are not reused.
 
 | Source | Training recordings |
 |---|---:|
@@ -24,10 +24,10 @@ this dataset by default, with their own sampling recipes. Previous caches are no
 | Independent synthetic (S), difficult boundary v2 | 600 |
 | Total | 6,575 |
 
-There are also 299 unchanged original validation recordings. Each recording
+There are also 299 original validation recordings. Each recording
 contains 147 samples × 6 axes in Raw/FIR/IIR, with Q6 and Q12 representations.
 All generated data are training-only; lineage identifies each augmentation's
-original parent and the synthetic generator. No test recordings are included.
+original parent and the synthetic generator.
 
 The source fractions are 1/6 O, 2/3 A, 1/6 S (16/64/16 at batch size 96).
 Within each source, per-batch class quotas are balanced across available classes; fractional source quotas carry across batches.
@@ -36,11 +36,6 @@ physics, 20% regular and 10% difficult. Synthetic circles use original physics
 only. Idle and stroke use measured and augmented data. Sampling weights
 are stored per recording in the manifest and honored by the shared sampler.
 
-The dataset mixture was selected using a historical compact-CNN experiment, not the deployed GeoCNN. That experimental network is no longer a supported component. The eight-way source-ratio sweep (six seeds each) found 98.51% on 500 real
-recordings × 3 filters at 16/64/16, versus 98.43% at 32/48/16 and 97.32%
-without synthetic data. This is not a blind test or evidence
-that every network will attain this accuracy. The released archive freezes
-the tested windows; different trainers retain their own models and recipes.
 Use `--archive path/to/gesture-training-data-v2.tar` for offline installation.
 
 ## Geometric CNN
@@ -50,10 +45,10 @@ CNN (11,408 MACs/inference), feature scaler, class order and confirmation
 thresholds. Six training seeds achieved 5,373/5,382 correct original
 validation predictions (99.83%). All 648 expected continuous detections
 were confirmed exactly once, with no incorrect geometric class entries
-and all 324 inter-gesture stroke–idle–stroke sequences preserved.
+and all 324 inter-gesture stroke, idle, stroke sequences preserved.
 Across all six seeds, the shortest correct run is 31 and the longest
-incorrect geometric run is 22 predictions. These are repeatedly used
-validation/calibration recordings, not an independent test.
+incorrect geometric run is 22 predictions. The validation and calibration recordings were used repeatedly to choose
+the model, so these figures are not independent estimates.
 
 For each compensated Q6 window of 147 samples, reconstruct the 3D path,
 select 37 fixed time indices and resample to 16 equally spaced arc-length
@@ -69,31 +64,29 @@ Conv1d (output, input, kernel), Linear (output, input).
 Argmax, then confirm a candidate class after 27 consecutive predictions
 for square/triangle/circle or 10 for idle/stroke.
 
-Historical exported model: 4,000 updates; historical batch quotas 6 O / 96 A / 26 S. New training uses the shared v2 source fractions. Keep 30% of
+Training uses the shared v2 source fractions. Keep 30% of
 windows unchanged, shift 45% by ±8 or ±16 samples, and truncate 25%
 by ±32, ±48, ±64 or ±80 samples with compensated-zero padding. Assign
 truncated geometric examples to stroke if the retained original path
 fraction is below 60%; otherwise retain their original label. These
 are training augmentations, not new independent S data. Validation
-windows are unchanged. The exported default seed retrained to identical
+windows get no augmentation. Training with the exported default seed reproduces identical
 weights and scaler on the tested GPU/software environment.
 
 A 257-entry mantissa square-root/reciprocal LUT and quarter-wave sine LUT
 (24 fractional table bits, 16 interpolation fraction bits) changed one
 of 360,036 raw predictions across all six models and 60,006 windows.
-No continuous predictions or confirmed transitions changed. Remaining
-arithmetic was floating point: full fixed-point verification and
-FPGA synthesis are still required. See
+No continuous predictions or confirmed transitions changed. The HLS cores
+`geometry_features` and `geometry_cnn` use the same tables and match the
+fixed-point model bit for bit in C simulation. See
 `CNN_geo/models/geometry_classifier_metrics.json` for aggregate metrics.
 
 `trainGeometryClassifier.py` also reports, for the 299 validation recordings, the longest run of the true shape and of
 a wrong shape when the window slides over each whole recording (a shape is confirmed after 27 equal predictions).
-Training with real recorded context around the originals instead of zero-motion padding was tried (six seeds) and did
-not beat the exported model on the continuous calibration recordings, so it was not kept.
 
 ## Spiking neural network
 
-The deployed SNN is direct_mix_late_pointwise, seed 44, epoch 59. Its quantized export and golden scores are tracked; the following training entry point is a starting point for retraining, not a guarantee of reproducing the frozen checkpoint:
+The deployed SNN is direct_mix_late_pointwise, seed 44, epoch 59. Its quantized export and golden scores are tracked; the following training entry point is a starting point for training a new checkpoint, not a guarantee of reproducing the deployed checkpoint:
 
 ```bash
 python SNN/sweep_snn_gyro_synthetic.py --noise .2 --synthetic 0.3333333333333333 --workers 1 --threads 2 --seed 44
@@ -140,9 +133,9 @@ The exporter also derives per-layer HLS MAC accumulator widths from a
 worst-case bound over the full signed activation range and quantized weights.
 The strided HLS core uses three convolutions (8→12, 12→12, 12→12; kernel/stride
 7/4, 5/2, 5/2), four rounded average bins plus a global maximum, and a
-60→5 classifier. The top-level streaming interface is unchanged.
+60→5 classifier.
 
-The checked-in model package is the selected V3 export. Retraining and exporting replaces the tracked constants and vectors; inspect the resulting diff before committing.
+The checked-in model package is the selected export. Training and exporting overwrite the tracked constants and vectors.
 
 The core lives in `VitisFiles/hls/CNN_direct/` and uses `VitisFiles/hls/tb_window_cnn.cpp`.
 Run the repository's Vitis HLS Tcl flow from the root; it builds the bundled model package:

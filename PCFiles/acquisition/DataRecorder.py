@@ -199,15 +199,15 @@ def record_fpga_tests(args):
             folder = root / shape
             folder.mkdir(parents=True, exist_ok=True)
             for trial in range(count(shape), args.repetitions):
-                print(f"[{trial+1}/{args.repetitions}] {shape}: WAIT — hold still", flush=True)
+                print(f"[{trial+1}/{args.repetitions}] {shape}: WAIT. Hold still.", flush=True)
                 cues = {}
                 def cue(index, rate):
                     if index >= round(rate) and "go" not in cues:
                         cues["go"] = index
-                        print(f"\aGO — {'hold naturally; no deliberate shape' if shape == 'idle' else 'draw ONE ' + shape}", flush=True)
+                        print(f"\aGO. {'hold naturally; no deliberate shape' if shape == 'idle' else 'draw ONE ' + shape}", flush=True)
                     if index >= round(4*rate) and "stop" not in cues:
                         cues["stop"] = index
-                        print("\aWAIT — stop and hold still", flush=True)
+                        print("\aWAIT. Stop and hold still.", flush=True)
                 rec = capture_serial(args.port, 8, sample_callback=cue)
                 if set(cues) != {"go", "stop"}:
                     raise ValueError("Missing gesture cue boundaries")

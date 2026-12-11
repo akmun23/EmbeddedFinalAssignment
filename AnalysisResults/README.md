@@ -1,45 +1,50 @@
 # Reproducible report measurements
 
-The final system has three classifiers: GeoCNN, Direct CNN V3 and SNN.
+The system has three classifiers: GeoCNN, Direct CNN and SNN.
 
-From the repository root:
+From the repository root (the hardware collector reads the reports of the Vivado and HLS builds, so run it after those builds have finished):
 
 ```sh
 python3 -m pip install -r CNN_geo/training-requirements.txt
-python3 AnalysisResults/generate_figures.py
-python3 AnalysisResults/evaluate_networks.py --vitis-include /path/to/Vitis/include
+python3 AnalysisResults/standard/evaluate_standard.py --split validation
 python3 AnalysisResults/collect_hardware.py
 ```
 
-The first command after installation generates seven figures in SVG and PNG
-under `.build/report_figures`, without training or FPGA tools. Evaluation
-compiles the tracked HLS tops with g++ and compares all three networks on
-the same 500 cue-aligned test recordings in all three modes. GeoCNN uses
-Q6 inputs; the other two use normalized Q12 inputs. This is fixed-point
-software inference, not a continuous gesture event or on-board test.
-The evaluation preserves per-recording predictions, confusion matrices,
-macro F1 and model/source hashes. The test recordings have been used
-during development and are not an untouched final generalization study.
+The first command after installation compiles the tracked HLS tops with g++
+(set `VITIS_INCLUDE` to the Vitis `include` directory) and runs GeoCNN, Direct
+CNN and the SNN on the same
+299 original validation recordings in all three filter modes (897 windows),
+through one metric code: accuracy with Wilson intervals, class precision,
+recall and F1, confusion matrices and exact McNemar tests.
+GeoCNN uses Q6 inputs; the other two use normalized Q12 inputs. This is
+fixed-point software inference on windowed recordings, not a continuous
+gesture event or on-board test. `standard/train_protocol.py` trains all
+three networks in floating point under one shared recipe (same data draws,
+same 2,880 updates, three seeds) so that differences between the networks do
+not come from different training. `standard/protocol.md` lists what is
+identical and what is model-specific, and `standard/RESULT.md` holds the
+numbers and the limitations. All recordings come from one person, so the figures
+describe that person only.
 
-- `classification/`: common fixed-point test results and GeoCNN continuous
-  validation (threshold 27; original validation recordings).
-- `hardware/`: final HLS latency, estimated resources and timing;
+- `standard/`: the common evaluation harness, the shared training protocol and
+  their results (deployed fixed-point models and float models trained with one recipe).
+- `classification/`: GeoCNN continuous validation
+  (`geo_continuous_validation.json`, threshold 27; original validation
+  recordings).
+- `hardware/`: HLS latency, estimated resources and timing;
   whole-design placed utilization and post-route timing for the three DFX
-  configurations; PR Verify evidence; historical optimization sweeps.
+  configurations; PR Verify evidence; optimization sweeps.
   HLS BRAM18K estimates and Vivado BRAM36-equivalent tile counts are distinct.
 - `dataset/`: exact released sample selection and sampling weights,
-  normalization, generator quality reports and 234 historical dataset
-  selection runs. The selection studies used an experimental compact CNN
-  that is not part of the final system. They are development evidence,
-  not accuracy measurements of the three deployed models.
+  normalization and generator quality reports.
 
-Existing calibration results and MATLAB filter/sampling analyses remain in
-their original tracked locations. Generate new plots from the tracked data
-rather than committing duplicate images.
+Calibration results and MATLAB filter/sampling analyses are in their tracked
+locations. Generate plots from the tracked data rather than committing
+duplicate images.
 
 ## Dataset and model provenance
 
-Install the frozen dataset with
+Install the training dataset with
 `python3 PCFiles/dataset/prepareTrainingMixture.py`. The release archive is
 checksum-pinned. The selected generation code is in
 `PCFiles/dataset/release/`; `python3 PCFiles/dataset/regenerateRelease.py`
@@ -48,17 +53,25 @@ was verified against the already generated components: every array matched
 the release. A new complete generator run has not been verified.
 
 The final GeoCNN model, all three sets of HLS constants and regression vectors
-are tracked. The exact Direct CNN V3 and SNN floating-point training
-checkpoints and their training histories were unavailable in this checkout.
-Do not use the older Direct CNN checkpoint in place of V3. The deployed
-integer inference can be reproduced without either missing checkpoint.
+are tracked. The floating-point training checkpoints and training histories
+of the deployed Direct CNN and SNN are not part of the repository. The deployed
+integer inference can be reproduced without them.
 The SNN recipe and exporter are documented in SNN/README.md.
 
 ## Hardware verification
 
-The updated Tcl successfully reconstructed a fresh block design using the
-current exported HLS IP. The existing final implementation passed setup
-and hold timing and PR Verify. A complete new synthesis/place/route from
-a clean checkout has not been run as part of this audit. An intermittent
-runtime DFX bitstream error was previously observed; its cause has not
-been established. The live FPGA was not changed during this audit.
+The integration Tcl was run end to end from the tracked sources and the
+exported HLS IP (the Vitis HLS export directories under `VitisFiles/hls`):
+synthesis, place and route of all three configurations (GeoCNN, Direct CNN,
+SNN) met setup and hold timing and PR Verify passed. The reports in `hardware/`
+are from that run. The SNN's HLS numbers in `hardware/summary.json` are Vitis HLS
+estimates (they overstate LUT and BRAM: 21,403 estimated LUT against 8,033 after
+place and route out of context, see `VitisFiles/hls/SNN/README.md`); the
+placed utilization is the whole design, static part and network.
+
+The design ran 792,000 back-to-back partial loads in three 600 s stress runs
+without a failed load. The gesture firmware ran four 284 s captures
+on the same bitstream (53,015 samples, 52,427 result frames) with no deadline
+miss, fault, sequence gap or CRC error. The time from a sample frame to its
+result frame has a median of 5.99 ms, a 99th percentile of 6.25 ms and a
+maximum of 9.07 ms.

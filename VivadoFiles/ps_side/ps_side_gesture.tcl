@@ -5,8 +5,8 @@ create_bd_intf_port -mode Master -vlnv xilinx.com:interface:ddrx_rtl:1.0 DDR
 create_bd_intf_port -mode Master -vlnv xilinx.com:display_processing_system7:fixedio_rtl:1.0 FIXED_IO
 create_bd_intf_port -mode Master -vlnv xilinx.com:interface:bram_rtl:1.0 BRAM_PORTA
 set_property -dict [list CONFIG.MASTER_TYPE BRAM_CTRL CONFIG.READ_WRITE_MODE READ_WRITE] [get_bd_intf_ports BRAM_PORTA]
-create_bd_port -dir I -type clk clk
-set_property CONFIG.FREQ_HZ 125000000 [get_bd_ports clk]
+# The whole PL runs from the PS clock FCLK1 (125 MHz, IO PLL / 8), exported as 'clk'.
+create_bd_port -dir O -type clk clk
 create_bd_port -dir I -type rst rst
 set_property CONFIG.POLARITY ACTIVE_HIGH [get_bd_ports rst]
 create_bd_port -dir O -type rst capture_rst
@@ -20,6 +20,8 @@ set start [string first {set_property -dict [list} $ps_script [string first {set
 set stop [string first {] $processing_system7_0} $ps_script $start]
 if {$start < 0 || $stop < 0} {error "Could not locate PS board configuration"}
 eval [string range $ps_script $start [expr {$stop+[string length {] $processing_system7_0}]-1}]]
+set_property -dict [list CONFIG.PCW_EN_CLK1_PORT 1 CONFIG.PCW_FPGA1_PERIPHERAL_FREQMHZ 125] [get_bd_cells processing_system7_0]
+connect_bd_net [get_bd_pins processing_system7_0/FCLK_CLK1] [get_bd_ports clk]
 set_property CONFIG.PCW_USE_S_AXI_HP0 1 [get_bd_cells processing_system7_0]
 set_property CONFIG.PCW_S_AXI_HP0_DATA_WIDTH 64 [get_bd_cells processing_system7_0]
 create_bd_intf_port -mode Master -vlnv xilinx.com:interface:aximm_rtl:1.0 M_AXI_DFX

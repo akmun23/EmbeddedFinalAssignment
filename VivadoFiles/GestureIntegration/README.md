@@ -1,6 +1,6 @@
 # Gesture integration
 
-Separate project under `Vivado/GestureIntegration/`. The original acquisition project is under `Vivado/IMU_data_transmitter/`. Both reference `Vivado/ip/` and the shared RTL in `VivadoFiles/`.
+Separate project under `Vivado/GestureIntegration/`. The acquisition project is under `Vivado/IMU_data_transmitter/`. Both reference `Vivado/ip/` and the shared RTL in `VivadoFiles/`.
 
 ## Build
 
@@ -32,7 +32,7 @@ writes `geo.bin`, `direct.bin` and `snn.bin`, which the firmware embeds.
 
 The top-level GestureIntegration BD connects six static containers and one reconfigurable container:
 
-- IMU_Data_fetcher (shared with the original project)
+- IMU_Data_fetcher (shared with the acquisition project)
 - DataHandler_parallel (CDC, compensation, FIR/IIR, synchronization, decimation)
 - bramHandling_gesture (sample/result writers and write-priority arbiter sharing one dual-port BRAM)
 - Inference (frame/DFX scheduler, tuple window, network runner and normalizer)
@@ -55,7 +55,7 @@ AXI base `0x40000000`, 16 KiB aperture, same 125 MHz clock for both BRAM ports. 
 | Offset | Value |
 |---|---|
 | 0 | Committed tuple count (uint32, modulo 2^32) |
-| 4 | Fault word, always 0 (kept so the PS layout is unchanged) |
+| 4 | Fault word, always 0 (reserved) |
 | 8 | Format magic 0x494D5531 |
 | 12 | Capacity 256 |
 | 64 + 40*(sequence % 256) | Compensated source index |
@@ -87,7 +87,7 @@ cc -std=c11 -Wall -Wextra -Werror -IVitisFiles/application -IVitisFiles/applicat
 `imu_window` (`Inference/window.vhd`) stores the 288-bit Raw/FIR/IIR tuple in a 512-sample ring. The runner replays each 147-sample window three times per network, selecting Raw, FIR and IIR in order, then advances the window by one sample. The first commit after DFX is ready releases the window from reset. The first frame ends 147 commits later (about 3 s). `result_sequence` is the zero-based index of that last commit. The deadline flag records a later commit while the frame is busy.
 
 
-One transaction = one chronological window of 147 samples, on a 96-bit ready/valid interface (GX GY GZ AX AY AZ, low to high). The static FSM sends exactly 147 accepted samples, then waits for one three-bit class (0–4). No model or filter identity enters the NN. Each active network always executes Raw, FIR, IIR in that order. Geometry receives Q6; Direct CNN and SNN receive Q12 from the existing normalizer. The initial RM is GeoCNN. Across frames the scheduler alternates Geo→Direct→SNN and SNN→Direct→Geo, requiring two configuration requests per frame. All nine results use the same snapshotted committed window end, and publish together in fixed model-major/filter-minor order. The late flag is explicit; the fault flag is always 0. Acquisition retains priority on BRAM port B; the PS reads port A independently. All three RMs, the result transport and the PL-controlled ICAPE2 reconfiguration run on the board (see Board test).
+One transaction = one chronological window of 147 samples, on a 96-bit ready/valid interface (GX GY GZ AX AY AZ, low to high). The static FSM sends exactly 147 accepted samples, then waits for one three-bit class (0 to 4). No model or filter identity enters the NN. Each active network always executes Raw, FIR, IIR in that order. Geometry receives Q6; Direct CNN and SNN receive Q12 from the normalizer. The initial RM is GeoCNN. Across frames the scheduler alternates Geo→Direct→SNN and SNN→Direct→Geo, so the PL scheduler requests two swaps per frame. All nine results use the same snapshotted committed window end, and publish together in fixed model-major/filter-minor order. The late flag is explicit; the fault flag is always 0. Acquisition retains priority on BRAM port B; the PS reads port A independently. All three RMs, the result transport and the PL-controlled ICAPE2 reconfiguration run on the board (see Board test).
 
 The XSim test `sim/tb_inference_scheduler.vhd` checks window sliding, backpressure, normalization, concurrent writes, PS reads, deadline detection and capture reset during a partial transfer. It models RM and DFX latency. `sim/tb_window.vhd` checks stride, repeated passes, a full buffer and output stalls.
 
@@ -101,7 +101,7 @@ xelab -debug off tb_dfx_control -s dfx && xsim dfx -runall
 
 ## Result ring and PC communication
 
-The existing BRAM writer is instantiated a second time for results. Both rings fit in the original 16 KiB BRAM aperture. Port B prioritizes acquisition writes, then result writes; the PS uses port A.
+The BRAM writer is instantiated a second time for results. Both rings fit in the 16 KiB BRAM aperture. Port B prioritizes acquisition writes, then result writes; the PS uses port A.
 
 Result region starts at byte 10304 (0x2840), immediately after the sample region. The same four-word header holds committed result count, fault, format magic and capacity. Each of the 256 result slots contains two 32-bit words:
 
@@ -112,23 +112,17 @@ Result count advances only after both words are written. The result ordinal is i
 
 UART packets: sync bytes D3 91, type (1 sample, 2 result, 3 reset, 4 fault), little-endian uint32 sequence, payload and CRC16/CCITT-FALSE (init FFFF). Sample packets are 49 bytes (source index + 18 signed Q6 channels in Raw/FIR/IIR and AX/AY/AZ/GX/GY/GZ order). All other packets are 13 bytes (one uint32 payload). Result payload is the packed status/class word; reset payload is next result ordinal; fault payload encodes the source and code.
 
-Launch `PCFiles/gui/main.py`, use Start Recording, select the UART device and duration (default 10 s). The PC first collects 146 actual history samples, then the requested duration at the measured decimated rate. It waits for the final matching nine-class result, rejects sequence gaps, faults, resets and CRC errors, and saves through the existing NPZ replay format. Acquisition and inference continue independently of the recording dialog. The firmware does not yet transmit hardware model IDs or calibration constants; those are not claimed as verified in the recording metadata. On-board UART, three-RM switching and stationary inference passed for an earlier build (see Board test); repeat on the new build.
+Launch `PCFiles/gui/main.py`, use Start Recording, select the UART device and duration (default 10 s). The PC first collects 146 actual history samples, then the requested duration at the measured decimated rate. It waits for the final matching nine-class result, rejects sequence gaps, faults, resets and CRC errors, and saves in the NPZ replay format. Acquisition and inference continue independently of the recording dialog. The firmware does not transmit hardware model IDs or calibration constants; those are not claimed as verified in the recording metadata. On-board UART and three-RM switching are covered in the Board test section.
 
 ## Verification
 
-The previous hardware build with the acquisition handshake passed 125 MHz
-timing (WNS +0.267 ns, WHS +0.050 ns), burst-input simulation (848 raw
-inputs, 64 complete filtered tuples, 4 decimated commits), and a ten-second
-stationary board recording (490 windows, 1,470 bit-exact classifications,
-no stream faults or missed deadlines).
-
 The direct-register fetcher can deliver irregular or duplicate readouts.
-The existing FPGA FIFO serializes the filter transactions and detects
-overflow; the permanent sensor-internal FIFO acquisition is not implemented.
+The FPGA FIFO serializes the filter transactions and gates writes when
+full; the permanent sensor-internal FIFO acquisition is not implemented.
 
 ## DFX infrastructure
 
-The static DFX.bd uses AMD DFX Controller v1.0 and ICAP arbiter v1.0, as in Assignment 2. A single virtual socket has three hardware trigger entries: GeoCNN=0, Direct CNN=1, SNN=2. The IP reads the bitstream from DDR via HP0 and drives ICAPE2 X32 at PS FCLK0 (100 MHz). Control and data acquisition remain at 125 MHz. PS GP0 accesses the configuration registers at 0x40020000 and the one-bit arm register at 0x40030000; the sample/result BRAM map is unchanged.
+The static DFX.bd uses AMD DFX Controller v1.0 and ICAP arbiter v1.0. A single virtual socket has three hardware trigger entries: GeoCNN=0, Direct CNN=1, SNN=2. The IP reads the bitstream from DDR via HP0 and drives ICAPE2 X32 at PS FCLK0 (100 MHz). Control and data acquisition run at 125 MHz from PS FCLK1 (see PL clock source). PS GP0 accesses the configuration registers at 0x40020000 and the one-bit arm register at 0x40030000.
 
 `dfx_control.vhd` isolates the partition before raising a trigger, then waits for the VSM to decouple and release the new module before pulsing `cfg_done`. While isolated, it holds `cfg_ready` low and blocks the RM's ready and result_valid. Capture reset clears any partial window in the loaded RM and runner. The DFX controller stays live. If Direct CNN was loaded, the scheduler loads GeoCNN or SNN before starting a new frame.
 
@@ -139,12 +133,14 @@ The default build embeds the partials of all three RMs (GeoCNN, direct CNN, SNN)
 
 `tb_dfx_control` checks arming, triggers, decouple, reset, completion and isolation of ready/result_valid using a simulated VSM.
 
+### PL clock source
+
+Everything in the PL except the ICAP side runs from one 125 MHz clock: GP0, HP0, the DFX controller, the IMU fetcher logic and all RTL and HLS cores. The SPI clock of the IMU fetcher is that clock divided by 24. It is PS FCLK1 (IO PLL 1000 MHz / 8) and leaves the block design on the output port `clk`; `scripts/setup_integration_vivado.tcl` drops the `sysclk` constraints of `PYNQ-Z2 v1.0.xdc` for this design and constrains the 125 MHz / 24 SPI clock derived from FCLK1.
 
 ## Board test
 
-An earlier build of all three RMs ran on the PYNQ-Z2 (Vivado 2025.2, WNS +0.106 ns, WHS +0.016 ns in `impl_1`, `impl_direct` and `impl_snn`).
-A 3-minute UART capture after programming: 49.0 samples/s and 49.0 nine-class results/s, every result at most one
-sample behind the newest sample, no deadline misses, faults, sequence gaps or CRC errors. Connect via JTAG and UART (usually /dev/ttyUSB1), with the IMU connected
-according to the XDC.
+All three RMs (Vivado 2025.2, `impl_1`, `impl_direct` and `impl_snn` meet timing at the 8 ns clock) run on the PYNQ-Z2.
+Four UART captures of 284 s each after JTAG programming gave 53,015 samples and 52,427 result frames: 49.27 samples/s and 49.27 nine-class results/s, no sequence gaps, no CRC errors, no deadline-miss or fault flag in any result frame and no result stall. The time from a sample frame to its result frame (host timestamps, about 1 ms resolution) has a median of 5.99 ms, a 99th percentile of 6.25 ms and a maximum of 9.07 ms; 1 of the 52,427 frames took longer than 9 ms. A JTAG read of the DFX controller status at the end of each run shows no error; the PL scheduler requests two swaps per frame, so the state field changes between reads. The reconfiguration stress test ran 792,000 back-to-back partial loads in three 600 s runs without a failed load.
+Connect via JTAG and UART (usually /dev/ttyUSB1), with the IMU connected according to the XDC.
 
-The current retrained GeoCNN is seed 8128. Its fixed-point validation has 897/897 correct one-shot decisions and 88,032 continuous windows; shortest correct geometric run 32, longest wrong geometric run 14 (confirmation threshold 27). These are validation results, not a fresh on-board measurement.
+The GeoCNN is seed 8128. Its fixed-point validation has 897/897 correct one-shot decisions and 88,032 continuous windows; shortest correct geometric run 32, longest wrong geometric run 14 (confirmation threshold 27). These are offline validation results.

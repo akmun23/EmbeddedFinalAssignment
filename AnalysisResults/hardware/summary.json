@@ -43,58 +43,58 @@
     },
     "SNN": {
       "clock_ns": 8.0,
-      "uncertainty_ns": 1.6,
-      "estimated_period_ns": 6.399,
-      "estimated_slack_ns": 0.001,
-      "min_cycles": 73567,
-      "max_cycles": 73567,
-      "max_latency_us": 588.536,
-      "dsp": 4,
-      "bram18k": 31,
-      "lut": 19156,
-      "ff": 12363
+      "uncertainty_ns": 0.96,
+      "estimated_period_ns": 7.038,
+      "estimated_slack_ns": 0.002,
+      "min_cycles": 77678,
+      "max_cycles": 90617,
+      "max_latency_us": 724.936,
+      "dsp": 10,
+      "bram18k": 44,
+      "lut": 21403,
+      "ff": 13398
     }
   },
   "implementation": {
     "GeoCNN": {
-      "wns_ns": 0.041,
-      "tns_ns": 0.0,
-      "setup_failing_endpoints": 0,
-      "whs_ns": 0.054,
-      "ths_ns": 0.0,
-      "hold_failing_endpoints": 0,
-      "placed_lut": 21072,
-      "placed_ff": 25590,
-      "placed_bram36_equivalent": 19.5,
-      "placed_dsp": 12
-    },
-    "Direct CNN": {
-      "wns_ns": 0.041,
-      "tns_ns": 0.0,
-      "setup_failing_endpoints": 0,
-      "whs_ns": 0.049,
-      "ths_ns": 0.0,
-      "hold_failing_endpoints": 0,
-      "placed_lut": 16771,
-      "placed_ff": 19908,
-      "placed_bram36_equivalent": 13.0,
-      "placed_dsp": 13,
-      "pr_verify_passed": true
-    },
-    "SNN": {
-      "wns_ns": 0.041,
+      "wns_ns": 0.003,
       "tns_ns": 0.0,
       "setup_failing_endpoints": 0,
       "whs_ns": 0.052,
       "ths_ns": 0.0,
       "hold_failing_endpoints": 0,
-      "placed_lut": 19948,
-      "placed_ff": 24278,
-      "placed_bram36_equivalent": 23.0,
+      "placed_lut": 21074,
+      "placed_ff": 25616,
+      "placed_bram36_equivalent": 19.5,
+      "placed_dsp": 12
+    },
+    "Direct CNN": {
+      "wns_ns": 0.003,
+      "tns_ns": 0.0,
+      "setup_failing_endpoints": 0,
+      "whs_ns": 0.037,
+      "ths_ns": 0.0,
+      "hold_failing_endpoints": 0,
+      "placed_lut": 16771,
+      "placed_ff": 19909,
+      "placed_bram36_equivalent": 13.0,
       "placed_dsp": 13,
+      "pr_verify_passed": true
+    },
+    "SNN": {
+      "wns_ns": 0.003,
+      "tns_ns": 0.0,
+      "setup_failing_endpoints": 0,
+      "whs_ns": 0.052,
+      "ths_ns": 0.0,
+      "hold_failing_endpoints": 0,
+      "placed_lut": 21159,
+      "placed_ff": 25562,
+      "placed_bram36_equivalent": 17.5,
+      "placed_dsp": 18,
       "pr_verify_passed": true
     }
   },
   "notes": "HLS estimates per core; Vivado utilization is whole-design placed utilization, not RM-only or routed power. Timing is post-route physical optimization.",
-  "full_bitstream_sha256": "49409f693719dadc11baf0fb2ffe743e28797f21041da0fd079f62cf306ceb0e"
+  "full_bitstream_sha256": "298d9576a76ee4d0e872b068342bfe4ff9892ca7aa677b4ea91e5153ddcf95ad"
 }

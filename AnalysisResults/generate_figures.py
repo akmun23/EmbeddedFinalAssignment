@@ -42,7 +42,7 @@ def main(output):
                 ax.text(b,a,str(cm[a,b]),ha="center",va="center",fontsize=8,color="white" if cm[a,b]>55 else "#222")
             ax.set(xticks=range(5),yticks=range(5),xticklabels=classes,yticklabels=classes)
             ax.tick_params(axis="x",rotation=40,labelsize=7);ax.tick_params(axis="y",labelsize=7)
-            ax.set_title(f"{n} — {('Raw','FIR','IIR')[j]}",fontsize=10)
+            ax.set_title(f"{n} ({('Raw','FIR','IIR')[j]})",fontsize=10)
             ax.set_xlabel("Predicted");ax.set_ylabel("True")
     for ext in ("svg","png"):fig.savefig(output/f"confusion_matrices.{ext}",dpi=200,bbox_inches="tight")
     plt.close(fig)

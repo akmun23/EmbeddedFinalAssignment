@@ -1,0 +1,13 @@
+network_a,network_b,mode,both_correct,a_only_correct,b_only_correct,both_wrong,p_exact_two_sided
+GeoCNN,Direct CNN,unfiltered,282,14,3,0,0.012725830078125
+GeoCNN,Direct CNN,FIR,294,4,1,0,0.375
+GeoCNN,Direct CNN,IIR,294,4,1,0,0.375
+GeoCNN,Direct CNN,pooled,870,22,5,0,0.0015137195587158203
+GeoCNN,SNN,unfiltered,283,13,3,0,0.021270751953125
+GeoCNN,SNN,FIR,293,5,1,0,0.21875
+GeoCNN,SNN,IIR,291,7,1,0,0.0703125
+GeoCNN,SNN,pooled,867,25,5,0,0.0003249142318964005
+Direct CNN,SNN,unfiltered,277,8,9,5,1.0
+Direct CNN,SNN,FIR,291,4,3,1,1.0
+Direct CNN,SNN,IIR,289,6,3,1,0.5078125
+Direct CNN,SNN,pooled,857,18,15,7,0.7283324808813632

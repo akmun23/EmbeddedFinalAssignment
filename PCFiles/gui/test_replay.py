@@ -131,7 +131,7 @@ def main():
     assert not window.ref_net.model().item(1).isEnabled()
     assert not window.ref_net.model().item(2).isEnabled()
     window.ref_mode.setCurrentIndex(1)
-    assert window.table.item(1,0).text() == "—"
+    assert window.table.item(1,0).text() == "n/a"
     # A confirmed class is dated back to the start of its run; a prediction outside any confirmed run stays visible
     # as pending (" ·").
     window.select_window(0)
@@ -152,7 +152,7 @@ def main():
     window.thresholds = window.recording.thresholds.copy()
     window.recompute()
     window.select_window(len(window.recording.times)-1)
-    assert window.table.item(0,0).text() != "—"
+    assert window.table.item(0,0).text() != "n/a"
     window.all_streams.setChecked(True)
     window.prediction_view.setCurrentIndex(1)
     window.mode_view.setCurrentIndex(2)

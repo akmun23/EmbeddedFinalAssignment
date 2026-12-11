@@ -54,7 +54,7 @@ disp(summary);
 for className = ["square", "triangle", "circle", "stroke"]
     candidates = guidedCaptures(dataDir, className);
     if isempty(candidates)
-        % Use recorded pre-roll from a calibration-session gesture if needed.
+        % Use recorded pre-roll from a calibration gesture recording if needed.
         candidates = continuousCaptures(dataDir, className);
     end
     assert(~isempty(candidates), 'No recorded trial found for %s.', className);
@@ -93,7 +93,7 @@ for k = 1:numel(files)
     if strcmp(meta.status, 'accepted') && meta.quality.sequence_verified
         phase = strcat(className, '_1');
         captures(end+1) = captureEntry(files(k), meta, phase, ...
-            meta.quality.host_rate_hz, "Calibration session, first movement"); %#ok<AGROW>
+            meta.quality.host_rate_hz, "Calibration recording, first movement"); %#ok<AGROW>
     end
 end
 end

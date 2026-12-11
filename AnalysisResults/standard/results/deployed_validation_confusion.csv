@@ -1,0 +1,301 @@
+network,mode,actual,predicted,count
+GeoCNN,unfiltered,idle,idle,60
+GeoCNN,unfiltered,idle,square,0
+GeoCNN,unfiltered,idle,triangle,0
+GeoCNN,unfiltered,idle,circle,0
+GeoCNN,unfiltered,idle,stroke,0
+GeoCNN,unfiltered,square,idle,0
+GeoCNN,unfiltered,square,square,60
+GeoCNN,unfiltered,square,triangle,0
+GeoCNN,unfiltered,square,circle,0
+GeoCNN,unfiltered,square,stroke,0
+GeoCNN,unfiltered,triangle,idle,0
+GeoCNN,unfiltered,triangle,square,0
+GeoCNN,unfiltered,triangle,triangle,60
+GeoCNN,unfiltered,triangle,circle,0
+GeoCNN,unfiltered,triangle,stroke,0
+GeoCNN,unfiltered,circle,idle,0
+GeoCNN,unfiltered,circle,square,0
+GeoCNN,unfiltered,circle,triangle,0
+GeoCNN,unfiltered,circle,circle,60
+GeoCNN,unfiltered,circle,stroke,0
+GeoCNN,unfiltered,stroke,idle,0
+GeoCNN,unfiltered,stroke,square,0
+GeoCNN,unfiltered,stroke,triangle,0
+GeoCNN,unfiltered,stroke,circle,0
+GeoCNN,unfiltered,stroke,stroke,59
+GeoCNN,FIR,idle,idle,60
+GeoCNN,FIR,idle,square,0
+GeoCNN,FIR,idle,triangle,0
+GeoCNN,FIR,idle,circle,0
+GeoCNN,FIR,idle,stroke,0
+GeoCNN,FIR,square,idle,0
+GeoCNN,FIR,square,square,60
+GeoCNN,FIR,square,triangle,0
+GeoCNN,FIR,square,circle,0
+GeoCNN,FIR,square,stroke,0
+GeoCNN,FIR,triangle,idle,0
+GeoCNN,FIR,triangle,square,0
+GeoCNN,FIR,triangle,triangle,60
+GeoCNN,FIR,triangle,circle,0
+GeoCNN,FIR,triangle,stroke,0
+GeoCNN,FIR,circle,idle,0
+GeoCNN,FIR,circle,square,0
+GeoCNN,FIR,circle,triangle,0
+GeoCNN,FIR,circle,circle,60
+GeoCNN,FIR,circle,stroke,0
+GeoCNN,FIR,stroke,idle,0
+GeoCNN,FIR,stroke,square,0
+GeoCNN,FIR,stroke,triangle,0
+GeoCNN,FIR,stroke,circle,0
+GeoCNN,FIR,stroke,stroke,59
+GeoCNN,IIR,idle,idle,60
+GeoCNN,IIR,idle,square,0
+GeoCNN,IIR,idle,triangle,0
+GeoCNN,IIR,idle,circle,0
+GeoCNN,IIR,idle,stroke,0
+GeoCNN,IIR,square,idle,0
+GeoCNN,IIR,square,square,60
+GeoCNN,IIR,square,triangle,0
+GeoCNN,IIR,square,circle,0
+GeoCNN,IIR,square,stroke,0
+GeoCNN,IIR,triangle,idle,0
+GeoCNN,IIR,triangle,square,0
+GeoCNN,IIR,triangle,triangle,60
+GeoCNN,IIR,triangle,circle,0
+GeoCNN,IIR,triangle,stroke,0
+GeoCNN,IIR,circle,idle,0
+GeoCNN,IIR,circle,square,0
+GeoCNN,IIR,circle,triangle,0
+GeoCNN,IIR,circle,circle,60
+GeoCNN,IIR,circle,stroke,0
+GeoCNN,IIR,stroke,idle,0
+GeoCNN,IIR,stroke,square,0
+GeoCNN,IIR,stroke,triangle,0
+GeoCNN,IIR,stroke,circle,0
+GeoCNN,IIR,stroke,stroke,59
+GeoCNN,pooled,idle,idle,180
+GeoCNN,pooled,idle,square,0
+GeoCNN,pooled,idle,triangle,0
+GeoCNN,pooled,idle,circle,0
+GeoCNN,pooled,idle,stroke,0
+GeoCNN,pooled,square,idle,0
+GeoCNN,pooled,square,square,180
+GeoCNN,pooled,square,triangle,0
+GeoCNN,pooled,square,circle,0
+GeoCNN,pooled,square,stroke,0
+GeoCNN,pooled,triangle,idle,0
+GeoCNN,pooled,triangle,square,0
+GeoCNN,pooled,triangle,triangle,180
+GeoCNN,pooled,triangle,circle,0
+GeoCNN,pooled,triangle,stroke,0
+GeoCNN,pooled,circle,idle,0
+GeoCNN,pooled,circle,square,0
+GeoCNN,pooled,circle,triangle,0
+GeoCNN,pooled,circle,circle,180
+GeoCNN,pooled,circle,stroke,0
+GeoCNN,pooled,stroke,idle,0
+GeoCNN,pooled,stroke,square,0
+GeoCNN,pooled,stroke,triangle,0
+GeoCNN,pooled,stroke,circle,0
+GeoCNN,pooled,stroke,stroke,177
+Direct CNN,unfiltered,idle,idle,60
+Direct CNN,unfiltered,idle,square,0
+Direct CNN,unfiltered,idle,triangle,0
+Direct CNN,unfiltered,idle,circle,0
+Direct CNN,unfiltered,idle,stroke,0
+Direct CNN,unfiltered,square,idle,0
+Direct CNN,unfiltered,square,square,55
+Direct CNN,unfiltered,square,triangle,5
+Direct CNN,unfiltered,square,circle,0
+Direct CNN,unfiltered,square,stroke,0
+Direct CNN,unfiltered,triangle,idle,0
+Direct CNN,unfiltered,triangle,square,4
+Direct CNN,unfiltered,triangle,triangle,56
+Direct CNN,unfiltered,triangle,circle,0
+Direct CNN,unfiltered,triangle,stroke,0
+Direct CNN,unfiltered,circle,idle,0
+Direct CNN,unfiltered,circle,square,0
+Direct CNN,unfiltered,circle,triangle,3
+Direct CNN,unfiltered,circle,circle,57
+Direct CNN,unfiltered,circle,stroke,0
+Direct CNN,unfiltered,stroke,idle,0
+Direct CNN,unfiltered,stroke,square,0
+Direct CNN,unfiltered,stroke,triangle,0
+Direct CNN,unfiltered,stroke,circle,0
+Direct CNN,unfiltered,stroke,stroke,59
+Direct CNN,FIR,idle,idle,60
+Direct CNN,FIR,idle,square,0
+Direct CNN,FIR,idle,triangle,0
+Direct CNN,FIR,idle,circle,0
+Direct CNN,FIR,idle,stroke,0
+Direct CNN,FIR,square,idle,0
+Direct CNN,FIR,square,square,58
+Direct CNN,FIR,square,triangle,2
+Direct CNN,FIR,square,circle,0
+Direct CNN,FIR,square,stroke,0
+Direct CNN,FIR,triangle,idle,0
+Direct CNN,FIR,triangle,square,1
+Direct CNN,FIR,triangle,triangle,59
+Direct CNN,FIR,triangle,circle,0
+Direct CNN,FIR,triangle,stroke,0
+Direct CNN,FIR,circle,idle,0
+Direct CNN,FIR,circle,square,0
+Direct CNN,FIR,circle,triangle,0
+Direct CNN,FIR,circle,circle,60
+Direct CNN,FIR,circle,stroke,0
+Direct CNN,FIR,stroke,idle,0
+Direct CNN,FIR,stroke,square,0
+Direct CNN,FIR,stroke,triangle,0
+Direct CNN,FIR,stroke,circle,0
+Direct CNN,FIR,stroke,stroke,59
+Direct CNN,IIR,idle,idle,60
+Direct CNN,IIR,idle,square,0
+Direct CNN,IIR,idle,triangle,0
+Direct CNN,IIR,idle,circle,0
+Direct CNN,IIR,idle,stroke,0
+Direct CNN,IIR,square,idle,0
+Direct CNN,IIR,square,square,58
+Direct CNN,IIR,square,triangle,1
+Direct CNN,IIR,square,circle,0
+Direct CNN,IIR,square,stroke,1
+Direct CNN,IIR,triangle,idle,0
+Direct CNN,IIR,triangle,square,0
+Direct CNN,IIR,triangle,triangle,60
+Direct CNN,IIR,triangle,circle,0
+Direct CNN,IIR,triangle,stroke,0
+Direct CNN,IIR,circle,idle,0
+Direct CNN,IIR,circle,square,0
+Direct CNN,IIR,circle,triangle,1
+Direct CNN,IIR,circle,circle,59
+Direct CNN,IIR,circle,stroke,0
+Direct CNN,IIR,stroke,idle,0
+Direct CNN,IIR,stroke,square,0
+Direct CNN,IIR,stroke,triangle,0
+Direct CNN,IIR,stroke,circle,0
+Direct CNN,IIR,stroke,stroke,59
+Direct CNN,pooled,idle,idle,180
+Direct CNN,pooled,idle,square,0
+Direct CNN,pooled,idle,triangle,0
+Direct CNN,pooled,idle,circle,0
+Direct CNN,pooled,idle,stroke,0
+Direct CNN,pooled,square,idle,0
+Direct CNN,pooled,square,square,171
+Direct CNN,pooled,square,triangle,8
+Direct CNN,pooled,square,circle,0
+Direct CNN,pooled,square,stroke,1
+Direct CNN,pooled,triangle,idle,0
+Direct CNN,pooled,triangle,square,5
+Direct CNN,pooled,triangle,triangle,175
+Direct CNN,pooled,triangle,circle,0
+Direct CNN,pooled,triangle,stroke,0
+Direct CNN,pooled,circle,idle,0
+Direct CNN,pooled,circle,square,0
+Direct CNN,pooled,circle,triangle,4
+Direct CNN,pooled,circle,circle,176
+Direct CNN,pooled,circle,stroke,0
+Direct CNN,pooled,stroke,idle,0
+Direct CNN,pooled,stroke,square,0
+Direct CNN,pooled,stroke,triangle,0
+Direct CNN,pooled,stroke,circle,0
+Direct CNN,pooled,stroke,stroke,177
+SNN,unfiltered,idle,idle,60
+SNN,unfiltered,idle,square,0
+SNN,unfiltered,idle,triangle,0
+SNN,unfiltered,idle,circle,0
+SNN,unfiltered,idle,stroke,0
+SNN,unfiltered,square,idle,0
+SNN,unfiltered,square,square,58
+SNN,unfiltered,square,triangle,2
+SNN,unfiltered,square,circle,0
+SNN,unfiltered,square,stroke,0
+SNN,unfiltered,triangle,idle,0
+SNN,unfiltered,triangle,square,4
+SNN,unfiltered,triangle,triangle,55
+SNN,unfiltered,triangle,circle,1
+SNN,unfiltered,triangle,stroke,0
+SNN,unfiltered,circle,idle,0
+SNN,unfiltered,circle,square,0
+SNN,unfiltered,circle,triangle,0
+SNN,unfiltered,circle,circle,60
+SNN,unfiltered,circle,stroke,0
+SNN,unfiltered,stroke,idle,0
+SNN,unfiltered,stroke,square,0
+SNN,unfiltered,stroke,triangle,1
+SNN,unfiltered,stroke,circle,0
+SNN,unfiltered,stroke,stroke,58
+SNN,FIR,idle,idle,60
+SNN,FIR,idle,square,0
+SNN,FIR,idle,triangle,0
+SNN,FIR,idle,circle,0
+SNN,FIR,idle,stroke,0
+SNN,FIR,square,idle,0
+SNN,FIR,square,square,58
+SNN,FIR,square,triangle,2
+SNN,FIR,square,circle,0
+SNN,FIR,square,stroke,0
+SNN,FIR,triangle,idle,0
+SNN,FIR,triangle,square,1
+SNN,FIR,triangle,triangle,58
+SNN,FIR,triangle,circle,1
+SNN,FIR,triangle,stroke,0
+SNN,FIR,circle,idle,0
+SNN,FIR,circle,square,0
+SNN,FIR,circle,triangle,0
+SNN,FIR,circle,circle,60
+SNN,FIR,circle,stroke,0
+SNN,FIR,stroke,idle,0
+SNN,FIR,stroke,square,0
+SNN,FIR,stroke,triangle,0
+SNN,FIR,stroke,circle,0
+SNN,FIR,stroke,stroke,59
+SNN,IIR,idle,idle,60
+SNN,IIR,idle,square,0
+SNN,IIR,idle,triangle,0
+SNN,IIR,idle,circle,0
+SNN,IIR,idle,stroke,0
+SNN,IIR,square,idle,0
+SNN,IIR,square,square,58
+SNN,IIR,square,triangle,2
+SNN,IIR,square,circle,0
+SNN,IIR,square,stroke,0
+SNN,IIR,triangle,idle,0
+SNN,IIR,triangle,square,1
+SNN,IIR,triangle,triangle,58
+SNN,IIR,triangle,circle,1
+SNN,IIR,triangle,stroke,0
+SNN,IIR,circle,idle,0
+SNN,IIR,circle,square,0
+SNN,IIR,circle,triangle,0
+SNN,IIR,circle,circle,60
+SNN,IIR,circle,stroke,0
+SNN,IIR,stroke,idle,0
+SNN,IIR,stroke,square,0
+SNN,IIR,stroke,triangle,0
+SNN,IIR,stroke,circle,0
+SNN,IIR,stroke,stroke,59
+SNN,pooled,idle,idle,180
+SNN,pooled,idle,square,0
+SNN,pooled,idle,triangle,0
+SNN,pooled,idle,circle,0
+SNN,pooled,idle,stroke,0
+SNN,pooled,square,idle,0
+SNN,pooled,square,square,174
+SNN,pooled,square,triangle,6
+SNN,pooled,square,circle,0
+SNN,pooled,square,stroke,0
+SNN,pooled,triangle,idle,0
+SNN,pooled,triangle,square,6
+SNN,pooled,triangle,triangle,171
+SNN,pooled,triangle,circle,3
+SNN,pooled,triangle,stroke,0
+SNN,pooled,circle,idle,0
+SNN,pooled,circle,square,0
+SNN,pooled,circle,triangle,0
+SNN,pooled,circle,circle,180
+SNN,pooled,circle,stroke,0
+SNN,pooled,stroke,idle,0
+SNN,pooled,stroke,square,0
+SNN,pooled,stroke,triangle,1
+SNN,pooled,stroke,circle,0
+SNN,pooled,stroke,stroke,176

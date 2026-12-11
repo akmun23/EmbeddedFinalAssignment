@@ -2,7 +2,6 @@
 % Run from anywhere inside the repository. No additional toolbox required.
 % Uses continuous calibrated design recordings.
 % Calibration and gravity compensation are causal and precede spectral analysis.
-% Do not include held-out test data in this analysis.
 % Candidate responses are illustrative Butterworth designs, NOT final FIR/IIR.
 clearvars; close all; clc;
 

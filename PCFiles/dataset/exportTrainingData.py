@@ -51,7 +51,7 @@ def discover(data):
             if meta.get("shape") != label or meta.get("csv") != path.name:
                 raise ValueError(f"{path}: metadata does not match recording")
             if not meta.get("session") or "training_only" not in meta:
-                raise ValueError(f"{path}: missing session or training_only metadata")
+                raise ValueError(f"{path}: missing recording metadata")
             records.append(dict(path=path, id=rid, label=label, meta=meta))
     if not records:
         raise ValueError("No accepted recordings in the five class folders")

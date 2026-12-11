@@ -16,7 +16,7 @@ Zynq-7000 device support. The source of truth is `VivadoFiles/`,
 | `PCFiles/dataset/` | Calibration analysis, bit-exact compensator model, training-data generation |
 | `CNN_geo/` | Geometric CNN: features, training script, selected model and FPGA fixed-point model |
 | `PCFiles/matlab/` | MATLAB filter/sampling analysis, viewers and their result tables |
-| `Data/` | Raw recordings (`<shape>/*.csv` + `.json`) and calibration sessions |
+| `Data/` | Raw recordings (`<shape>/*.csv` + `.json`) and calibration recordings |
 | `trainingData_mixed/` | Cached, preprocessed original recordings (output of `exportTrainingData.py`) |
 | `AnalysisResults/` | Operational calibration and the plots/tables of its analysis run |
 | `SNN/`, `CNN_direct/` | Fixed SNN training and HLS weight export, and direct-CNN training and HLS export |
@@ -33,8 +33,8 @@ This exports the HLS cores, creates the complete block design from Tcl,
 implements the static design with GeoCNN and the direct CNN and SNN as
 reconfigurable modules (one child run each), exports the XSA and the three partial
 bitstreams, and builds the ARM firmware. The build validates all three timing reports and DFX static compatibility. Every frame runs GeoCNN, the direct CNN
-and the SNN on the Raw, FIR and IIR windows. An earlier board-tested build kept up with
-the 49 Hz sample rate: one nine-class result per sample, at most one sample behind.
+and the SNN on the Raw, FIR and IIR windows. On the board it keeps up with
+the 49 Hz sample rate: one nine-class result per sample, median response 6.0 ms.
 
 Use `gesture vivado` to create the block designs without implementation,
 `gesture hardware` to implement that project and export its bitstreams/XSA,
@@ -191,31 +191,30 @@ Default IMU ODR: 833 Hz (both sensors). The PC tools measure the effective
 rate on startup and use it for sample timestamps; an unexpected rate is rejected.
 The FPGA checks the sensor identity and configuration readback before streaming.
 If readback fails, all LEDs light; check the IMU and reset with BTN0.
-Default UART: 4 Mbaud, 8N1. The updated firmware and Python decoder must be
+Default UART: 4 Mbaud, 8N1. The firmware and Python decoder must be
 used together (19-byte packets with sequence and CRC16). Only one program
 can open the serial port at a time.
 
 Use the raw mode (SW1/SW0 = 00). Recorder keys: 1 idle, 2 square, 3 triangle,
-4 circle, 5 stroke, Esc cancel the batch, Q quit. Each capture (settle, before,
-three-second gesture, after) is stored as `Data/<shape>/<shape>_<timestamp>.csv`
-with a `.json` sidecar holding phases, rate and session; incomplete captures
+4 circle, 5 stroke, Esc cancel the batch, Q quit. Each capture is a 1 s settling
+period (not saved), then 2 s before the cue, a 3 s gesture and 1 s after it, and is stored as `Data/<shape>/<shape>_<timestamp>.csv`
+with a `.json` sidecar holding phases and rate; incomplete captures
 are discarded. `--repetitions` sets the target number of accepted recordings
 per shape (default 200). `CalibrationRecorder.py` records guided calibration
-sessions under `Data/calibration/`. Use `DataVisualizer.py` for live readings
+recordings under `Data/calibration/`. Use `DataVisualizer.py` for live readings
 and `CSVVisualizer.py` to browse recordings.
 
 ## Filter analysis
 
 Run `PCFiles/matlab/analyzeFilterSpecifications.m` in MATLAB from anywhere inside
-the repository (no extra toolbox). It reads the continuous calibration session
+the repository (no extra toolbox). It reads the continuous calibration recording
 and writes tables to `PCFiles/matlab/filter_specifications/continuous/`. The
 Filter Designer sources are in `PCFiles/matlab/MatlabFilters/`. The deployed
 coefficients are in `VitisFiles/hls/FIR_coefficients.h` and `IIR_coefficients.h`.
 `analyzeSamplingSelection.m` documents the choice of the 833 Hz mode,
 `plotImuPipeline.m` plots the normalized network inputs, and
 `viewGestureReconstructions.m` is an interactive trajectory browser.
-Use only training/validation data for filter design and normalization;
-keep test recordings separate.
+Use only the training and validation recordings for filter design and normalization.
 
 ## DataHandler preprocessing hardware
 
@@ -246,7 +245,7 @@ strategy to avoid aliasing.
 the MATLAB coefficients; the training data is made with it in double precision (`exportTrainingData.py` uses scipy
 `lfilter` and the same rounding). The cores follow it closely: before the final rounding the FIR is off by at most
 1.1e-10 LSB for any 16 bit input, the IIR by at most 1.3e-8 LSB on the worst input tried (full-scale square waves,
-chirps, impulses, recordings), as much as the double precision cores they replaced (2e-11 and 2e-8 LSB). On all 1,008 recordings in
+chirps, impulses, recordings), which is the same order as a double precision implementation (2e-11 and 2e-8 LSB). On all 1,008 recordings in
 `Data/` (28.8 million outputs per filter) the training path and the fixed point filters give the same integer every time
 (`python3 PCFiles/dataset/filterVectors.py --survey`). An output that lies within about 1e-8 (FIR: 1e-10) of a rounding tie can in
 principle still differ.
@@ -268,11 +267,11 @@ Out of context at 8 ns (Vivado 2025.2, xc7z020, after place and route):
 | Core | LUT | FF | DSP | BRAM tiles | Slack | Clocks per sample |
 | --- | --- | --- | --- | --- | --- | --- |
 | `FIR_lowpass` | 672 (1.3 %) | 1,127 (1.1 %) | 2 (0.9 %) | 1 (0.7 %) | +2.94 ns | about 880 |
-| `IIR_lowpass` | 1,108 (2.1 %) | 1,688 (1.6 %) | 1 (0.5 %) | 0 | +1.43 ns | about 690 |
+| `IIR_lowpass` | 1,107 (2.1 %) | 1,688 (1.6 %) | 1 (0.5 %) | 0 | +1.43 ns | about 690 |
 
-The double precision cores they replaced, through the same flow, needed 17 DSP each: the FIR 2,304 LUT, 3,296 FF,
+For comparison, double precision versions of the filters, through the same flow, need 17 DSP each: the FIR 2,304 LUT, 3,296 FF,
 2 BRAM tiles, +1.46 ns, 18,210 clocks per sample; the IIR 2,504 LUT, 3,368 FF, 2 BRAM tiles, +0.68 ns, 1,032 clocks per
-sample. A sample arrives every 160,000 clocks, so both new cores run on one or two multipliers.
+sample. A sample arrives every 160,000 clocks, so both integer cores run on one or two multipliers.
 
 ## IMU calibration and gravity compensation (HLS)
 
@@ -303,14 +302,13 @@ rate in `calibration.json` (783.6 Hz), not the nominal 833 Hz.
 Gravity correction uses a Q15 confidence derived from the trailing gyro energy,
 acceleration variance, mean acceleration norm, instantaneous acceleration norm,
 and disagreement with the gyro-propagated direction. During the first 2.5 seconds,
-the original quiet-state gate can restore full correction; thereafter a small
+the quiet-state gate can restore full correction; thereafter a small
 quiet-state recovery floor prevents permanent rejection. The correction time
 constant is 0.20 s in reliably quiet conditions and 0.35 s otherwise, reducing
-false gravity updates during motion while preserving startup recovery. The original stationary calibration is preserved in `calibration.json`. The current
-operating gyro bias is refined using robust gravity endpoint consistency across
+false gravity updates during motion while preserving startup recovery. The stationary calibration is stored in `calibration.json`. The operating
+gyro bias is refined using robust gravity endpoint consistency across
 recorded gestures and stored in `calibration_operational.json` in the same folder
 (`AnalysisResults/calibrated_20261207_142139/`).
-Accelerometer calibration and strict online gyro bias tracking are unchanged.
 
 The arithmetic is plain C++ in `imu_compensate.cpp`: calibrate, trailing-window
 sums and gate, gyro bias, gravity propagate/correct, output. The gravity vector is renormalised
@@ -319,10 +317,10 @@ are plain floor shifts except where an output is rounded. The constants block in
 
 ```bash
 # after every new calibration: regenerate the constants block, test vectors, and verify
-python3 PCFiles/dataset/analyzeCalibratedIMU.py --session Data/calibration/<session>
+python3 PCFiles/dataset/analyzeCalibratedIMU.py --session Data/calibration/<calibration-recording>
 python3 PCFiles/dataset/imu_compensator.py \
     --calibration AnalysisResults/<run>/calibration_operational.json \
-    --vectors <raw recording.csv> --verify Data/calibration/<session>
+    --vectors <raw recording.csv> --verify Data/calibration/<calibration-recording>
 
 # C simulation + synthesis (settings64.sh from the Vivado/Vitis install)
 source <install>/Vitis/settings64.sh
@@ -333,7 +331,7 @@ IMU_BUILD_DIR="$PWD/.build" IMU_HLS_CORE=imu_compensate vitis-run --mode hls --t
 `xilinx.com:hls:imu_compensate:1.0` between `SampleCDC` and `FilterSelector`.
 
 `PCFiles/dataset/imu_compensator.py` is the bit-exact integer reference of the C++ (`--verify` compares it
-with the floating-point estimator over a whole session). `test_data/` holds raw samples and the
+with the floating-point estimator over a whole calibration recording). `test_data/` holds raw samples and the
 expected outputs the C simulation replays.
 
 ## Geometric CNN on the FPGA (HLS)
@@ -371,8 +369,7 @@ Out of context at 8 ns (Vivado 2025.2, xc7z020, after place and route):
 | `geometry_cnn` | 1,433 (2.7 %) | 1,545 (1.5 %) | 1 (0.5 %) | 3 (2.1 %) | 6.77 ns, met | about 12,500 |
 
 Both cores do their products on pipelined DSP48E1 multipliers that take a new product every clock: one in `geometry_cnn`,
-two in `geometry_features`. The next window arrives after about 2.5 million clocks. The cores are not part of
-`setup.sh` or the block design yet.
+two in `geometry_features`. The next window arrives after about 2.5 million clocks.
 
 ## Direct CNN on the FPGA (HLS)
 
@@ -387,11 +384,11 @@ prediction, tries 14:3, 16:3 and 18:3 weights, choosing the narrowest format
 that matches all PyTorch predictions without saturation or accumulator
 overflow. It derives conservative MAC accumulator widths from the quantized
 weights and bias over the full signed activation range.
-The standalone HLS interface remains one 147-sample signed-Q12 window
-(AX, AY, AZ, GX, GY, GZ) in and a class ID out; it remains separate from the
+The standalone HLS interface takes one 147-sample signed-Q12 window
+(AX, AY, AZ, GX, GY, GZ) and returns a class ID; it is separate from the
 geometric CNN's Q6 trajectory pipeline.
 
-The tracked HLS constants and regression vectors contain the selected V3 model (14-bit weights, 24-bit activations). No retraining is required for a hardware build. To train and export a replacement model:
+The tracked HLS constants and test vectors contain the deployed model (14-bit weights, 24-bit activations). No training is required for a hardware build. To train and export a new model:
 
 ```bash
 python CNN_direct/cnn_mlp.py
@@ -413,20 +410,20 @@ Direct CNN reconfigurable module.
 
 `PCFiles/dataset/exportTrainingData.py` caches the compensated, filtered and
 normalized windows of every recording in `Data/` as `trainingData_mixed/`
-(`dataset.npz` plus one archive per recording). Only the original data and the
+(`dataset.npz` plus one archive per recording). Only the recorded data and the
 calibration are needed for this step; raw files are never modified. Gestures
 with samples at or near the sensor measurement limit are excluded from the
-derived dataset, and reconstructed legacy recordings are training-only. The
-split is not independent by person or recording campaign; do not interpret
-its results as cross-user generalization.
+derived dataset, and some recordings are marked training-only and never enter
+validation. All recordings come from one person, so the validation results do
+not show generalization to other users.
 
 ### O/A/S training dataset
 
-Original (O), augmented (A), and independent synthetic (S) recordings remain
+Original (O), augmented (A), and independent synthetic (S) recordings are kept
 separate. A transforms one clean original training recording; S samples new
 class-conditioned population motion, without an individual parent recording.
-The active mixture uses 475 clean O, 4,000 A and 2,100 S (1/6, 2/3, 1/6 sampling fractions); the original-only
-validation set (299 recordings) is unchanged. The pinned release is downloaded
-automatically on first retraining.
+The active mixture uses 475 clean O, 4,000 A and 2,100 S (1/6, 2/3, 1/6 sampling fractions); the validation set
+contains only original recordings (299). The pinned release is downloaded
+automatically on first training.
 See [training workflow](PCFiles/TRAINING.md) for setup,
-model training and the selected geometric CNN. See also the coworker's [paired SNN training tools](SNN_v2_Paired_Training_Scripts/README.md).
+model training and the selected geometric CNN. See also the [paired SNN training tools](SNN_v2_Paired_Training_Scripts/README.md).

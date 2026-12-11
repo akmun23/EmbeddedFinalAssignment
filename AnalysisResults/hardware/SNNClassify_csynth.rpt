@@ -3,11 +3,11 @@
 ================================================================
 == Vitis HLS Report for 'SNNClassify'
 ================================================================
-* Date:           Thu Dec 10 13:30:09 2026
+* Date:           Fri Dec 11 15:34:21 2026
 
 * Version:        2025.2 (Build 6295257 on Nov 14 2025)
 * Project:        SNN
-* Solution:       hls (Vivado IP Flow Target)
+* Solution:       solution1 (Vivado IP Flow Target)
 * Product family: zynq
 * Target device:  xc7z020-clg400-1
 
@@ -20,7 +20,7 @@
     +--------+---------+----------+------------+
     |  Clock |  Target | Estimated| Uncertainty|
     +--------+---------+----------+------------+
-    |ap_clk  |  8.00 ns|  6.399 ns|     1.60 ns|
+    |ap_clk  |  8.00 ns|  7.038 ns|     0.96 ns|
     +--------+---------+----------+------------+
 
 + Latency:
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |    Interval   | Pipeline|
     |   min   |   max   |    min   |    max   |  min  |  max  |   Type  |
     +---------+---------+----------+----------+-------+-------+---------+
-    |    73567|    73567|  0.589 ms|  0.589 ms|  73568|  73568|       no|
+    |    77678|    90617|  0.621 ms|  0.725 ms|  77679|  90618|       no|
     +---------+---------+----------+----------+-------+-------+---------+
 
     + Detail:
@@ -38,8 +38,8 @@
         |                                         |                              |  Latency (cycles) |   Latency (absolute)  |    Interval   | Pipeline |
         |                 Instance                |            Module            |   min   |   max   |    min    |    max    |  min  |  max  |   Type   |
         +-----------------------------------------+------------------------------+---------+---------+-----------+-----------+-------+-------+----------+
-        |grp_p_anonymous_namespace_infer_fu_101   |p_anonymous_namespace_infer   |    73556|    73556|   0.588 ms|   0.588 ms|  73546|  73546|  dataflow|
-        |grp_p_anonymous_namespace_winner_fu_150  |p_anonymous_namespace_winner  |        6|        6|  48.000 ns|  48.000 ns|      6|      6|        no|
+        |grp_p_anonymous_namespace_infer_fu_105   |p_anonymous_namespace_infer   |    77667|    90606|   0.621 ms|   0.725 ms|  26505|  90597|  dataflow|
+        |grp_p_anonymous_namespace_winner_fu_158  |p_anonymous_namespace_winner  |        6|        6|  48.000 ns|  48.000 ns|      6|      6|        no|
         +-----------------------------------------+------------------------------+---------+---------+-----------+-----------+-------+-------+----------+
 
         * Loop:
@@ -57,16 +57,16 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       0|      2|    -|
 |FIFO             |        -|    -|       -|      -|    -|
-|Instance         |       31|    4|   12199|  19108|    0|
+|Instance         |       44|   10|   13236|  21355|    0|
 |Memory           |        -|    -|       -|      -|    -|
 |Multiplexer      |        -|    -|       0|     46|    -|
-|Register         |        -|    -|     164|      -|    -|
+|Register         |        -|    -|     162|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |       31|    4|   12363|  19156|    0|
+|Total            |       44|   10|   13398|  21403|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
-|Utilization (%)  |       11|    1|      11|     36|    0|
+|Utilization (%)  |       15|    4|      12|     40|    0|
 +-----------------+---------+-----+--------+-------+-----+
 
 + Detail:
@@ -74,10 +74,10 @@
     +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
     |                 Instance                |            Module            | BRAM_18K| DSP|   FF  |  LUT  | URAM|
     +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
-    |grp_p_anonymous_namespace_infer_fu_101   |p_anonymous_namespace_infer   |       31|   4|  12042|  18828|    0|
-    |grp_p_anonymous_namespace_winner_fu_150  |p_anonymous_namespace_winner  |        0|   0|    157|    280|    0|
+    |grp_p_anonymous_namespace_infer_fu_105   |p_anonymous_namespace_infer   |       44|  10|  13079|  21075|    0|
+    |grp_p_anonymous_namespace_winner_fu_158  |p_anonymous_namespace_winner  |        0|   0|    157|    280|    0|
     +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
-    |Total                                    |                              |       31|   4|  12199|  19108|    0|
+    |Total                                    |                              |       44|  10|  13236|  21355|    0|
     +-----------------------------------------+------------------------------+---------+----+-------+-------+-----+
 
     * DSP:
@@ -93,7 +93,7 @@
     +---------------------------------------------------------+----------+----+---+----+------------+------------+
     |                      Variable Name                      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
     +---------------------------------------------------------+----------+----+---+----+------------+------------+
-    |ap_sync_grp_p_anonymous_namespace_infer_fu_101_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_grp_p_anonymous_namespace_infer_fu_105_ap_ready  |        or|   0|  0|   2|           1|           1|
     +---------------------------------------------------------+----------+----+---+----+------------+------------+
     |Total                                                    |          |   0|  0|   2|           1|           1|
     +---------------------------------------------------------+----------+----+---+----+------------+------------+
@@ -113,19 +113,19 @@
     |                             Name                            | FF | LUT| Bits| Const Bits|
     +-------------------------------------------------------------+----+----+-----+-----------+
     |ap_CS_fsm                                                    |   6|   0|    6|          0|
-    |ap_sync_reg_grp_p_anonymous_namespace_infer_fu_101_ap_done   |   1|   0|    1|          0|
-    |ap_sync_reg_grp_p_anonymous_namespace_infer_fu_101_ap_ready  |   1|   0|    1|          0|
-    |grp_p_anonymous_namespace_infer_fu_101_ap_start_reg          |   1|   0|    1|          0|
-    |grp_p_anonymous_namespace_winner_fu_150_ap_start_reg         |   1|   0|    1|          0|
+    |ap_sync_reg_grp_p_anonymous_namespace_infer_fu_105_ap_done   |   1|   0|    1|          0|
+    |ap_sync_reg_grp_p_anonymous_namespace_infer_fu_105_ap_ready  |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_infer_fu_105_ap_start_reg          |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_winner_fu_158_ap_start_reg         |   1|   0|    1|          0|
     |prediction_1_data_reg                                        |   3|   0|    3|          0|
     |prediction_1_vld_reg                                         |   1|   0|    1|          0|
-    |scores_1_fu_78                                               |  29|   0|   29|          0|
-    |scores_2_fu_82                                               |  32|   0|   32|          0|
-    |scores_3_fu_86                                               |  29|   0|   29|          0|
-    |scores_4_fu_90                                               |  28|   0|   28|          0|
-    |scores_fu_74                                                 |  32|   0|   32|          0|
+    |scores_1_fu_82                                               |  30|   0|   30|          0|
+    |scores_2_fu_86                                               |  30|   0|   30|          0|
+    |scores_3_fu_90                                               |  30|   0|   30|          0|
+    |scores_4_fu_94                                               |  28|   0|   28|          0|
+    |scores_fu_78                                                 |  30|   0|   30|          0|
     +-------------------------------------------------------------+----+----+-----+-----------+
-    |Total                                                        | 164|   0|  164|          0|
+    |Total                                                        | 162|   0|  162|          0|
     +-------------------------------------------------------------+----+----+-----+-----------+
 
 
@@ -145,3 +145,4 @@
 |prediction         |  out|    3|        ap_vld|    prediction|       pointer|
 |prediction_ap_vld  |  out|    1|        ap_vld|    prediction|       pointer|
 +-------------------+-----+-----+--------------+--------------+--------------+
+

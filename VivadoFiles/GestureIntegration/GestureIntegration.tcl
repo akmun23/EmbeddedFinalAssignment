@@ -5,8 +5,6 @@ create_bd_intf_port -mode Master -vlnv xilinx.com:display_processing_system7:fix
 foreach name {CS MOSI SCLK} {create_bd_port -dir O $name}
 create_bd_port -dir I MISO
 create_bd_port -dir I en
-create_bd_port -dir I -type clk sysclk
-set_property CONFIG.FREQ_HZ 125000000 [get_bd_ports sysclk]
 create_bd_port -dir I -type rst rst
 set_property CONFIG.POLARITY ACTIVE_HIGH [get_bd_ports rst]
 
@@ -23,11 +21,12 @@ foreach {design instance} {
     set_property -dict [list CONFIG.ACTIVE_SIM_BD $design.bd CONFIG.ACTIVE_SYNTH_BD $design.bd CONFIG.ENABLE_DFX 0 CONFIG.LIST_SIM_BD $design.bd CONFIG.LIST_SYNTH_BD $design.bd CONFIG.LOCK_PROPAGATE 0] $cell
     set_property SELECTED_SIM_MODEL rtl $cell
 }
-foreach pin {CS MOSI SCLK MISO en sysclk} {
+foreach pin {CS MOSI SCLK MISO en} {
     connect_bd_net [get_bd_ports $pin] [get_bd_pins IMU_Data_fetcher_0/$pin]
 }
-foreach cell {DataHandler_0 bramHandling_0 ps_side_0 Inference_0 DFX_0} {
-    connect_bd_net [get_bd_ports sysclk] [get_bd_pins $cell/clk]
+# Clock tree: the PS (ps_side_0/clk, FCLK1) is the only source of the 125 MHz PL clock.
+foreach pin {IMU_Data_fetcher_0/sysclk DataHandler_0/clk bramHandling_0/clk Inference_0/clk DFX_0/clk} {
+    connect_bd_net [get_bd_pins ps_side_0/clk] [get_bd_pins $pin]
 }
 connect_bd_net [get_bd_ports rst] [get_bd_pins ps_side_0/rst]
 connect_bd_net [get_bd_pins ps_side_0/capture_rst] [get_bd_pins IMU_Data_fetcher_0/rst] [get_bd_pins DataHandler_0/rst]
@@ -46,7 +45,7 @@ foreach port {commit_valid commit_count result_bits result_sequence result_publi
 set network [create_bd_cell -type container -reference GeoCNN NeuralNetwork_0]
 set_property -dict [list CONFIG.ACTIVE_SIM_BD GeoCNN.bd CONFIG.ACTIVE_SYNTH_BD GeoCNN.bd CONFIG.ENABLE_DFX 1 CONFIG.LIST_SIM_BD GeoCNN.bd:CNN_NN.bd:SNN_NN.bd CONFIG.LIST_SYNTH_BD GeoCNN.bd:CNN_NN.bd:SNN_NN.bd CONFIG.LOCK_PROPAGATE 0] $network
 set_property SELECTED_SIM_MODEL rtl $network
-connect_bd_net [get_bd_ports sysclk] [get_bd_pins NeuralNetwork_0/clk]
+connect_bd_net [get_bd_pins ps_side_0/clk] [get_bd_pins NeuralNetwork_0/clk]
 foreach p {icap_clk rst_n icap_rst_n} {
     connect_bd_net [get_bd_pins ps_side_0/$p] [get_bd_pins DFX_0/$p]
 }

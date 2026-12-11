@@ -1,0 +1,6 @@
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 147
+GeoCNN {'unfiltered': '299/299', 'FIR': '299/299', 'IIR': '299/299', 'pooled': '897/897'}
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 147
+Direct CNN {'unfiltered': '287/299', 'FIR': '296/299', 'IIR': '296/299', 'pooled': '879/897'}
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 294
+SNN {'unfiltered': '291/299', 'FIR': '295/299', 'IIR': '295/299', 'pooled': '881/897'}

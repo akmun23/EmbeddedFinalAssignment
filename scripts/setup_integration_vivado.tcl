@@ -35,6 +35,10 @@ set fd [open [file join $src "PYNQ-Z2 v1.0.xdc"] r]
 set constraints [read $fd]
 close $fd
 regsub -all -line {^set_property[^\n]*get_ports[^\n]*(sel\[[01]\]|led\[[0-7]\])[^\n]*$} $constraints {} constraints
+# The PL clock is the PS clock FCLK1: drop the sysclk pin and clock constraints and derive the
+# IMU fetch clock from the PS clock (the PS7 IP defines clk_fpga_1 itself).
+regsub -all -line {^[^#\n]*sysclk[^\n]*$} $constraints {} constraints
+append constraints "\ncreate_generated_clock -name imu_fetch_clk -source \[get_pins -hierarchical -filter {NAME =~ */processing_system7_0/inst/PS7_i/FCLKCLK?1?}\] -divide_by 24 \[get_pins -quiet -hierarchical -filter {NAME =~ */IMU_Data_fetcher_0/clock_div_0/out_clk}\]\n"
 set xdc [file join $project integration.xdc]
 set fd [open $xdc w]; puts $fd $constraints; close $fd
 add_files -fileset constrs_1 -norecurse $xdc

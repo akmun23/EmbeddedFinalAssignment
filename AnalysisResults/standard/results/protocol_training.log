@@ -1,0 +1,284 @@
+PyTorch 2.7.1+cu118, device cpu, 2 intra-op threads
+Using existing v2 mixture: /home/akselmo/Documents/EmbeddedSystems/Ass3/standard/data/trainingData_OAS_v2
+Preparing GeoCNN training inputs
+Preparing Direct CNN training inputs
+Preparing SNN training inputs
+GeoCNN seed 1 step 96/2880 loss 0.845145 elapsed 0.16s
+GeoCNN seed 1 step 192/2880 loss 0.226385 elapsed 0.32s
+GeoCNN seed 1 step 288/2880 loss 0.116490 elapsed 0.47s
+GeoCNN seed 1 step 384/2880 loss 0.088672 elapsed 0.64s
+GeoCNN seed 1 step 480/2880 loss 0.047020 elapsed 0.80s
+GeoCNN seed 1 step 576/2880 loss 0.054421 elapsed 0.95s
+GeoCNN seed 1 step 672/2880 loss 0.057237 elapsed 1.10s
+GeoCNN seed 1 step 768/2880 loss 0.046432 elapsed 1.25s
+GeoCNN seed 1 step 864/2880 loss 0.041092 elapsed 1.40s
+GeoCNN seed 1 step 960/2880 loss 0.041172 elapsed 1.55s
+GeoCNN seed 1 step 1056/2880 loss 0.030461 elapsed 1.69s
+GeoCNN seed 1 step 1152/2880 loss 0.036828 elapsed 1.83s
+GeoCNN seed 1 step 1248/2880 loss 0.055247 elapsed 1.97s
+GeoCNN seed 1 step 1344/2880 loss 0.023922 elapsed 2.11s
+GeoCNN seed 1 step 1440/2880 loss 0.034856 elapsed 2.25s
+GeoCNN seed 1 step 1536/2880 loss 0.044560 elapsed 2.40s
+GeoCNN seed 1 step 1632/2880 loss 0.027699 elapsed 2.54s
+GeoCNN seed 1 step 1728/2880 loss 0.030670 elapsed 2.68s
+GeoCNN seed 1 step 1824/2880 loss 0.037563 elapsed 2.82s
+GeoCNN seed 1 step 1920/2880 loss 0.042742 elapsed 2.96s
+GeoCNN seed 1 step 2016/2880 loss 0.026895 elapsed 3.10s
+GeoCNN seed 1 step 2112/2880 loss 0.031255 elapsed 3.25s
+GeoCNN seed 1 step 2208/2880 loss 0.026081 elapsed 3.40s
+GeoCNN seed 1 step 2304/2880 loss 0.018890 elapsed 3.54s
+GeoCNN seed 1 step 2400/2880 loss 0.024255 elapsed 3.67s
+GeoCNN seed 1 step 2496/2880 loss 0.020465 elapsed 3.81s
+GeoCNN seed 1 step 2592/2880 loss 0.018400 elapsed 3.96s
+GeoCNN seed 1 step 2688/2880 loss 0.033632 elapsed 4.09s
+GeoCNN seed 1 step 2784/2880 loss 0.018059 elapsed 4.23s
+GeoCNN seed 1 step 2880/2880 loss 0.022679 elapsed 4.37s
+GeoCNN seed 1 final: unfiltered 297/299, FIR 299/299, IIR 299/299, pooled 895/897
+Direct CNN seed 1 step 96/2880 loss 0.874239 elapsed 0.25s
+Direct CNN seed 1 step 192/2880 loss 0.408804 elapsed 0.49s
+Direct CNN seed 1 step 288/2880 loss 0.339089 elapsed 0.71s
+Direct CNN seed 1 step 384/2880 loss 0.303950 elapsed 0.94s
+Direct CNN seed 1 step 480/2880 loss 0.266713 elapsed 1.16s
+Direct CNN seed 1 step 576/2880 loss 0.241322 elapsed 1.38s
+Direct CNN seed 1 step 672/2880 loss 0.228885 elapsed 1.59s
+Direct CNN seed 1 step 768/2880 loss 0.237594 elapsed 1.81s
+Direct CNN seed 1 step 864/2880 loss 0.220612 elapsed 2.04s
+Direct CNN seed 1 step 960/2880 loss 0.202023 elapsed 2.27s
+Direct CNN seed 1 step 1056/2880 loss 0.190995 elapsed 2.50s
+Direct CNN seed 1 step 1152/2880 loss 0.197963 elapsed 2.78s
+Direct CNN seed 1 step 1248/2880 loss 0.207422 elapsed 3.02s
+Direct CNN seed 1 step 1344/2880 loss 0.183647 elapsed 3.26s
+Direct CNN seed 1 step 1440/2880 loss 0.174114 elapsed 3.48s
+Direct CNN seed 1 step 1536/2880 loss 0.183973 elapsed 3.70s
+Direct CNN seed 1 step 1632/2880 loss 0.162064 elapsed 3.92s
+Direct CNN seed 1 step 1728/2880 loss 0.157071 elapsed 4.15s
+Direct CNN seed 1 step 1824/2880 loss 0.167153 elapsed 4.38s
+Direct CNN seed 1 step 1920/2880 loss 0.179286 elapsed 4.59s
+Direct CNN seed 1 step 2016/2880 loss 0.133989 elapsed 4.80s
+Direct CNN seed 1 step 2112/2880 loss 0.145233 elapsed 5.02s
+Direct CNN seed 1 step 2208/2880 loss 0.135084 elapsed 5.24s
+Direct CNN seed 1 step 2304/2880 loss 0.118334 elapsed 5.46s
+Direct CNN seed 1 step 2400/2880 loss 0.132735 elapsed 5.67s
+Direct CNN seed 1 step 2496/2880 loss 0.141616 elapsed 5.89s
+Direct CNN seed 1 step 2592/2880 loss 0.123391 elapsed 6.11s
+Direct CNN seed 1 step 2688/2880 loss 0.148423 elapsed 6.33s
+Direct CNN seed 1 step 2784/2880 loss 0.110449 elapsed 6.54s
+Direct CNN seed 1 step 2880/2880 loss 0.117551 elapsed 6.75s
+Direct CNN seed 1 final: unfiltered 285/299, FIR 293/299, IIR 295/299, pooled 873/897
+SNN seed 1 step 96/2880 loss 1.122519 elapsed 3.67s
+SNN seed 1 step 192/2880 loss 0.778689 elapsed 7.23s
+SNN seed 1 step 288/2880 loss 0.635731 elapsed 10.92s
+SNN seed 1 step 384/2880 loss 0.571959 elapsed 14.48s
+SNN seed 1 step 480/2880 loss 0.474818 elapsed 18.13s
+SNN seed 1 step 576/2880 loss 0.442928 elapsed 21.84s
+SNN seed 1 step 672/2880 loss 0.438380 elapsed 25.45s
+SNN seed 1 step 768/2880 loss 0.389991 elapsed 29.01s
+SNN seed 1 step 864/2880 loss 0.375813 elapsed 32.54s
+SNN seed 1 step 960/2880 loss 0.331171 elapsed 35.98s
+SNN seed 1 step 1056/2880 loss 0.313107 elapsed 39.63s
+SNN seed 1 step 1152/2880 loss 0.307733 elapsed 43.29s
+SNN seed 1 step 1248/2880 loss 0.341530 elapsed 46.81s
+SNN seed 1 step 1344/2880 loss 0.278748 elapsed 50.51s
+SNN seed 1 step 1440/2880 loss 0.281041 elapsed 54.19s
+SNN seed 1 step 1536/2880 loss 0.302222 elapsed 57.94s
+SNN seed 1 step 1632/2880 loss 0.250263 elapsed 61.67s
+SNN seed 1 step 1728/2880 loss 0.263156 elapsed 65.29s
+SNN seed 1 step 1824/2880 loss 0.249907 elapsed 68.99s
+SNN seed 1 step 1920/2880 loss 0.273351 elapsed 72.79s
+SNN seed 1 step 2016/2880 loss 0.223427 elapsed 76.37s
+SNN seed 1 step 2112/2880 loss 0.240893 elapsed 79.92s
+SNN seed 1 step 2208/2880 loss 0.235879 elapsed 83.48s
+SNN seed 1 step 2304/2880 loss 0.192638 elapsed 87.17s
+SNN seed 1 step 2400/2880 loss 0.202156 elapsed 90.80s
+SNN seed 1 step 2496/2880 loss 0.209374 elapsed 94.36s
+SNN seed 1 step 2592/2880 loss 0.189114 elapsed 97.98s
+SNN seed 1 step 2688/2880 loss 0.229628 elapsed 101.93s
+SNN seed 1 step 2784/2880 loss 0.176482 elapsed 105.70s
+SNN seed 1 step 2880/2880 loss 0.208619 elapsed 109.29s
+SNN seed 1 final: unfiltered 289/299, FIR 293/299, IIR 292/299, pooled 874/897
+GeoCNN seed 2 step 96/2880 loss 0.842100 elapsed 0.15s
+GeoCNN seed 2 step 192/2880 loss 0.207296 elapsed 0.29s
+GeoCNN seed 2 step 288/2880 loss 0.120728 elapsed 0.43s
+GeoCNN seed 2 step 384/2880 loss 0.085643 elapsed 0.57s
+GeoCNN seed 2 step 480/2880 loss 0.060802 elapsed 0.72s
+GeoCNN seed 2 step 576/2880 loss 0.065715 elapsed 0.87s
+GeoCNN seed 2 step 672/2880 loss 0.061583 elapsed 1.02s
+GeoCNN seed 2 step 768/2880 loss 0.035990 elapsed 1.17s
+GeoCNN seed 2 step 864/2880 loss 0.036893 elapsed 1.32s
+GeoCNN seed 2 step 960/2880 loss 0.039898 elapsed 1.47s
+GeoCNN seed 2 step 1056/2880 loss 0.024571 elapsed 1.62s
+GeoCNN seed 2 step 1152/2880 loss 0.034153 elapsed 1.76s
+GeoCNN seed 2 step 1248/2880 loss 0.028664 elapsed 1.91s
+GeoCNN seed 2 step 1344/2880 loss 0.035060 elapsed 2.05s
+GeoCNN seed 2 step 1440/2880 loss 0.031012 elapsed 2.20s
+GeoCNN seed 2 step 1536/2880 loss 0.037911 elapsed 2.34s
+GeoCNN seed 2 step 1632/2880 loss 0.034797 elapsed 2.48s
+GeoCNN seed 2 step 1728/2880 loss 0.027555 elapsed 2.63s
+GeoCNN seed 2 step 1824/2880 loss 0.025049 elapsed 2.78s
+GeoCNN seed 2 step 1920/2880 loss 0.019202 elapsed 2.93s
+GeoCNN seed 2 step 2016/2880 loss 0.023943 elapsed 3.08s
+GeoCNN seed 2 step 2112/2880 loss 0.028948 elapsed 3.23s
+GeoCNN seed 2 step 2208/2880 loss 0.037843 elapsed 3.37s
+GeoCNN seed 2 step 2304/2880 loss 0.025223 elapsed 3.52s
+GeoCNN seed 2 step 2400/2880 loss 0.025701 elapsed 3.66s
+GeoCNN seed 2 step 2496/2880 loss 0.031638 elapsed 3.83s
+GeoCNN seed 2 step 2592/2880 loss 0.028491 elapsed 3.99s
+GeoCNN seed 2 step 2688/2880 loss 0.032064 elapsed 4.14s
+GeoCNN seed 2 step 2784/2880 loss 0.031079 elapsed 4.30s
+GeoCNN seed 2 step 2880/2880 loss 0.040963 elapsed 4.46s
+GeoCNN seed 2 final: unfiltered 296/299, FIR 298/299, IIR 297/299, pooled 891/897
+Direct CNN seed 2 step 96/2880 loss 0.774231 elapsed 0.24s
+Direct CNN seed 2 step 192/2880 loss 0.397796 elapsed 0.46s
+Direct CNN seed 2 step 288/2880 loss 0.331773 elapsed 0.69s
+Direct CNN seed 2 step 384/2880 loss 0.297869 elapsed 0.90s
+Direct CNN seed 2 step 480/2880 loss 0.268463 elapsed 1.12s
+Direct CNN seed 2 step 576/2880 loss 0.252085 elapsed 1.33s
+Direct CNN seed 2 step 672/2880 loss 0.238691 elapsed 1.53s
+Direct CNN seed 2 step 768/2880 loss 0.212920 elapsed 1.73s
+Direct CNN seed 2 step 864/2880 loss 0.206790 elapsed 1.93s
+Direct CNN seed 2 step 960/2880 loss 0.211322 elapsed 2.15s
+Direct CNN seed 2 step 1056/2880 loss 0.185693 elapsed 2.36s
+Direct CNN seed 2 step 1152/2880 loss 0.195632 elapsed 2.57s
+Direct CNN seed 2 step 1248/2880 loss 0.156183 elapsed 2.79s
+Direct CNN seed 2 step 1344/2880 loss 0.177599 elapsed 3.00s
+Direct CNN seed 2 step 1440/2880 loss 0.184964 elapsed 3.22s
+Direct CNN seed 2 step 1536/2880 loss 0.175031 elapsed 3.43s
+Direct CNN seed 2 step 1632/2880 loss 0.179540 elapsed 3.65s
+Direct CNN seed 2 step 1728/2880 loss 0.153429 elapsed 3.87s
+Direct CNN seed 2 step 1824/2880 loss 0.151328 elapsed 4.08s
+Direct CNN seed 2 step 1920/2880 loss 0.123568 elapsed 4.31s
+Direct CNN seed 2 step 2016/2880 loss 0.136371 elapsed 4.54s
+Direct CNN seed 2 step 2112/2880 loss 0.162045 elapsed 4.76s
+Direct CNN seed 2 step 2208/2880 loss 0.157603 elapsed 4.98s
+Direct CNN seed 2 step 2304/2880 loss 0.139552 elapsed 5.20s
+Direct CNN seed 2 step 2400/2880 loss 0.146992 elapsed 5.42s
+Direct CNN seed 2 step 2496/2880 loss 0.136278 elapsed 5.64s
+Direct CNN seed 2 step 2592/2880 loss 0.133790 elapsed 5.85s
+Direct CNN seed 2 step 2688/2880 loss 0.137341 elapsed 6.06s
+Direct CNN seed 2 step 2784/2880 loss 0.138566 elapsed 6.27s
+Direct CNN seed 2 step 2880/2880 loss 0.151094 elapsed 6.47s
+Direct CNN seed 2 final: unfiltered 285/299, FIR 292/299, IIR 293/299, pooled 870/897
+SNN seed 2 step 96/2880 loss 1.160537 elapsed 3.54s
+SNN seed 2 step 192/2880 loss 0.826065 elapsed 7.14s
+SNN seed 2 step 288/2880 loss 0.659310 elapsed 10.72s
+SNN seed 2 step 384/2880 loss 0.563217 elapsed 14.14s
+SNN seed 2 step 480/2880 loss 0.497411 elapsed 17.62s
+SNN seed 2 step 576/2880 loss 0.445443 elapsed 21.06s
+SNN seed 2 step 672/2880 loss 0.437741 elapsed 24.59s
+SNN seed 2 step 768/2880 loss 0.360428 elapsed 28.05s
+SNN seed 2 step 864/2880 loss 0.342345 elapsed 31.48s
+SNN seed 2 step 960/2880 loss 0.323632 elapsed 35.04s
+SNN seed 2 step 1056/2880 loss 0.302690 elapsed 38.41s
+SNN seed 2 step 1152/2880 loss 0.305206 elapsed 41.86s
+SNN seed 2 step 1248/2880 loss 0.276132 elapsed 45.22s
+SNN seed 2 step 1344/2880 loss 0.287649 elapsed 48.63s
+SNN seed 2 step 1440/2880 loss 0.276397 elapsed 52.17s
+SNN seed 2 step 1536/2880 loss 0.291807 elapsed 55.73s
+SNN seed 2 step 1632/2880 loss 0.264289 elapsed 59.25s
+SNN seed 2 step 1728/2880 loss 0.245017 elapsed 62.87s
+SNN seed 2 step 1824/2880 loss 0.239459 elapsed 66.38s
+SNN seed 2 step 1920/2880 loss 0.200539 elapsed 69.92s
+SNN seed 2 step 2016/2880 loss 0.214705 elapsed 73.47s
+SNN seed 2 step 2112/2880 loss 0.239930 elapsed 77.03s
+SNN seed 2 step 2208/2880 loss 0.249141 elapsed 80.73s
+SNN seed 2 step 2304/2880 loss 0.215824 elapsed 84.23s
+SNN seed 2 step 2400/2880 loss 0.232001 elapsed 87.76s
+SNN seed 2 step 2496/2880 loss 0.220979 elapsed 91.55s
+SNN seed 2 step 2592/2880 loss 0.224571 elapsed 94.99s
+SNN seed 2 step 2688/2880 loss 0.210954 elapsed 98.78s
+SNN seed 2 step 2784/2880 loss 0.222956 elapsed 102.37s
+SNN seed 2 step 2880/2880 loss 0.239714 elapsed 105.89s
+SNN seed 2 final: unfiltered 293/299, FIR 294/299, IIR 294/299, pooled 881/897
+GeoCNN seed 3 step 96/2880 loss 0.827594 elapsed 0.13s
+GeoCNN seed 3 step 192/2880 loss 0.111874 elapsed 0.27s
+GeoCNN seed 3 step 288/2880 loss 0.080712 elapsed 0.40s
+GeoCNN seed 3 step 384/2880 loss 0.071858 elapsed 0.54s
+GeoCNN seed 3 step 480/2880 loss 0.043332 elapsed 0.68s
+GeoCNN seed 3 step 576/2880 loss 0.047963 elapsed 0.81s
+GeoCNN seed 3 step 672/2880 loss 0.040145 elapsed 0.95s
+GeoCNN seed 3 step 768/2880 loss 0.044226 elapsed 1.10s
+GeoCNN seed 3 step 864/2880 loss 0.039974 elapsed 1.24s
+GeoCNN seed 3 step 960/2880 loss 0.036598 elapsed 1.38s
+GeoCNN seed 3 step 1056/2880 loss 0.043205 elapsed 1.52s
+GeoCNN seed 3 step 1152/2880 loss 0.045659 elapsed 1.66s
+GeoCNN seed 3 step 1248/2880 loss 0.027032 elapsed 1.80s
+GeoCNN seed 3 step 1344/2880 loss 0.022057 elapsed 1.94s
+GeoCNN seed 3 step 1440/2880 loss 0.027137 elapsed 2.07s
+GeoCNN seed 3 step 1536/2880 loss 0.026222 elapsed 2.21s
+GeoCNN seed 3 step 1632/2880 loss 0.036853 elapsed 2.35s
+GeoCNN seed 3 step 1728/2880 loss 0.022445 elapsed 2.49s
+GeoCNN seed 3 step 1824/2880 loss 0.031397 elapsed 2.64s
+GeoCNN seed 3 step 1920/2880 loss 0.029618 elapsed 2.80s
+GeoCNN seed 3 step 2016/2880 loss 0.029340 elapsed 2.94s
+GeoCNN seed 3 step 2112/2880 loss 0.024152 elapsed 3.08s
+GeoCNN seed 3 step 2208/2880 loss 0.037840 elapsed 3.23s
+GeoCNN seed 3 step 2304/2880 loss 0.035989 elapsed 3.38s
+GeoCNN seed 3 step 2400/2880 loss 0.017538 elapsed 3.54s
+GeoCNN seed 3 step 2496/2880 loss 0.030529 elapsed 3.70s
+GeoCNN seed 3 step 2592/2880 loss 0.027048 elapsed 3.85s
+GeoCNN seed 3 step 2688/2880 loss 0.033932 elapsed 4.00s
+GeoCNN seed 3 step 2784/2880 loss 0.025355 elapsed 4.14s
+GeoCNN seed 3 step 2880/2880 loss 0.033779 elapsed 4.28s
+GeoCNN seed 3 final: unfiltered 296/299, FIR 298/299, IIR 298/299, pooled 892/897
+Direct CNN seed 3 step 96/2880 loss 0.728214 elapsed 0.20s
+Direct CNN seed 3 step 192/2880 loss 0.340902 elapsed 0.40s
+Direct CNN seed 3 step 288/2880 loss 0.287681 elapsed 0.61s
+Direct CNN seed 3 step 384/2880 loss 0.279530 elapsed 0.82s
+Direct CNN seed 3 step 480/2880 loss 0.243860 elapsed 1.02s
+Direct CNN seed 3 step 576/2880 loss 0.224557 elapsed 1.22s
+Direct CNN seed 3 step 672/2880 loss 0.210934 elapsed 1.43s
+Direct CNN seed 3 step 768/2880 loss 0.213225 elapsed 1.66s
+Direct CNN seed 3 step 864/2880 loss 0.206737 elapsed 1.89s
+Direct CNN seed 3 step 960/2880 loss 0.188569 elapsed 2.11s
+Direct CNN seed 3 step 1056/2880 loss 0.188483 elapsed 2.32s
+Direct CNN seed 3 step 1152/2880 loss 0.180579 elapsed 2.52s
+Direct CNN seed 3 step 1248/2880 loss 0.166616 elapsed 2.72s
+Direct CNN seed 3 step 1344/2880 loss 0.171977 elapsed 2.92s
+Direct CNN seed 3 step 1440/2880 loss 0.155624 elapsed 3.12s
+Direct CNN seed 3 step 1536/2880 loss 0.171957 elapsed 3.33s
+Direct CNN seed 3 step 1632/2880 loss 0.161721 elapsed 3.54s
+Direct CNN seed 3 step 1728/2880 loss 0.138421 elapsed 3.74s
+Direct CNN seed 3 step 1824/2880 loss 0.159795 elapsed 3.94s
+Direct CNN seed 3 step 1920/2880 loss 0.128371 elapsed 4.14s
+Direct CNN seed 3 step 2016/2880 loss 0.147304 elapsed 4.34s
+Direct CNN seed 3 step 2112/2880 loss 0.130776 elapsed 4.54s
+Direct CNN seed 3 step 2208/2880 loss 0.166663 elapsed 4.74s
+Direct CNN seed 3 step 2304/2880 loss 0.142971 elapsed 4.94s
+Direct CNN seed 3 step 2400/2880 loss 0.125846 elapsed 5.14s
+Direct CNN seed 3 step 2496/2880 loss 0.143125 elapsed 5.33s
+Direct CNN seed 3 step 2592/2880 loss 0.138006 elapsed 5.53s
+Direct CNN seed 3 step 2688/2880 loss 0.150995 elapsed 5.74s
+Direct CNN seed 3 step 2784/2880 loss 0.148226 elapsed 5.96s
+Direct CNN seed 3 step 2880/2880 loss 0.134534 elapsed 6.18s
+Direct CNN seed 3 final: unfiltered 285/299, FIR 295/299, IIR 295/299, pooled 875/897
+SNN seed 3 step 96/2880 loss 1.194386 elapsed 3.47s
+SNN seed 3 step 192/2880 loss 0.941524 elapsed 6.98s
+SNN seed 3 step 288/2880 loss 0.793040 elapsed 10.40s
+SNN seed 3 step 384/2880 loss 0.679525 elapsed 13.93s
+SNN seed 3 step 480/2880 loss 0.587859 elapsed 17.52s
+SNN seed 3 step 576/2880 loss 0.536983 elapsed 21.14s
+SNN seed 3 step 672/2880 loss 0.489411 elapsed 24.64s
+SNN seed 3 step 768/2880 loss 0.464424 elapsed 28.11s
+SNN seed 3 step 864/2880 loss 0.434778 elapsed 31.58s
+SNN seed 3 step 960/2880 loss 0.404916 elapsed 35.07s
+SNN seed 3 step 1056/2880 loss 0.405972 elapsed 38.65s
+SNN seed 3 step 1152/2880 loss 0.383969 elapsed 42.36s
+SNN seed 3 step 1248/2880 loss 0.349691 elapsed 45.88s
+SNN seed 3 step 1344/2880 loss 0.341500 elapsed 49.39s
+SNN seed 3 step 1440/2880 loss 0.311271 elapsed 52.81s
+SNN seed 3 step 1536/2880 loss 0.303464 elapsed 56.16s
+SNN seed 3 step 1632/2880 loss 0.309778 elapsed 59.61s
+SNN seed 3 step 1728/2880 loss 0.270155 elapsed 62.98s
+SNN seed 3 step 1824/2880 loss 0.302682 elapsed 66.49s
+SNN seed 3 step 1920/2880 loss 0.280187 elapsed 70.48s
+SNN seed 3 step 2016/2880 loss 0.266700 elapsed 74.12s
+SNN seed 3 step 2112/2880 loss 0.249407 elapsed 77.73s
+SNN seed 3 step 2208/2880 loss 0.288566 elapsed 81.45s
+SNN seed 3 step 2304/2880 loss 0.277741 elapsed 84.85s
+SNN seed 3 step 2400/2880 loss 0.239079 elapsed 88.46s
+SNN seed 3 step 2496/2880 loss 0.256560 elapsed 92.44s
+SNN seed 3 step 2592/2880 loss 0.247670 elapsed 96.72s
+SNN seed 3 step 2688/2880 loss 0.277893 elapsed 101.17s
+SNN seed 3 step 2784/2880 loss 0.249230 elapsed 105.30s
+SNN seed 3 step 2880/2880 loss 0.301438 elapsed 109.93s
+SNN seed 3 final: unfiltered 286/299, FIR 294/299, IIR 292/299, pooled 872/897

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-| Date         : Thu Dec 10 13:41:56 2026
+| Date         : Fri Dec 11 15:51:36 2026
 | Host         : ExternalDrive running 64-bit Ubuntu 24.04.5 LTS
 | Command      : report_timing_summary -max_paths 10 -report_unconstrained -warn_on_violation -file GestureIntegration_wrapper_timing_summary_postroute_physopted.rpt -pb GestureIntegration_wrapper_timing_summary_postroute_physopted.pb -rpx GestureIntegration_wrapper_timing_summary_postroute_physopted.rpx
 | Design       : GestureIntegration_wrapper
@@ -29,11 +29,11 @@ Timing Summary Report
   Merge Timing Exceptions                    :  Yes
   Inter-SLR Compensation                     :  Conservative
 
-  Corner  Analyze    Analyze
-  Name    Max Paths  Min Paths
-  ------  ---------  ---------
-  Slow    Yes        Yes
-  Fast    Yes        Yes
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
 
 
 ------------------------------------------------------------------------------------------------
@@ -41,13 +41,13 @@ Timing Summary Report
 | ------------------
 ------------------------------------------------------------------------------------------------
 
-Rule       Severity  Description                                  Violations
----------  --------  -------------------------------------------  ----------
-LUTAR-1    Warning   LUT drives async reset alert                 1
-TIMING-18  Warning   Missing input or output delay                1
-TIMING-20  Warning   Non-clocked latch                            11
-XDCB-5     Warning   Runtime inefficient way to find pin objects  1
-LATCH-1    Advisory  Existing latches in the design               1
+Rule       Severity  Description                                  Violations  
+---------  --------  -------------------------------------------  ----------  
+LUTAR-1    Warning   LUT drives async reset alert                 1           
+TIMING-18  Warning   Missing input or output delay                1           
+TIMING-20  Warning   Non-clocked latch                            11          
+XDCB-5     Warning   Runtime inefficient way to find pin objects  2           
+LATCH-1    Advisory  Existing latches in the design               1           
 
 Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
 
@@ -55,9 +55,9 @@ Note: This report is based on the most recent report_methodology run and may not
 
 check_timing report
 
-WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
-    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
-      0.041        0.000                      0                67187        0.054        0.000                      0                67169        0.000        0.000                       0                 27601
+WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.003        0.000                      0                67239        0.052        0.000                      0                67221        0.000        0.000                       0                 27627  
 
 
 All user specified timing constraints are met.
@@ -70,10 +70,10 @@ All user specified timing constraints are met.
 
 Clock            Waveform(ns)         Period(ns)      Frequency(MHz)
 -----            ------------         ----------      --------------
-clk_fpga_0       {0.000 5.000}        10.000          100.000
-sys_clk_pin      {0.000 4.000}        8.000           125.000
-  imu_fetch_clk  {0.000 96.000}       192.000         5.208
+clk_fpga_0       {0.000 5.000}        10.000          100.000         
+clk_fpga_1       {0.000 4.000}        8.000           125.000         
+  imu_fetch_clk  {0.000 96.000}       192.000         5.208           
 
 
 ------------------------------------------------------------------------------------------------
-|
+| 

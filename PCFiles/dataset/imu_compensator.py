@@ -19,9 +19,9 @@ The arithmetic is sized for one DSP48E1 per multiply: signed 25 x 18 bit operand
 most 48 bit. `dsp()` rejects wider operands and `fit()` states the width of every signal; the
 C++ declares exactly these widths, so an overflow in either shows up here first.
 
-  imu_compensator.py --calibration calibration.json [--vectors raw.csv] [--verify session/]
+  imu_compensator.py --calibration calibration.json [--vectors raw.csv] [--verify recording/]
 rewrites the generated constants in imu_compensate.cpp, optionally writes C-simulation vectors,
-optionally replays a whole calibration session against the floating-point estimator.
+optionally replays a whole calibration recording against the floating-point estimator.
 """
 import argparse
 import json
@@ -324,7 +324,7 @@ def emit_vectors(out_dir, cal, csv_path, n):
 
 
 def verify(cal, session):
-    """Replay the whole calibration session through the model and compare with the
+    """Replay the whole calibration recording through the model and compare with the
     floating-point causal estimator of analyzeCalibratedIMU.py (same constants, same rate)."""
     import numpy as np
     import analyzeCalibratedIMU as A
@@ -368,7 +368,7 @@ def main():
     ap.add_argument("--hls-dir", type=Path, default=HLS_DIR, help="HLS source folder (default %(default)s)")
     ap.add_argument("--vectors", type=Path, metavar="CSV", help="raw recording to turn into test vectors")
     ap.add_argument("--vector-samples", type=int, default=4000)
-    ap.add_argument("--verify", type=Path, metavar="SESSION", help="calibration session folder to replay")
+    ap.add_argument("--verify", type=Path, metavar="RECORDING", help="calibration recording folder to replay")
     args = ap.parse_args()
     cal = json.loads(args.calibration.read_text())
     c = derive(cal)
