@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """CPU sweep of deployed SNN: six gyro noise levels x two synthetic fractions.
 
-Place inside EmbeddedFinalAssignment/SNN/ and run:
-    python sweep_snn_gyro_synthetic.py
-
-Standalone: uses the existing repository dataset/sampler/test preprocessing,
-not train_snn_gyro_noise.py. Defaults to 12 concurrent processes, two logical
+Use the shared direct-input model and test preprocessing.
+Defaults to 12 concurrent processes, two logical
 CPUs per process. Keeps the original O:A ratio of 1:4 among non-synthetic draws.
 Each model starts from scratch. Selection uses validation only. Test recordings
 are preprocessed once, never used for training or checkpoint selection.
@@ -21,7 +18,6 @@ import math
 import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-import re
 import sys
 import time
 
@@ -30,222 +26,10 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-CLASSES = ("idle", "square", "triangle", "circle", "stroke")
-MODES = ("FIR", "IIR", "unfiltered")
-Q12 = 4096
-I16 = (-32768, 32767)
-I32 = (-2147483648, 2147483647)
-BASELINE = ROOT / "VitisFiles/hls/SNN/direct_weights.h"
-BETA = 28824
-
-
-def quant(x, limits):
-    """Quantization-aware training: Q12 forward, straight-through gradient."""
-    code = (x.detach() * Q12).round().clamp(*limits) / Q12
-    return code + (x - x.detach())
-
-
-def round_q12(x):
-    code = (x.detach() * Q12).round() / Q12
-    return code + (x - x.detach())
-
-
-class FixedLIF(torch.autograd.Function):
-    @staticmethod
-    def forward(ctx, drive, threshold):
-        # drive [T,B,C], real units, exactly on Q12 grid.
-        # Same two round-to-even steps, Q8 state, reset-to-zero and
-        # comparison as VitisFiles/hls/SNN/SNN.cpp.
-        state = torch.zeros_like(drive[0], dtype=torch.float64)
-        voltage = torch.empty_like(drive, dtype=torch.float32)
-        spikes = torch.empty_like(voltage)
-        gate = threshold.detach().double() * Q12
-        for t, current in enumerate(drive.unbind(0)):
-            state = (((state * BETA / 2048).round() + current * Q12) / 16).round().clamp(*I16)
-            fire = state * 16 >= gate
-            voltage[t] = state / 256
-            spikes[t] = fire
-            state = state.masked_fill(fire, 0)
-        ctx.save_for_backward(voltage, spikes, threshold)
-        ctx.drive_dtype = drive.dtype
-        return spikes
-
-    @staticmethod
-    def backward(ctx, grad):
-        voltage, spikes, threshold = ctx.saved_tensors
-        local = grad / (1 + 10 * (voltage - threshold).abs()).square()
-        carry = torch.zeros_like(voltage[0])
-        out = torch.empty_like(voltage)
-        for t in range(len(voltage)-1, -1, -1):
-            out[t] = local[t] + carry * (1 - spikes[t])
-            carry = out[t] * (BETA / 32768)
-        return out.to(ctx.drive_dtype), -local.sum().to(threshold.dtype)
-
-
-class DirectSNN(nn.Module):
-    """Exactly the deployed 14,208-parameter topology, no rate encoder."""
-    def __init__(self):
-        super().__init__()
-        self.a = nn.Conv1d(6, 40, 9, groups=2)
-        self.b = nn.Conv1d(40, 40, 1)
-        self.c = nn.Conv1d(40, 40, 7, dilation=3)
-        self.readout = nn.Linear(40, 5)
-        self.threshold = nn.Parameter(torch.full((3,), math.log((.5-.05)/(4-.5))))
-
-    def thresholds(self):
-        return .05 + 3.95 * self.threshold.sigmoid()
-
-    @staticmethod
-    def conv_drive(x, layer, fractional):
-        # Fractional input needs full precision before ties-to-even rounding.
-        # Subsequent spike*Q12 convolutions have integer sums < 2**24.
-        w = quant(layer.weight, I16)
-        pad = (layer.kernel_size[0] - 1) * layer.dilation[0]
-        if fractional:
-            dot = F.conv1d(F.pad(x.double(), (pad, 0)), w.double(),
-                           dilation=layer.dilation, groups=layer.groups)
-            dot = round_q12(dot)
-        else:
-            dot = F.conv1d(F.pad(x.float(), (pad, 0)), w.float(),
-                           dilation=layer.dilation, groups=layer.groups).double()
-        return (dot + quant(layer.bias.double(), I32)[None, :, None]).clamp(I32[0]/Q12, I32[1]/Q12)
-
-    def forward(self, x, trace=False):
-        # x [B,147,6] in signed Q12 integers, AX AY AZ GX GY GZ.
-        x = x.transpose(1, 2).double().repeat_interleave(2, dim=2) / Q12
-        gates = quant(self.thresholds(), I16)
-        # Trace is useful for independent integer verification.
-        hidden = []
-        for i, layer in enumerate((self.a, self.b, self.c)):
-            drive = self.conv_drive(x, layer, fractional=(i == 0))
-            x = FixedLIF.apply(drive.permute(2, 0, 1).contiguous(), gates[i]).permute(1, 2, 0)
-            hidden.append(x)
-        dot = F.linear(x.transpose(1, 2), quant(self.readout.weight, I16)).double()
-        drive = (dot + quant(self.readout.bias.double(), I32)).clamp(I32[0]/Q12, I32[1]/Q12)
-        scores = drive.sum(1).clamp(I32[0]/Q12, I32[1]/Q12)
-        rate = torch.stack([h.mean() for h in hidden]).mean()
-        return scores, hidden if trace else rate
-
-
-def augment_gyro(x, noise, mu, gain, rng, granularity):
-    """Multiplicative uniform noise on physical gyro; acceleration unchanged.
-
-    q12 = (q6 - mu_q6)*gain_q20/2**14, so applying gain to physical
-    gyro instead of its centered Q12 value requires undoing the offset.
-    Operate at the model input (after filtering), not on raw ADC captures.
-    """
-    if noise == 0:
-        return x
-    x = x.clone()
-    gyro = x[..., 3:].double()
-    offset = mu * gain / 16384
-    shape = gyro.shape if granularity == "sample" else (gyro.shape[0], 1, 3)
-    factor = 1 + (2 * torch.rand(shape, dtype=torch.float64, device=x.device, generator=rng) - 1) * noise
-    q = (gyro + offset) * factor - offset
-    # RTL normalization rounds half away from zero and saturates to int16.
-    q = q.sign() * (q.abs() + .5).floor()
-    x[..., 3:] = q.clamp(*I16).to(x.dtype)
-    return x
-
-
-def exact_reference(model, windows):
-    """Independent integer replay for a small parity test, not used in training."""
-    def codes(p, bounds):
-        return np.rint(p.detach().cpu().double().numpy() * Q12).clip(*bounds).astype(np.int64)
-    def rd(x, denom):
-        q, r = np.divmod(x, denom)
-        return q + ((2*r > denom) | ((2*r == denom) & (q % 2 != 0)))
-    x = np.repeat(windows.astype(np.int64), 2, axis=1)
-    gates = codes(model.thresholds(), I16)
-    hidden = []
-    for i, layer in enumerate((model.a, model.b, model.c)):
-        w = codes(layer.weight, I16)
-        b = codes(layer.bias, I32)
-        k, d, g = layer.kernel_size[0], layer.dilation[0], layer.groups
-        h = (k-1)*d
-        padded = np.pad(x, ((0,0),(h,0),(0,0)))
-        taps = np.lib.stride_tricks.sliding_window_view(padded, h+1, axis=1)[..., ::d]
-        pieces = []
-        for j in range(g):
-            cin, cout = x.shape[2]//g, len(w)//g
-            a = taps[:, :, j*cin:(j+1)*cin, :].reshape(x.shape[0], x.shape[1], -1)
-            ww = w[j*cout:(j+1)*cout].reshape(cout, -1)
-            pieces.append(a @ ww.T)
-        dot = np.concatenate(pieces, axis=-1)
-        if i == 0:
-            dot = rd(dot, Q12)
-        drive = (dot+b).clip(*I32)
-        state = np.zeros_like(drive[:,0])
-        x = np.empty_like(drive)
-        for t in range(drive.shape[1]):
-            state = rd(rd(state*BETA, 2048)+drive[:,t], 16).clip(*I16)
-            fire = state*16 >= gates[i]
-            x[:,t] = fire
-            state = np.where(fire, 0, state)
-        hidden.append(x)
-    w = codes(model.readout.weight, I16)
-    b = codes(model.readout.bias, I32)
-    return (x @ w.T+b).clip(*I32).sum(1).clip(*I32), hidden
-
-
-@torch.no_grad()
-def verify_integer(model, windows, device):
-    model.eval()
-    sample = np.asarray(windows[:4], dtype=np.int16)
-    scores, hidden = model(torch.from_numpy(sample).to(device), trace=True)
-    expected, expected_hidden = exact_reference(model, sample)
-    if not np.array_equal(np.rint(scores.cpu().numpy()*Q12), expected):
-        raise RuntimeError("QAT scores do not match exact integer replay.")
-    for got, want in zip(hidden, expected_hidden):
-        if not np.array_equal(got.transpose(1,2).cpu().numpy(), want):
-            raise RuntimeError("QAT spikes do not match exact integer replay.")
-
-
-@torch.no_grad()
-def predict(model, x, device, batch):
-    model.eval()
-    result = []
-    for i in range(0, len(x), batch):
-        scores, _ = model(torch.as_tensor(x[i:i+batch], device=device))
-        result.append(scores.argmax(1).cpu().numpy())
-    return np.concatenate(result)
-
-
-def confusion(y, pred):
-    return np.bincount(np.asarray(y, dtype=np.int64)*5 + pred, minlength=25).reshape(5,5)
-
-
-def accuracy(cm):
-    return float(np.trace(cm)/cm.sum())
-
-
-def prepare_test(data, jobs):
-    # Reuse the repository's real-test evaluator for identical cue alignment,
-    # calibration, compensation, filtering, decimation and Q12 normalization.
-    import evaluate_test as ev
-    groups = [sorted((data/c).glob("*.csv")) for c in CLASSES]
-    if not all(groups):
-        raise FileNotFoundError(f"Missing one or more classes in {data}")
-    paths = [p for group in groups for p in group]
-    y = np.repeat(np.arange(5), [len(g) for g in groups])
-    decimation, window, mu, gain = ev.hardware_settings()
-    if window != 147 or set(ev.MODES) != set(MODES) or tuple(ev.CLASSES) != CLASSES:
-        raise ValueError("Unexpected test window or class map.")
-    constants = ev.preprocessing_constants(ev.DEFAULT_CAL)
-    tasks = [(p, constants, decimation, window, mu, gain) for p in paths]
-    result = []
-    if jobs == 1:
-        for t in tasks:
-            result.append(ev.prepare_recording(t))
-    else:
-        with ProcessPoolExecutor(max_workers=jobs, mp_context=mp.get_context('spawn')) as pool:
-            for item in pool.map(ev.prepare_recording, tasks, chunksize=4):
-                result.append(item)
-    views = np.stack([r[0] for r in result])
-    return {m:views[:,tuple(ev.MODES).index(m)].copy() for m in MODES}, y, paths
-
+from train_snn_gyro_noise import (
+    BETA, CLASSES, MODES, ROOT, DirectSNN, accuracy, augment_gyro, confusion,
+    predict, prepare_test, verify_integer,
+)
 
 
 # Set inter-op threads only once per spawned process, even with multiple jobs.

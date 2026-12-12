@@ -1,4 +1,0 @@
-Specification,Fs_Hz,Fpass_Hz,Fstop_Hz,Transition_Hz,Apass_dB,Astop_dB,IllustrativeButterworthOrder,Butterworth3dB_Hz,LossAtFpass_dB,AttenuationAtFstop_dB
-Aggressive,788.024434772932,3,8,5,1,30,5,3.43397684406859,1,36.7421975677754
-Balanced,788.024434772932,5,10,5,1,30,6,5.59574078435268,1,30.2801368188336
-Conservative,788.024434772932,10,20,10,1,30,6,11.1903591575031,1,30.3423453827327

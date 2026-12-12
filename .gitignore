@@ -1,73 +1,61 @@
-VitisFiles/_ide
-VitisFiles/.rigel_lopper*
-
-
-VitisFiles/application/_ide
-VitisFiles/application/DataTransmitter
-VitisFiles/application/DataTransmitterFreqTest
-
-VitisFiles/platform/_ide
-VitisFiles/platform/.rigel_lopper
-VitisFiles/platform/DataFetcher
-VitisFiles/platform/DataFetcherFreqTest*
-
-# Vitis HLS components, workspace VitisFiles/hls: build output (<core>/<core>) and caches are generated.
-VitisFiles/hls/CNN_direct/CNN_direct
-VitisFiles/hls/FIR_lowpass/FIR_lowpass
-VitisFiles/hls/IIR_lowpass/IIR_lowpass
-VitisFiles/hls/SNN/SNN
-VitisFiles/hls/geometry_cnn/geometry_cnn
-VitisFiles/hls/geometry_features/geometry_features
-VitisFiles/hls/imu_compensate/imu_compensate
-VitisFiles/hls/*/.Xil
-VitisFiles/hls/*/.cache
-
-
-Vivado
-*_ide
-*.pyc
-*.cfg
-*.json
-# ... except the HLS component configuration, which is what makes a core a Vitis component.
-!VitisFiles/hls/*/hls_config.cfg
-!VitisFiles/hls/*/vitis-comp.json
-# Generated setup workspaces
+# Python environments, caches and generated model runs
+.venv/
+__pycache__/
+*.py[cod]
 .build/
-.venv
-# Gesture recordings need phase labels, provenance and session metadata.
-!Data/circle/*.json
-!Data/square/*.json
-!Data/triangle/*.json
-!Data/stroke/*.json
-!Data/idle/*.json
-!Data/guided/**/*.json
+/CNN_direct/results/
+/AnalysisResults/standard/data/
+/AnalysisResults/standard/tmp/
+/AnalysisResults/standard/.matplotlib/
+/AnalysisResults/standard/results/*.pt
+/AnalysisResults/standard/results/*.json
 
-# Operational IMU calibration, required to reproduce the HLS constants.
-!AnalysisResults/calibrated_20261207_142139/calibration_operational.json
+# Keep the README example and regenerate the other plots on demand.
+/AnalysisResults/calibrated_*/*.png
+/AnalysisResults/imu_pipeline/*.png
+!/AnalysisResults/imu_pipeline/square.png
 
+# The export includes all individual streams. Only validation streams are
+# tracked for GeoCNN replay. The combined windows and manifest stay tracked.
+/trainingData_mixed/*/*.npz
+/trainingData_mixed/export_config.json
+/trainingData_mixed/normalization.json
 
-# Generated CNN models, plots, and experiment results
-CNN_direct/results/
+# Raw test CSVs carry the fixed test timing in their timestamps.
+/TestData/raw/*/*.json
 
-
-# Direct CNN Vitis component and generated outputs.
-!VitisFiles/hls/CNN_direct/hls_config.cfg
-!VitisFiles/hls/CNN_direct/vitis-comp.json
-VitisFiles/hls/CNN_direct/CNN_direct/
-VitisFiles/hls/CNN_direct/.cache/
-VitisFiles/hls/CNN_direct/.Xil/
-VitisFiles/hls/CNN_direct/.gitignore
-VitisFiles/hls/CNN_direct/archive.zip
-
-
-
-VitisFiles/GestureIntegration/
-
-# Local Vivado/HLS diagnostics and generated logs
+# Vivado projects, exported hardware and local diagnostics
+/Vivado/
+/VivadoFiles/*.xsa
 /.srcs/
 /logs/
+/hd_visual/
+.Xil/
+*.jou
+*.log
+*.wdb
+xsim.dir/
 
-# Compact report evidence; generated report figures remain under .build.
-!AnalysisResults/classification/*.json
-!AnalysisResults/dataset/*.json
-!AnalysisResults/hardware/*.json
+# Vitis workspaces and IDE metadata
+/VitisFiles/GestureIntegration/
+/VitisFiles/application/DataTransmitter*/
+/VitisFiles/platform/DataFetcher*/
+/VitisFiles/**/_ide/
+/VitisFiles/**/.rigel_lopper*/
+/VitisFiles/**/.vitisWorkspace.json
+/VitisFiles/**/compile_commands.json
+/VitisFiles/**/build/
+/VitisFiles/**/export/
+/VitisFiles/**/logs/
+/VitisFiles/**/.cache/
+
+# Each HLS component builds in a subdirectory named after itself.
+/VitisFiles/hls/CNN_direct/CNN_direct/
+/VitisFiles/hls/FIR_lowpass/FIR_lowpass/
+/VitisFiles/hls/IIR_lowpass/IIR_lowpass/
+/VitisFiles/hls/SNN/SNN/
+/VitisFiles/hls/geometry_cnn/geometry_cnn/
+/VitisFiles/hls/geometry_features/geometry_features/
+/VitisFiles/hls/imu_compensate/imu_compensate/
+/VitisFiles/hls/*/archive.zip
+/VitisFiles/hls/*/.gitignore

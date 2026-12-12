@@ -1,7 +1,6 @@
 """Independent kinematic gesture simulator. Geometry is used only OFFLINE
 to generate known shapes; network input is ordinary six-axis temporal IMU."""
-import os,sys,json,csv,time
-from pathlib import Path
+import os,json,csv,time
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 os.environ['OPENBLAS_NUM_THREADS']='1'
@@ -14,7 +13,65 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.spatial.transform import Rotation
 from sklearn.cluster import KMeans
 from augmentation import ROOT, branches,CLASSES,MODES,N0,D,W,MU,K,normalize_q12,round_q12
-from generateIndependentSynthetic import descriptor
+
+FFT_N = 256
+EPS = 1e-8
+
+def descriptor(q6):
+    x=np.asarray(q6,dtype=float)/64.
+    a=x[:,:3];w=x[:,3:]
+    e=np.sum((a/2.)**2,axis=1)+np.sum((w/30.)**2,axis=1)
+    e=gaussian_filter1d(e,1.5)
+    e=np.maximum(e-np.quantile(e,.1),0)+max(e.mean()*.02,1e-10)
+    p=np.cumsum(e);p=(p-p[0])/max(p[-1]-p[0],1e-10)
+    u=np.linspace(0,1,64)
+    x=np.column_stack([np.interp(u,p,v) for v in x.T])
+    a=x[:,:3];w=x[:,3:]
+    a/=max(np.sqrt(np.mean(np.sum(a*a,axis=1))),1e-8)
+    w/=max(np.sqrt(np.mean(np.sum(w*w,axis=1))),1e-8)
+    # Inner products give rotation invariance after energy alignment.
+    f=[np.sum(a*a,axis=1),np.sum(w*w,axis=1),np.sum(a*w,axis=1)]
+    for lag in (1,4,8,16):
+        for v1,v2 in ((a,a),(w,w),(a,w),(w,a)):
+            f.append(np.sum(v1[:-lag]*v2[lag:],axis=1))
+    return np.concatenate(f)
+
+
+def spectrum_factor(rows,index):
+    # Limit outlier power before estimating the population cross-spectrum.
+    all_psd=np.stack([r[index] for r in rows])
+    power=np.real(np.diagonal(all_psd,axis1=-2,axis2=-1)).sum(axis=1)
+    med=np.median(power,axis=0)
+    ratio=np.sqrt(np.minimum(1,med*3/np.maximum(power,EPS)))
+    psd=np.mean(all_psd*ratio[:,None,:,None]*ratio[:,None,None,:],axis=0)
+    actual=np.real(np.diagonal(psd,axis1=-2,axis2=-1)).sum(axis=0)
+    scale=np.sqrt(med/np.maximum(actual,EPS))
+    psd=psd*scale[None,:,None]*scale[None,None,:]
+    eig,vec=np.linalg.eigh(psd)
+    return vec*np.sqrt(np.maximum(eig,0))[:,None,:]
+
+
+def spectral_noise(rng,n,lo,hi,m):
+    hop=FFT_N//2
+    taper=np.sin(np.pi*(np.arange(FFT_N)+.5)/FFT_N)
+    z=np.zeros((n+FFT_N,6))
+    weight=np.zeros((len(z),1))
+    # Draw independent complex Gaussian spectral coefficients.
+    for i in range(0,n,hop):
+        frac=np.clip((min(i+FFT_N,hi)-max(i,lo))/FFT_N,0,1)
+        a=m['active_spectral'];b=m['context_spectral']
+        white=lambda:(rng.normal(size=(FFT_N//2+1,6))+1j*rng.normal(size=(FFT_N//2+1,6)))/np.sqrt(2)
+        fa=np.einsum('fij,fj->fi',a,white())
+        fb=np.einsum('fij,fj->fi',b,white())
+        f=np.sqrt(frac)*fa+np.sqrt(1-frac)*fb
+        f[0]=0
+        f[-1]=f[-1].real*np.sqrt(2)
+        v=np.fft.irfft(f,n=FFT_N,axis=0)*np.sqrt(FFT_N)
+        z[i:i+FFT_N]+=v*taper[:,None]
+        weight[i:i+FFT_N]+=taper[:,None]**2
+    return (z/np.sqrt(np.maximum(weight,1e-12)))[:n]
+
+
 def features(x):
     # Offline temporal quality diagnostics, never fed to the CNN.
     x=x.astype(float)/64
@@ -190,7 +247,6 @@ def main():
 
 from imu_compensator import Compensator,A_LSB,W_LSB,G
 from testDataHandler import DEFAULT_CAL,calibration_constants
-from generateIndependentSynthetic import FFT_N,spectrum_factor,spectral_noise
 C=calibration_constants(DEFAULT_CAL)
 CAL=json.loads(DEFAULT_CAL.read_text())
 AB=np.array(CAL['accel_bias_counts']);SC=np.array(CAL['accel_scale_multiplier'])*A_LSB*G;GB=np.array(CAL['gyro_bias_counts'])

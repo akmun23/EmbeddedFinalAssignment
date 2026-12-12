@@ -23,8 +23,7 @@ case "$mode" in
     *) echo "Unknown mode: $mode" >&2; exit 2 ;;
 esac
 export IMU_BUILD_DIR="$(realpath -m "${IMU_BUILD_DIR:-$root/.build}")"
-if [[ "$target" == gesture ]]; then export IMU_JOBS="${IMU_JOBS:-2}"
-else export IMU_JOBS="${IMU_JOBS:-2}"; fi
+export IMU_JOBS="${IMU_JOBS:-2}"
 if [[ -n "${IMU_XSA:-}" ]]; then export IMU_XSA="$(realpath -m "$IMU_XSA")"; fi
 # Prefer explicit tool paths, then PATH, then AMD installation folders.
 vivado="${VIVADO:-$(command -v vivado || true)}"

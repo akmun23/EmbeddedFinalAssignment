@@ -1,429 +1,459 @@
-# EmbeddedFinalAssignment
+# Air-drawn gesture recognition on PYNQ-Z2
 
-PYNQ-Z2 IMU gesture recognition. Use **Vivado and Vitis 2025.2** with
-Zynq-7000 device support. The source of truth is `VivadoFiles/`,
-`VitisFiles/` and `PCFiles/`; generated workspaces are ignored.
+Draw a circle, square or triangle with a handheld motion sensor. The PYNQ-Z2
+reads six axes of motion, classifies the last three seconds and sends the
+results to a desktop viewer. Two more classes, **stroke** and **idle**, let
+the system describe movement between shapes and pauses.
 
-## Repository layout
+The project compares **three networks on three versions of the same motion**.
+A single FPGA region switches between a geometric CNN, a direct CNN and a
+spiking neural network (SNN). Each processes unfiltered, FIR-filtered and
+IIR-filtered samples. The board publishes all nine predictions together
+about 49 times per second while acquisition continues.
 
-| Folder | Contents |
-| --- | --- |
-| `VivadoFiles/` | VHDL, constraints and block-design Tcl for the FPGA design |
-| `VitisFiles/application/` | ARM application that streams IMU samples over UART |
-| `VitisFiles/hls/` | Vitis HLS cores: `imu_compensate`, `FIR_lowpass`, `IIR_lowpass`, `geometry_features`, `geometry_cnn`, `direct_cnn` (folder `CNN_direct`), `SNNClassify` (folder `SNN`). It is a Vitis workspace: open `VitisFiles/hls` and every core is an HLS component (`hls_config.cfg`, `vitis-comp.json`) with C simulation vectors, synthesis and IP packaging set up; build output goes to `<core>/<core>/` and is ignored. |
-| `scripts/`, `setup.sh`, `setup.ps1` | Rebuild the Vivado project, HLS cores and Vitis workspace |
-| `PCFiles/acquisition/` | Serial protocol decoder, recorders and viewers for IMU captures |
-| `PCFiles/dataset/` | Calibration analysis, bit-exact compensator model, training-data generation |
-| `CNN_geo/` | Geometric CNN: features, training script, selected model and FPGA fixed-point model |
-| `PCFiles/matlab/` | MATLAB filter/sampling analysis, viewers and their result tables |
-| `Data/` | Raw recordings (`<shape>/*.csv` + `.json`) and calibration recordings |
-| `trainingData_mixed/` | Cached, preprocessed original recordings (output of `exportTrainingData.py`) |
-| `AnalysisResults/` | Operational calibration and the plots/tables of its analysis run |
-| `SNN/`, `CNN_direct/` | Fixed SNN training and HLS weight export, and direct-CNN training and HLS export |
+[Try a recording](#try-a-recording) · [How it works](#how-it-works) ·
+[Results](#results) · [Build the board project](#build-the-board-project) ·
+[Record data](#record-data) · [Train and export](#train-and-export) ·
+[Verification](#verification) · [Repository map](#repository-map)
 
-## Gesture recognition build
+## Try a recording
 
-For the integrated FPGA/DFX/GUI application on Linux, run:
+You can explore the included recordings with Python 3.11 or 3.12. This
+path runs on the PC without an FPGA, AMD tools, PyTorch or a dataset download.
+Run commands from the repository root. The examples below use Linux.
 
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r PCFiles/gui/requirements.txt
+python PCFiles/gui/main.py
+```
+
+Choose **filter_circle_01** from the recording list and click **Load**.
+Select **FIR** and click near **2.10 s** on the timeline. Compare the three
+estimated paths below it. Green marks where the window starts and red where
+it ends. The blue intervals show the three circles in this recording.
+
+![Gesture Analyzer replay of three circles, with the window at 2.10 seconds and the Raw, FIR and IIR trajectories side by side](PCFiles/gui/gesture-analyzer.png)
+
+CSV replay runs the bundled floating-point GeoCNN. The other rows show
+`n/a` because those predictions were never recorded. Use **Start Recording**
+with the [gesture firmware](#build-the-board-project) for all nine streams.
+**Save** stores samples, timestamps and predictions in a replayable NPZ file.
+
+## How it works
+
+```mermaid
+flowchart LR
+    imu["LSM6DSO32 IMU"] -->|SPI| comp["Calibration and gravity removal"]
+    comp --> raw["Raw"]
+    comp --> fir["FIR"]
+    comp --> iir["IIR"]
+    raw & fir & iir --> buf["Sync and decimate by 16"]
+    buf --> win["147-sample window"]
+    win --> nn["One FPGA region<br/>GeoCNN / Direct CNN / SNN"]
+    buf -->|Samples| arm["BRAM and ARM firmware"]
+    nn -->|9 predictions| arm
+    arm -->|UART| gui["Gesture Analyzer"]
+```
+
+1. **Measure motion.** The IMU is configured for 833 Hz. The recorded
+   calibration measured about 784 samples/s. The FPGA estimates gravity
+   during the first second, removes it from acceleration and corrects gyro
+   bias. Keep the sensor still during startup.
+2. **Form the inputs.** Here **Raw** means compensated motion without a
+   low-pass filter. The other paths apply finite impulse response (FIR) and
+   infinite impulse response (IIR) filters. The FPGA synchronizes all three,
+   keeps every 16th sample and advances each 147-sample window by one sample.
+3. **Run the networks.** Dynamic Function eXchange (DFX) changes the network
+   in one region of the FPGA. The scheduler alternates GeoCNN → Direct CNN →
+   SNN and the reverse order. That takes two swaps per frame. Each network
+   sees the same window endpoint and runs Raw, FIR and IIR in that order.
+4. **Recognize an event.** The GUI can show individual predictions or wait
+   for a stable run. The defaults are 27 consecutive predictions for a shape
+   and 10 for idle or stroke. A confirmed event is dated to the first
+   prediction in its run.
+
+| Network | Parameters | What it sees |
+| --- | ---: | --- |
+| [GeoCNN](CNN_geo/) | 1,733 | Reconstructs a 3D trajectory from Q6 motion, resamples by distance and classifies 66 geometric features including chords, path length and closure. |
+| [Direct CNN](CNN_direct/) | 2,525 | Uses six normalized Q12 axes and two squared magnitudes. Three strided convolutions feed average and maximum pooling. |
+| [SNN](SNN/) | 14,208 | Runs two ticks per Q12 sample. The first convolution reads all six axes. Later layers accumulate weights only for neurons that spike. |
+
+The plots below show a [recorded square](Data/square/square_20261208_100726_227947.csv).
+Each heatmap column contains the six values at one instant. The Direct CNN
+and SNN receive 147 such columns per window. Q12 values represent normalized
+inputs multiplied by 4,096. Q6 represents physical units multiplied by 64.
+
+![FIR acceleration and gyroscope traces for a square, alongside the 147-sample six-axis input heatmap](AnalysisResults/imu_pipeline/square.png)
+
+## Results
+
+### Accuracy on held-out recordings
+
+The [fixed-point evaluation](AnalysisResults/standard/evaluate_standard.py)
+runs the deployed C++ HLS functions on **500 test recordings**, 100 per
+class. Each recording supplies one window per filter. The last column
+counts correct predictions across all three views of those same recordings.
+
+| Deployed network | Raw | FIR | IIR | Correct across views |
+| --- | ---: | ---: | ---: | ---: |
+| GeoCNN | 98.2% | 98.4% | **98.8%** | 1,477 / 1,500 |
+| Direct CNN | 91.6% | **96.8%** | 96.2% | 1,423 / 1,500 |
+| SNN | 94.8% | **95.8%** | 95.2% | 1,429 / 1,500 |
+
+GeoCNN classified 494 of 500 recordings correctly with IIR. Filtering had
+the largest effect on the Direct CNN. Switching from Raw to FIR corrected
+33 errors and introduced 7, a net gain of 26 recordings.
+
+[Summary and Wilson intervals](AnalysisResults/standard/results_test/deployed_test_summary.csv) ·
+[Per-class metrics](AnalysisResults/standard/results_test/deployed_test_per_class.csv) ·
+[Confusion matrices](AnalysisResults/standard/results_test/deployed_test_confusion.csv) ·
+[Filter changes](AnalysisResults/standard/results_test/filter_effect.json)
+
+All recordings come from one person. Generalization to other users remains
+untested. The three views are correlated, so pooled intervals are descriptive.
+Window accuracy does not measure continuous gesture detection. For example,
+the offline FIR replay of `filter_square_01` also confirms a triangle after
+the third square. The [replay regression](PCFiles/gui/test_replay.py)
+currently flags this extra event.
+
+### Performance on the board
+
+Four 284-second UART captures recorded 53,015 samples and 52,427 complete
+result frames with no reported sequence gaps, CRC errors, missed deadlines
+or faults. Host timestamps measured a median **5.99 ms** between receipt of
+a sample and its result, 6.25 ms at the 99th percentile and 9.07 ms at most.
+This measures response after a window is available. Startup and event
+confirmation take additional time.
+
+The [hardware reports](AnalysisResults/hardware/) cover setup and hold
+timing, utilization and static design compatibility for all three configurations.
+The routed designs met the 8 ns clock target. Vivado utilization includes the
+static design and one network. HLS reports estimate individual cores.
+
+### Reproduce the comparison
+
+To draw the four report figures from the saved measurements, install NumPy
+and Matplotlib. PNG and SVG files go to `.build/report_figures/`.
+
+```bash
+python -m pip install numpy matplotlib
+python AnalysisResults/generate_figures.py
+```
+
+To recompute the scores, use g++ with C++14 support and the Vitis headers
+containing `ap_int.h` and `hls_stream.h`. Set `VITIS_INCLUDE` to your
+installation. The following commands keep new results separate from the
+published tables.
+
+```bash
+export VITIS_INCLUDE=/path/to/2025.2/Vitis/include
+cd AnalysisResults/standard
+python evaluate_standard.py --split test --dataset ../../TestData/processed/dataset.npz --output tmp/test
+python filter_effect.py tmp/test/deployed_test_predictions.csv
+diff results_test/deployed_test_predictions.csv tmp/test/deployed_test_predictions.csv
+python evaluate_standard.py --split validation --output tmp/validation
+cd ../..
+```
+
+The evaluator records source and dataset hashes, predictions, confusion
+counts and precision, recall and F1 per class. It uses the first class in
+case of a tie. The class IDs from 0 to 4 are idle, square, triangle, circle
+and stroke.
+
+## Build the board project
+
+Use a **PYNQ-Z2**, an **LSM6DSO32** IMU and matching **Vivado and Vitis
+2025.2** installations with Zynq-7000 support (`xc7z020clg400-1`). The
+scripts also accept 2026.1 experimentally. All seven HLS cores include their
+constants and regression vectors. You can build without training.
+
+The [board constraints](VivadoFiles/PYNQ-Z2%20v1.0.xdc) map SPI chip select
+to W14, MISO to Y14, MOSI to T11 and SCLK to T10. BTN0 resets capture and
+BTN1 restarts sensor configuration. Connect JTAG and UART.
+
+```bash
+./setup.sh check
 ./setup.sh gesture all
 ```
 
-This exports the HLS cores, creates the complete block design from Tcl,
-implements the static design with GeoCNN and the direct CNN and SNN as
-reconfigurable modules (one child run each), exports the XSA and the three partial
-bitstreams, and builds the ARM firmware. The build validates all three timing reports and DFX static compatibility. Every frame runs GeoCNN, the direct CNN
-and the SNN on the Raw, FIR and IIR windows. On the board it keeps up with
-the 49 Hz sample rate: one nine-class result per sample, median response 6.0 ms.
+If detection fails, set `VIVADO` and `VITIS` to the executable paths.
+The Linux gesture build runs HLS C simulation, synthesis and IP export,
+recreates the Vivado design from Tcl, implements all three networks, checks
+timing and runs PR Verify. It then exports the hardware and builds the
+standalone ARM application.
 
-Use `gesture vivado` to create the block designs without implementation,
-`gesture hardware` to implement that project and export its bitstreams/XSA,
-or `gesture software` to build
-the firmware from the exported hardware. All outputs are generated, not
-tracked sources. Choose new output paths for an independent build:
+| Stage | Command | Default output |
+| --- | --- | --- |
+| HLS and block designs | `./setup.sh gesture vivado` | `Vivado/ip/` and `Vivado/GestureIntegration/VivadoIntegration.xpr` |
+| Implementation | `./setup.sh gesture hardware` | Full and partial bitstreams and `Vivado/GestureIntegration/GestureIntegration.xsa` |
+| Firmware | `./setup.sh gesture software` | `VitisFiles/GestureIntegration/GestureCapture/build/GestureCapture.elf` |
+
+**Program the board separately.** Open the generated workspace in Vitis,
+program the full bitstream from `impl_1` and launch `GestureCapture` on
+Cortex-A9 core 0. The firmware embeds the three matching partial images.
+Never mix full and partial images from different implementations. Open the
+GUI, select the UART device (often `/dev/ttyUSB1`) and start recording.
+Only one program can use the port at a time.
+
+The setup scripts protect existing projects. For an independent build,
+choose fresh directories for the HLS output, Vivado project and Vitis workspace.
 
 ```bash
-INTEGRATION_BUILD_DIR="$PWD/Vivado/new_build" \
-INTEGRATION_VITIS_DIR="$PWD/Vivado/new_build_vitis" \
+GESTURE_HLS_DIR="$PWD/.build/gesture/hls-build" \
+INTEGRATION_BUILD_DIR="$PWD/.build/gesture/hardware" \
+INTEGRATION_VITIS_DIR="$PWD/.build/gesture/software" \
 ./setup.sh gesture all
 ```
 
-Both project paths must be fresh for an all-mode build. See
-[Gesture integration](VivadoFiles/GestureIntegration/README.md) for Tcl
-commands, the hardware interface and verification.
+After reimplementing all configurations with unchanged processor interfaces,
+`python scripts/update_partial_bitstreams.py` refreshes a compatible existing
+workspace. Rebuild the application and program the matching full image.
+Regenerate the platform if the hardware interface changed.
 
-```bash
-python3 -m pip install -r PCFiles/gui/requirements.txt
-python3 PCFiles/gui/main.py
-```
+<details>
+<summary>FPGA integration, memory map and serial protocol</summary>
 
-Select the UART port and record, or open a saved recording.
+The [top-level design](VivadoFiles/GestureIntegration/GestureIntegration.tcl)
+connects the sensor, parallel data handler, memory writers, inference logic,
+processor, DFX controller and reconfigurable network. The static logic
+runs at 125 MHz. The configuration port runs at 100 MHz. The processor
+provisions the controller at boot. The [scheduler](VivadoFiles/Inference/inference_scheduler.vhd)
+requests each swap and the [DFX controller](VivadoFiles/DFX/dfx_control.vhd)
+isolates the network until it is ready.
 
-## Report data and figures
+- A 512-entry buffer holds synchronized tuples. The runner sends exactly
+  147 accepted 96-bit words per pass. Signed 16-bit lanes run from low to
+  high in GX, GY, GZ, AX, AY, AZ order. The network returns a three-bit class.
+- The [reader](VitisFiles/application/GestureCapture/capture_reader.h) maps
+  two 256-slot rings at `0x40000000` in 16 KiB of block RAM. Each header
+  begins with commit count, fault, format magic `0x494D5531` and capacity.
+  The sample ring has a 64-byte header and 40-byte slots containing a source
+  index and three sets of Q6 channels.
+- The result ring begins at byte 10,304. After its 16-byte header, each
+  eight-byte slot holds the window-end sequence and packed result. Bits
+  0–26 hold nine classes in model order, then filter order. Bits 27–31
+  indicate valid, deadline miss, fault, busy and ready. Sample writes have
+  priority. Firmware checks for overwrites and resets around each read.
+- [Gesture UART](PCFiles/gui/stream.py) uses 4 Mbaud, 8N1, sync `D3 91`,
+  a type byte, little-endian 32-bit sequence, payload and CRC16/CCITT-FALSE.
+  Samples use 49 bytes. Results, resets and faults use 13 bytes. The GUI
+  collects 146 history samples before the requested interval and matches
+  results to window-end sequences.
 
-The three deployed classifiers are GeoCNN, Direct CNN V3 and SNN.
-For the common fixed-point benchmark, dataset provenance, hardware
-optimization results and reproducible plots, see
-[AnalysisResults/README.md](AnalysisResults/README.md).
+</details>
 
-```bash
-python3 AnalysisResults/generate_figures.py
-```
+## Record data
 
-For existing compatible Vitis workspaces, after implementing all three
-configurations and exporting the matching XSA:
-
-```bash
-python3 scripts/update_partial_bitstreams.py
-```
-
-Rebuild the Vitis application and program the matching full bitstream.
-For changed PS hardware interfaces, regenerate the platform.
-
-## Raw-data acquisition build (Linux and Windows)
-
-Clone the repository and run from its root:
-
-### Linux
+For training captures, build the separate **full-rate acquisition** target.
+Without the `gesture` argument, setup builds `IMU_data_transmitter` and
+the `DataTransmitter` firmware. It uses a different 19-byte UART protocol.
 
 ```bash
 ./setup.sh all
+# On Windows PowerShell use .\setup.ps1 all
 ```
 
-This builds the three HLS cores, imports all VHDL and XDC sources, recreates
-the block designs in dependency order, generates the HDL wrapper, builds the
-bitstream and exports the XSA, then creates and builds the Vitis platform and
-standalone application from that XSA.
+Both acquisition scripts support `check`, `vivado`, `hardware`, `software`
+and `all`. The Vivado project is `Vivado/IMU_data_transmitter/Vivado.xpr`.
+The default workspace is `.build/vitis/`. Set `IMU_BUILD_DIR` to change the
+build directory or `IMU_XSA` for a software-only rebuild from an existing XSA.
 
-If the AMD tools are not on PATH, set their executable paths first:
+Program the acquisition design, launch `DataTransmitter` and set both
+switches off for raw ADC samples. On Linux, run the recorder in a terminal.
 
 ```bash
-export VIVADO=/path/to/2025.2/Vivado/bin/vivado
-export VITIS=/path/to/2025.2/Vitis/bin/vitis
+python -m pip install pyserial numpy matplotlib
+python PCFiles/acquisition/DataRecorder.py --port /dev/ttyUSB1
 ```
 
-| Command | Result |
-| --- | --- |
-| `./setup.sh all` | Full source-to-bitstream/XSA-to-ELF rebuild |
-| `./setup.sh vivado` | Recreate the Vivado project only, ready for GUI editing |
-| `./setup.sh hardware` | Recreate and build hardware, export a new XSA |
-| `./setup.sh software` | Create/build Vitis from the XSA in `$IMU_BUILD_DIR` or the one named by `IMU_XSA` |
-| `./setup.sh check` | Detect installed tools without building anything |
+Press **1** for idle, **2** for square, **3** for triangle, **4** for circle
+or **5** for stroke. Press **Esc** to cancel a batch or **Q** to quit.
+After one second to settle, the recorder saves two seconds before the cue,
+three seconds of motion and one second after. Each CSV has a JSON sidecar
+with timing, phases and session information.
 
-### Windows (PowerShell)
+- `--test` saves independent captures under `TestData/raw/` with four
+  seconds of context on each side. `--test --fpga` uses the integrated
+  gesture firmware and records its predictions under `TestData/fpga/`.
+- [CalibrationRecorder.py](PCFiles/acquisition/CalibrationRecorder.py) guides
+  calibration. [DataVisualizer.py](PCFiles/acquisition/DataVisualizer.py)
+  shows live readings and [CSVVisualizer.py](PCFiles/acquisition/CSVVisualizer.py)
+  opens saved captures.
 
-Run PowerShell from the repository root:
+## Train and export
 
-```powershell
-.\setup.ps1 all
-```
-
-If PowerShell blocks the script, allow scripts for this session only:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-If Vivado and Vitis are not on `PATH`, provide their Windows executable paths:
-
-```powershell
-$env:VIVADO = "C:\Xilinx\2025.2\Vivado\bin\vivado.bat"
-$env:VITIS = "C:\Xilinx\2025.2\Vitis\bin\vitis.bat"
-.\setup.ps1 all
-```
-
-The PowerShell script supports the same modes as `setup.sh`: `all`,
-`vivado`, `hardware`, `software`, and `check`. For a separate build directory
-or custom XSA, set `$env:IMU_BUILD_DIR` or `$env:IMU_XSA` before running it.
-
-If Vitis fails with a CMake object-path length warning, use a short build
-directory. If the hardware build already exported the XSA, reuse it for the
-software-only build:
-
-```powershell
-$env:IMU_BUILD_DIR = "$env:USERPROFILE\imu-build-short"
-$env:IMU_XSA = (Resolve-Path ".\.build\IMU_data_transmitter_wrapper.xsa").Path
-.\setup.ps1 software
-```
-
-### Outputs
-
-- `Vivado/IMU_data_transmitter/Vivado.xpr`: open in Vivado to edit the block designs. Setup refuses
-  to run while this project folder exists; move that project to a backup first.
-- `Vivado/GestureIntegration/VivadoIntegration.xpr`: gesture inference integration project.
-- `Vivado/ip/`: exported HLS IP for gesture integration.
-- `.build/` (or `IMU_BUILD_DIR`): HLS projects and IP (`ip/`), build logs,
-  timing/utilization reports and the exported `IMU_data_transmitter_wrapper.xsa`.
-- `.build/vitis/`: Vitis workspace (platform DataFetcher, application DataTransmitter).
-- `.build/vitis/DataTransmitter/build/DataTransmitter.elf`: compiled ARM application.
-
-An existing Vitis workspace is never overwritten; use a new directory for
-another clean build:
+Use a Python 3.11 or 3.12 environment with a suitable PyTorch build. The
+three trainers share the same requirements and checksum-pinned
+[training release](https://github.com/PascalBjorstorp/EmbeddedFinalAssignment/releases/tag/gesture-training-data-v2).
 
 ```bash
-IMU_BUILD_DIR=.build/experiment ./setup.sh all
+python -m pip install -r CNN_geo/training-requirements.txt
+python PCFiles/dataset/prepareTrainingMixture.py
 ```
 
-```powershell
-$env:IMU_BUILD_DIR = "$PWD\.build\experiment"
-.\setup.ps1 all
-```
+The installer verifies SHA-256 and writes `.build/trainingData_OAS_v2/`.
+For offline installation pass `--archive /path/to/gesture-training-data-v2.tar`.
+The release contains 6,575 training recordings and 299 original validation
+recordings. Generated examples are confined to training.
 
-Edit the tracked sources, not only the generated application copies.
-After block-design edits, export updated Tcl files before sharing, and
-rebuild the hardware (a stale XSA does not match the new design).
+| Source | Training count | Shared sampling fraction |
+| --- | ---: | ---: |
+| Original measured recordings (O) | 475 | 1/6 |
+| Augmented recordings with a measured parent (A) | 4,000 | 2/3 |
+| Independent synthetic motion (S) | 2,100 | 1/6 |
 
-## Acquire IMU data
+The [sampler](PCFiles/dataset/source_sampler.py) balances classes within
+each source and uses the manifest weights. Synthetic examples cover square,
+triangle and circle. Idle and stroke use measured and augmented data.
 
-Connect the PYNQ-Z2 and IMU using the pin assignments in the XDC. Open the
-generated Vitis workspace and launch DataTransmitter on hardware using the
-generated launch configuration. Reset the acquisition logic if necessary.
-Setup does not program the board automatically.
+### Model recipes
 
-Install PC dependencies in a Python environment:
+**GeoCNN.** Train with the selected seed. The new checkpoint goes to
+`.build/geometry_classifier.npz`. The GUI continues to use the
+[bundled checkpoint](CNN_geo/models/geometry_classifier.npz).
 
 ```bash
-python3 -m pip install pyserial numpy matplotlib
-python3 PCFiles/acquisition/DataRecorder.py --port /dev/ttyUSB1
+python CNN_geo/trainGeometryClassifier.py --seed 8128
+python CNN_geo/geometryCnnModel.py --model .build/geometry_classifier.npz
 ```
 
-Default IMU ODR: 833 Hz (both sensors). The PC tools measure the effective
-rate on startup and use it for sample timestamps; an unexpected rate is rejected.
-The FPGA checks the sensor identity and configuration readback before streaming.
-If readback fails, all LEDs light; check the IMU and reset with BTN0.
-Default UART: 4 Mbaud, 8N1. The firmware and Python decoder must be
-used together (19-byte packets with sequence and CRC16). Only one program
-can open the serial port at a time.
-
-Use the raw mode (SW1/SW0 = 00). Recorder keys: 1 idle, 2 square, 3 triangle,
-4 circle, 5 stroke, Esc cancel the batch, Q quit. Each capture is a 1 s settling
-period (not saved), then 2 s before the cue, a 3 s gesture and 1 s after it, and is stored as `Data/<shape>/<shape>_<timestamp>.csv`
-with a `.json` sidecar holding phases and rate; incomplete captures
-are discarded. `--repetitions` sets the target number of accepted recordings
-per shape (default 200). `CalibrationRecorder.py` records guided calibration
-recordings under `Data/calibration/`. Use `DataVisualizer.py` for live readings
-and `CSVVisualizer.py` to browse recordings.
-
-## Filter analysis
-
-Run `PCFiles/matlab/analyzeFilterSpecifications.m` in MATLAB from anywhere inside
-the repository (no extra toolbox). It reads the continuous calibration recording
-and writes tables to `PCFiles/matlab/filter_specifications/continuous/`. The
-Filter Designer sources are in `PCFiles/matlab/MatlabFilters/`. The deployed
-coefficients are in `VitisFiles/hls/FIR_coefficients.h` and `IIR_coefficients.h`.
-`analyzeSamplingSelection.m` documents the choice of the 833 Hz mode,
-`plotImuPipeline.m` plots the normalized network inputs, and
-`viewGestureReconstructions.m` is an interactive trajectory browser.
-Use only the training and validation recordings for filter design and normalization.
-
-## DataHandler preprocessing hardware
-
-Open `Vivado/IMU_data_transmitter/Vivado.xpr` and the DataHandler block design.
-The source is `VivadoFiles/DataHandler/DataHandler.tcl` (filter selector:
-`VivadoFiles/DataHandler/filterSelector.tcl`).
-
-DataFetcher runs at 5.208 MHz and sends samples through SampleCDC. The
-125 MHz acquisition path writes the raw bypass or the selected compensated
-filter output to BRAM at full rate. The gesture project joins all three
-streams and decimates them before windowing. The inference runner normalizes
-the Direct CNN and SNN inputs.
-
-All samples are packed AZ, AY, AX, GZ, GY, GX (MSB to LSB), signed 16 bits
-per channel. Compensation and the HLS filters use 6 fractional bits on
-all axes, in m/s^2 or deg/s. Normalization outputs 12 fractional bits.
-Decimation retains valid sample indices 0,16,32,... (about 49 Hz).
-The normalizer uses fixed per-axis Q6 means and Q20 gains. The deployment
-profile in `VivadoFiles/DataHandler/Normalization.vhd` scales the recorded FIR and IIR
-outputs to approximately ±6. Its fitted parameters are listed in
-`AnalysisResults/imu_pipeline/normalizer_fit.csv`. The datapath rounds and saturates its 16-bit output. No status
-or overflow ports are exported. The XPM FIFO full/empty and reset-busy
-signals are used internally to control transfers.
-A raw or compensated unfiltered comparison requires its own sampling
-strategy to avoid aliasing.
-
-`FIR_lowpass` and `IIR_lowpass` (`VitisFiles/hls/`) filter in fixed point and round to Q6. The exact filter is the one of
-the MATLAB coefficients; the training data is made with it in double precision (`exportTrainingData.py` uses scipy
-`lfilter` and the same rounding). The cores follow it closely: before the final rounding the FIR is off by at most
-1.1e-10 LSB for any 16 bit input, the IIR by at most 1.3e-8 LSB on the worst input tried (full-scale square waves,
-chirps, impulses, recordings), which is the same order as a double precision implementation (2e-11 and 2e-8 LSB). On all 1,008 recordings in
-`Data/` (28.8 million outputs per filter) the training path and the fixed point filters give the same integer every time
-(`python3 PCFiles/dataset/filterVectors.py --survey`). An output that lies within about 1e-8 (FIR: 1e-10) of a rounding tie can in
-principle still differ.
-
-`PCFiles/dataset/filterFixed.py` holds the bit-exact integer models of both cores and writes their constants (the
-`generated` blocks in `FIR_lowpass.cpp` and `IIR_lowpass.cpp`, with the bit widths worked out from the coefficient
-tables). Run it, and then `filterVectors.py`, after `FIR_coefficients.h` or `IIR_coefficients.h` change; `--check` only
-tests that the constants are current. The C simulation of the cores (shared `VitisFiles/hls/tb_lowpass.cpp`, vectors
-in `test_data/`) must match the models exactly, and `testDataHandler.py` (the reference of the XSim tests) uses the same
-models.
-
-```bash
-python3 PCFiles/dataset/filterFixed.py
-python3 PCFiles/dataset/filterVectors.py
-```
-
-Out of context at 8 ns (Vivado 2025.2, xc7z020, after place and route):
-
-| Core | LUT | FF | DSP | BRAM tiles | Slack | Clocks per sample |
-| --- | --- | --- | --- | --- | --- | --- |
-| `FIR_lowpass` | 672 (1.3 %) | 1,127 (1.1 %) | 2 (0.9 %) | 1 (0.7 %) | +2.94 ns | about 880 |
-| `IIR_lowpass` | 1,107 (2.1 %) | 1,688 (1.6 %) | 1 (0.5 %) | 0 | +1.43 ns | about 690 |
-
-For comparison, double precision versions of the filters, through the same flow, need 17 DSP each: the FIR 2,304 LUT, 3,296 FF,
-2 BRAM tiles, +1.46 ns, 18,210 clocks per sample; the IIR 2,504 LUT, 3,368 FF, 2 BRAM tiles, +0.68 ns, 1,032 clocks per
-sample. A sample arrives every 160,000 clocks, so both integer cores run on one or two multipliers.
-
-## IMU calibration and gravity compensation (HLS)
-
-`VitisFiles/hls/imu_compensate/` is a Vitis HLS block that applies the bias/scale calibration and the
-causal gravity compensation from `PCFiles/dataset/analyzeCalibratedIMU.py` /
-`PCFiles/matlab/analyzeFilterSpecifications.m`.
-It sits between `SampleCDC` and the FIR/IIR filters, in the 125 MHz `clk` domain, and uses the same
-96-bit sample layout in and out (`AZ AY AX GZ GY GX`, int16 each).
-
-| port | direction | meaning |
-| --- | --- | --- |
-| `data_in[95:0]` | in | raw sample from `SampleCDC/data_out` |
-| `data_in_ap_vld` | in | one-clock strobe, `SampleCDC/data_ready` (the "activate") |
-| `data_out[95:0]` | out | same layout: linear acceleration and bias-corrected rate, 1/64 (m/s^2 or deg/s) per LSB |
-| `data_out_ap_vld` | out | one-clock strobe for the next stage (the "data_ready") |
-| `status[1:0]`, `status_ap_vld` | out | bit 0 stationary gate open (diagnostic, not adaptive correction enable), bit 1 gyro bias tracking (valid together with `data_out`) |
-| `ap_clk`, `ap_rst` | in | `clk` and `SampleCDC/rst_out` (active high) |
-
-The core targets the PYNQ-Z2 (xc7z020) at 125 MHz. The HLS synthesis and implementation
-reports in the build directory give the resource and timing results for the current version.
-
-There is no output during the first second after reset while gravity is initialised.
-The startup acceleration sum is rotated using bias-corrected gyro measurements and
-normalized with prescaling and repeated Newton steps. Hold the sensor still when
-possible; sustained linear acceleration remains indistinguishable from gravity. All timing (window, dwell counts, gains, gyro integration step) uses the measured
-rate in `calibration.json` (783.6 Hz), not the nominal 833 Hz.
-
-Gravity correction uses a Q15 confidence derived from the trailing gyro energy,
-acceleration variance, mean acceleration norm, instantaneous acceleration norm,
-and disagreement with the gyro-propagated direction. During the first 2.5 seconds,
-the quiet-state gate can restore full correction; thereafter a small
-quiet-state recovery floor prevents permanent rejection. The correction time
-constant is 0.20 s in reliably quiet conditions and 0.35 s otherwise, reducing
-false gravity updates during motion while preserving startup recovery. The stationary calibration is stored in `calibration.json`. The operating
-gyro bias is refined using robust gravity endpoint consistency across
-recorded gestures and stored in `calibration_operational.json` in the same folder
-(`AnalysisResults/calibrated_20261207_142139/`).
-
-The arithmetic is plain C++ in `imu_compensate.cpp`: calibrate, trailing-window
-sums and gate, gyro bias, gravity propagate/correct, output. The gravity vector is renormalised
-with one Newton step (`v * (3 - |v|^2) / 2`), so there is no square root and no divider; shifts
-are plain floor shifts except where an output is rounded. The constants block in `imu_compensate.cpp` is generated:
-
-```bash
-# after every new calibration: regenerate the constants block, test vectors, and verify
-python3 PCFiles/dataset/analyzeCalibratedIMU.py --session Data/calibration/<calibration-recording>
-python3 PCFiles/dataset/imu_compensator.py \
-    --calibration AnalysisResults/<run>/calibration_operational.json \
-    --vectors <raw recording.csv> --verify Data/calibration/<calibration-recording>
-
-# C simulation + synthesis (settings64.sh from the Vivado/Vitis install)
-source <install>/Vitis/settings64.sh
-IMU_BUILD_DIR="$PWD/.build" IMU_HLS_CORE=imu_compensate vitis-run --mode hls --tcl scripts/setup_hls.tcl
-```
-
-`setup.sh` builds this core automatically and `VivadoFiles/DataHandler/DataHandler.tcl` instantiates it as
-`xilinx.com:hls:imu_compensate:1.0` between `SampleCDC` and `FilterSelector`.
-
-`PCFiles/dataset/imu_compensator.py` is the bit-exact integer reference of the C++ (`--verify` compares it
-with the floating-point estimator over a whole calibration recording). `test_data/` holds raw samples and the
-expected outputs the C simulation replays.
-
-## Geometric CNN on the FPGA (HLS)
-
-The geometric CNN of `CNN_geo/` runs in fixed point as two HLS cores, joined by a stream of 66 feature words per window:
-
-| Core | Does | Contains |
-| --- | --- | --- |
-| `VitisFiles/hls/geometry_features/` | 147-sample window stream of `imu_window` -> trajectory -> 66 shape features | the geometry: quaternion integration, arc-length resampling, chord features |
-| `VitisFiles/hls/geometry_cnn/` | 66 features -> class of the window | only the network: standardisation, CNN and argmax (confirming a class over several windows is left to another block) |
-
-The gesture project loads both cores together as the GeoCNN reconfigurable
-module. `CNN_geo/geometryCnnModel.py` is their bit-exact reference and generates
-their constants headers and C simulation vectors.
-
-```bash
-python3 CNN_geo/geometryCnnModel.py  # constants and C-simulation vectors
-
-# C simulation (against the model) + synthesis + IP export, one core at a time
-IMU_BUILD_DIR="$PWD/.build" IMU_HLS_CORE=geometry_features vitis-run --mode hls --tcl scripts/setup_hls.tcl
-IMU_BUILD_DIR="$PWD/.build" IMU_HLS_CORE=geometry_cnn vitis-run --mode hls --tcl scripts/setup_hls.tcl
-```
-
-`geometry_features` is simulated on its own (66 features per window); `geometry_cnn` is simulated behind it, so its
-simulation checks the whole chain: the class of 1,363 windows. Besides the recorded windows (input modes 0 to 2) the test
-data holds directed windows (input mode 3): rest, full-scale and alternating inputs, a constant 1 g offset, a circle
-longer than the 25 bit arc length, a fast spin and noise. Both cores need whole windows (147 and 66 words): if the
-producer drops part of one, every later window is misaligned until the core is reset.
-
-Out of context at 8 ns (Vivado 2025.2, xc7z020, after place and route):
-
-| Core | LUT | FF | DSP | BRAM tiles | Critical path | Clocks per window |
-| --- | --- | --- | --- | --- | --- | --- |
-| `geometry_features` | 6,210 (11.7 %) | 7,239 (6.8 %) | 2 (0.9 %) | 6 (4.3 %) | 7.71 ns, met | about 13,400 |
-| `geometry_cnn` | 1,433 (2.7 %) | 1,545 (1.5 %) | 1 (0.5 %) | 3 (2.1 %) | 6.77 ns, met | about 12,500 |
-
-Both cores do their products on pipelined DSP48E1 multipliers that take a new product every clock: one in `geometry_cnn`,
-two in `geometry_features`. The next window arrives after about 2.5 million clocks.
-
-## Direct CNN on the FPGA (HLS)
-
-`CNN_direct/` trains the 12-channel, temporal-style Direct CNN by default. It
-retains the six normalized IMU axes and squared acceleration/gyroscope
-magnitudes, and uses three strided convolutions followed by four average bins
-and global max pooling. The model has 2,525 trainable parameters. Its exporter
-folds BatchNorm, checks the floating-point reference against PyTorch, then
-validates the 24:9 activation fixed-point implementation on the 299 FIR
-validation windows. It starts with 12:3 weights and, if quantization changes a
-prediction, tries 14:3, 16:3 and 18:3 weights, choosing the narrowest format
-that matches all PyTorch predictions without saturation or accumulator
-overflow. It derives conservative MAC accumulator widths from the quantized
-weights and bias over the full signed activation range.
-The standalone HLS interface takes one 147-sample signed-Q12 window
-(AX, AY, AZ, GX, GY, GZ) and returns a class ID; it is separate from the
-geometric CNN's Q6 trajectory pipeline.
-
-The tracked HLS constants and test vectors contain the deployed model (14-bit weights, 24-bit activations). No training is required for a hardware build. To train and export a new model:
+**Direct CNN.** The default strided model trains with time and gain
+augmentation. Its checkpoint and scaler go to
+`CNN_direct/results/strided_12_experiment/`. The exporter folds batch
+normalization and checks the fixed-point predictions on 299 FIR validation
+windows before writing the model.
 
 ```bash
 python CNN_direct/cnn_mlp.py
+python CNN_direct/evaluate_test_data.py --mode FIR
 python CNN_direct/direct_cnn_hls_export.py
-git status --short
-IMU_BUILD_DIR="$PWD/.build" IMU_HLS_CORE=direct_cnn \
-    vitis-run --mode hls --tcl scripts/setup_hls.tcl
 ```
 
-The exporter defaults to `CNN_direct/results/strided_12_experiment/`. Its
-fixed-point validation must pass before it replaces the tracked constants and
-vectors; metadata remains in ignored `.build/direct_cnn_hls/`. Review the
-tracked HLS model changes, then commit and push them if they are the intended
-model version. The Tcl flow C-simulates against the exported predictions,
-synthesizes the core, and exports the IP. The gesture project loads it as the
-Direct CNN reconfigurable module.
+Both CNN exporters update tracked HLS headers and test vectors. Review the
+changes with `git diff --stat` and rerun C simulation before deployment.
 
-## Training data and classifier
+**SNN.** The [deployed model](VitisFiles/hls/SNN/checkpoint.json) uses
+`direct_mix_late_pointwise`, seed 44, epoch 59. Its Linux CPU recipe uses
+60 epochs, 48 batches of 32 per epoch, 20% gyro augmentation and O/A/S
+fractions of 2/15, 8/15 and 1/3. Checkpoint selection uses validation data.
 
-`PCFiles/dataset/exportTrainingData.py` caches the compensated, filtered and
-normalized windows of every recording in `Data/` as `trainingData_mixed/`
-(`dataset.npz` plus one archive per recording). Only the recorded data and the
-calibration are needed for this step; raw files are never modified. Gestures
-with samples at or near the sensor measurement limit are excluded from the
-derived dataset, and some recordings are marked training-only and never enter
-validation. All recordings come from one person, so the validation results do
-not show generalization to other users.
+```bash
+python SNN/sweep_snn_gyro_synthetic.py --noise .2 --synthetic 0.3333333333333333 --workers 1 --threads 2 --seed 44
+python SNN/export_hls.py --checkpoint .build/snn-gyro-synthetic-sweep/synthetic33_noise20/best.pt
+```
 
-### O/A/S training dataset
+The SNN exporter writes to a fresh `.build/snn-export/`. Compare its weights,
+metadata and integer vectors before replacing the packaged model. The
+deployed Direct CNN and SNN are distributed as integer exports. Retraining
+can produce different weights.
 
-Original (O), augmented (A), and independent synthetic (S) recordings are kept
-separate. A transforms one clean original training recording; S samples new
-class-conditioned population motion, without an individual parent recording.
-The active mixture uses 475 clean O, 4,000 A and 2,100 S (1/6, 2/3, 1/6 sampling fractions); the validation set
-contains only original recordings (299). The pinned release is downloaded
-automatically on first training.
-See [training workflow](PCFiles/TRAINING.md) for setup,
-model training and the selected geometric CNN. See also the [paired SNN training tools](SNN_v2_Paired_Training_Scripts/README.md).
+<details>
+<summary>Shared floating-point training experiment</summary>
+
+[train_protocol.py](AnalysisResults/standard/train_protocol.py) compares
+architectures under a common budget. For each of seeds 1, 2 and 3, it
+checks that the networks saw identical recording and filter draws. Each
+uses 2,880 updates of 32 windows, cross-entropy, AdamW, weight decay 0.001,
+gradient clipping at 1 and a cosine learning rate from 0.003 to 0.0002.
+There is no extra online augmentation. The final step is scored once.
+
+Place the original release tar in `AnalysisResults/standard/data/`. The
+script verifies the archive, checks the installed files and matches the
+validation windows against the original export.
+
+```bash
+cd AnalysisResults/standard
+mkdir -p data
+cp /path/to/gesture-training-data-v2.tar data/
+python train_protocol.py --device cpu --benchmark --output tmp/pilot
+python train_protocol.py --device cpu --steps 2880 --output tmp/training
+cd ../..
+```
+
+The [three-seed results](AnalysisResults/standard/results/protocol_summary.csv)
+cover 897 validation views per seed. Mean pooled accuracy and sample standard
+deviation were 99.52% ± 0.23 for GeoCNN, 97.29% ± 0.28 for Direct CNN and
+97.62% ± 0.53 for SNN. The deployed models above used their own recipes and
+were evaluated on a separate test set.
+
+</details>
+
+<details>
+<summary>Rebuild the datasets, calibration and filters</summary>
+
+- [exportTrainingData.py](PCFiles/dataset/exportTrainingData.py) processes
+  raw recordings into aligned windows and full streams. Use
+  `python PCFiles/dataset/exportTrainingData.py --output .build/originals`
+  for a separate export. The repository retains the combined original
+  dataset, manifest and the 299 full streams used by continuous validation.
+- [regenerateRelease.py](PCFiles/dataset/regenerateRelease.py) uses
+  [release selection and weights](AnalysisResults/dataset/release_selection.csv)
+  and the [generators](PCFiles/dataset/release/) to reconstruct the mixture
+  under `.build/reconstructed_release/`. Use the pinned download for the
+  exact published training data.
+- The [operational calibration](AnalysisResults/calibrated_20261207_142139/calibration_operational.json)
+  includes gyro bias and gravity gain refinements. The stationary fit from
+  `analyzeCalibratedIMU.py` requires Numba and produces `calibration.json`.
+  [imu_compensator.py](PCFiles/dataset/imu_compensator.py) generates the HLS
+  constants from a chosen calibration and accepts `--vectors` and `--verify`.
+- [MATLAB scripts](PCFiles/matlab/) analyze sampling and filter performance
+  and render trajectories and network inputs. After editing the FIR or IIR
+  coefficient headers, run `python PCFiles/dataset/filterFixed.py` followed
+  by `python PCFiles/dataset/filterVectors.py` to refresh constants and vectors.
+
+</details>
+
+## Verification
+
+Run the filter consistency check and firmware ring-buffer tests without a board.
+
+```bash
+python PCFiles/dataset/filterFixed.py --check
+mkdir -p .build
+cc -std=c11 -Wall -Wextra -Werror -IVitisFiles/application \
+  -IVitisFiles/application/GestureCapture VitisFiles/application/GestureCapture/tests/test_reader.c \
+  -o .build/test_reader
+.build/test_reader
+```
+
+The SNN has separate class and score tests. With `VITIS_INCLUDE` set as
+above, run both against the 1,500 bundled integer-reference windows.
+
+```bash
+mkdir -p .build
+for test in tb_classify tb_direct; do
+  g++ -std=c++14 -O3 -I "$VITIS_INCLUDE" VitisFiles/hls/SNN/{SNN,$test}.cpp -o ".build/$test"
+  ".build/$test" VitisFiles/hls/SNN/golden_vectors.bin
+done
+```
+
+To reproduce the exact reference file from the deployed weights, run
+`python SNN/export_hls.py --golden-input VitisFiles/hls/SNN/golden_vectors.bin --output .build/replay`.
+The packed file stores 147 × 6 signed 16-bit inputs and five signed 32-bit
+scores per window. Its inputs differ from the current processed test set.
+Use the [test evaluator](#reproduce-the-comparison) for accuracy.
+
+With the AMD tools configured, open `VitisFiles/hls/` in Vitis to simulate,
+synthesize or package individual components. The SNN component uses
+`hls_config.cfg` for classes and `hls_scores.cfg` for the diagnostic scores.
+[RTL testbenches](VivadoFiles/sim/) exercise window stalls, reset, capture,
+DFX isolation, scheduling and deadlines. After creating the gesture project,
+run `python PCFiles/dataset/testCapture.py --vivado /path/to/Vivado/bin/vivado`
+to replay sensor data through the generated RTL and BRAM model.
+
+## Repository map
+
+| Location | Purpose |
+| --- | --- |
+| [MiniProject.pdf](MiniProject.pdf) | Assignment brief |
+| [VivadoFiles](VivadoFiles/) | FPGA source, block designs, constraints, DFX partition and simulation |
+| [VitisFiles/hls](VitisFiles/hls/) | Seven HLS components, deployed constants and C simulation fixtures |
+| [VitisFiles/application](VitisFiles/application/) | ARM firmware for acquisition and integrated gesture capture |
+| [scripts](scripts/) · [Linux setup](setup.sh) · [Windows setup](setup.ps1) | Project creation, implementation, IP export and firmware builds |
+| [PCFiles](PCFiles/) | Desktop GUI, serial acquisition, preprocessing, release generators and MATLAB analysis |
+| [CNN_geo](CNN_geo/) · [CNN_direct](CNN_direct/) · [SNN](SNN/) | Training, model references and HLS export |
+| [Data](Data/) · [trainingData_mixed](trainingData_mixed/) | Original gesture and calibration captures, derived windows and validation streams |
+| [TestData](TestData/) | Independent test captures and the processed evaluation dataset |
+| [AnalysisResults](AnalysisResults/) | Calibration, release provenance, hardware reports, benchmark scripts and measurements |

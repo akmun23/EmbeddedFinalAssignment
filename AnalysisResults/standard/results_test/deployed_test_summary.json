@@ -1,5 +1,5 @@
 {
-  "dataset": "/home/akselmo/Documents/GitHub/EmbeddedFinalAssignment/TestData/processed/dataset.npz",
+  "dataset": "TestData/processed/dataset.npz",
   "dataset_sha256": "20ec42df8a1f75d7543943dca85c458a887bb4046953c5a81374df81cac9f93c",
   "split": "test",
   "recordings": 500,
@@ -17,7 +17,7 @@
     "IIR"
   ],
   "method": "C++ simulation of deployed fixed-point HLS top functions",
-  "driver_sha256": "5270101bd70854281932b0c1ada052f3a6920142eaa024c8c0607c18eb5e5253",
+  "driver_sha256": "7cf5a89533262e8e012bd00072e91195749e6ebd35c2e13f80eb0dbf6e10a68e",
   "failures": {},
   "networks": {
     "GeoCNN": {
@@ -698,7 +698,7 @@
       "source_sha256": {
         "SNN/SNN.cpp": "896d12953afae84236bcf5dc165cd37fed894d71540d99db8e24e3e605b67121",
         "SNN/direct_weights.h": "19a1ed29e5909ecf9976fea18f5227c59f667a52e630ceb64df0a7f412bf4281",
-        "SNN/snn.h": "060d9005170afd7671a53b1d7eabc307911e3e52b7d5a4bea1dc5e18f5c1f536"
+        "SNN/snn.h": "4f2920d80a91d72f8761574a3827ac66c23bda5841f942fceec7f281105dc0b7"
       },
       "by_mode": {
         "unfiltered": {

@@ -450,22 +450,13 @@ static const ap_int<{ACCUMULATOR_BITS}> DIRECT_DENSE_BIAS[5] =
     output_path.write_text(header, encoding="utf-8")
 
 
-def write_vectors(output_dir, raw_q12, labels, float_predictions, fixed_result):
+def write_vectors(output_dir, raw_q12, fixed_result):
     output_dir.mkdir(parents=True, exist_ok=True)
     fixed_predictions = fixed_result["predictions"].astype(np.int32)
-    np.savez_compressed(
-        output_dir / "validation_vectors.npz",
-        input_q12=raw_q12,
-        labels=labels.astype(np.int32),
-        float_predictions=float_predictions.astype(np.int32),
-        fixed_predictions=fixed_predictions,
-        fixed_logits=fixed_result["logits"],
-    )
     np.savetxt(output_dir / "validation_input_q12.txt",
                raw_q12.reshape(len(raw_q12), -1), fmt="%d")
     np.savetxt(output_dir / "validation_expected_fixed.txt",
                fixed_predictions, fmt="%d")
-    np.savetxt(output_dir / "validation_labels.txt", labels, fmt="%d")
 
 
 def main():
@@ -528,7 +519,7 @@ def main():
     write_constants(
         args.output / "direct_cnn_constants.h", result, ACTIVATION,
         selected_weight_format, NORM_FRACTION_BITS)
-    write_vectors(args.output, raw_q12, labels, float_predictions, result)
+    write_vectors(args.output, raw_q12, result)
     metadata = {
         "checkpoint": str(args.checkpoint.resolve()),
         "preprocessing": str(args.preprocessing.resolve()),

@@ -9,7 +9,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shlex
 import subprocess
 import tempfile
 from typing import Callable
@@ -90,7 +89,7 @@ def load_evaluation(dataset=DATASET, split="validation"):
         if not set(splits).issubset({"train", "validation", "test"}):
             raise ValueError("Unexpected split names in the dataset.")
         mask = splits == split
-        if not mask.any() or (split == "validation" and data["training_only"][mask].any()):
+        if not mask.any() or (split != "train" and data["training_only"][mask].any()):
             raise ValueError(f"Missing or invalid {split} split.")
         ids = data["recording_ids"][mask]
         labels = data["labels"][mask]
@@ -110,7 +109,8 @@ def load_evaluation(dataset=DATASET, split="validation"):
     if dataset == DATASET.resolve() and split == "validation" and len(ids) != 299:
         raise ValueError("Expected 299 original validation recordings.")
     return EvaluationSet(Windows(*views, rates), ids, labels, {
-        "dataset": str(dataset), "dataset_sha256": start_hash, "split": split,
+        "dataset": str(dataset.relative_to(REPO) if dataset.is_relative_to(REPO) else dataset),
+        "dataset_sha256": start_hash, "split": split,
         "recordings": len(ids), "window_count": len(ids) * len(MODES),
         "classes": CLASSES, "modes": MODES,
     })
@@ -209,11 +209,6 @@ def write_evaluation(output, prefix, data, predictions, networks, **metadata):
     return bundle
 
 
-def log_command(cmd):
-    with (WORK / "LOG.md").open("a") as log:
-        log.write(f"\n```bash\n{shlex.join(map(str, cmd))}\n```\n")
-
-
 def hls_predict(windows, *, name, hls, include, hashes):
     idx = tuple(CORES).index(name)
     files = CORES[name]
@@ -229,7 +224,6 @@ def hls_predict(windows, *, name, hls, include, hashes):
                        *(str(hls / f) for f in files), str(driver), "-o", str(executable)]
         for cmd in (compile_cmd, [str(executable), str(inputs), str(outputs)]):
             cmd = ["env", f"TMPDIR={tmp}", *cmd]
-            log_command(cmd)
             subprocess.run(cmd, check=True, cwd=WORK)
         if hashes != {f: digest(hls / f) for f in hashes} or digest(driver) != driver_hash:
             raise RuntimeError(f"{name} source changed during compilation or inference; rerun.")

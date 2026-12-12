@@ -1,3 +1,0 @@
-PyTorch 2.7.1+cu118, device cpu, 2 intra-op threads
-Using existing v2 mixture: /home/akselmo/Documents/EmbeddedSystems/Ass3/standard/data/trainingData_OAS_v2
-{'source_draws': {'O': 299, 'A': 1194, 'S': 299}, 'sampler_indices_sha256': '805f7117e431d33035ca0af5a8a2b2a0648e86e506fb1413c9bfed53bcf03344', 'training_seconds': 2.290419873002975, 'seconds_per_step': 0.04090035487505312, 'warmup_steps': 8, 'timed_steps': 48, 'mean_seconds_per_step': 0.039113134145888274, 'median_seconds_per_step': 0.03976316650005174, 'p95_seconds_per_step': 0.04081324100116035}

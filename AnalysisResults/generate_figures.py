@@ -16,8 +16,7 @@ COLORS=("#52769b","#d68a3a","#489780")
 
 def main(output):
     output.mkdir(parents=True,exist_ok=True)
-    scores=json.loads((HERE/"classification/summary.json").read_text())
-    hw=json.loads((HERE/"hardware/summary.json").read_text())
+    scores=json.loads((HERE/"standard/results_test/deployed_test_summary.json").read_text())
     cfg=json.loads((HERE/"dataset/release_provenance.json").read_text())
     plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":False,"svg.fonttype":"none"})
     def save(fig,name):
@@ -46,22 +45,6 @@ def main(output):
             ax.set_xlabel("Predicted");ax.set_ylabel("True")
     for ext in ("svg","png"):fig.savefig(output/f"confusion_matrices.{ext}",dpi=200,bbox_inches="tight")
     plt.close(fig)
-    hls=hw["hls"]
-    fig,ax=plt.subplots(figsize=(7,3.8))
-    b=ax.bar(list(hls),[v["max_latency_us"] for v in hls.values()],color="#52769b")
-    ax.bar_label(b,fmt="%.1f",padding=3);ax.set_ylabel("Maximum HLS latency (µs)")
-    ax.tick_params(axis="x",rotation=15);ax.set_ylim(0,700);save(fig,"hls_latency")
-    fig,axs=plt.subplots(2,2,figsize=(9,6))
-    for ax,key,title in zip(axs.ravel(),("lut","ff","bram18k","dsp"),("LUTs","Flip-flops","BRAM18K","DSPs")):
-        b=ax.bar(list(hls),[v[key] for v in hls.values()],color="#52769b")
-        ax.bar_label(b,fontsize=8,padding=2);ax.set_title(title);ax.tick_params(axis="x",rotation=20,labelsize=8);ax.margins(y=.15)
-    save(fig,"hls_resources")
-    fig,ax=plt.subplots(figsize=(7,3.8))
-    for j,key in enumerate(("wns_ns","whs_ns")):
-        b=ax.bar(x+(j-.5)*.32,[hw["implementation"][n][key] for n in NETWORKS],.3,label=("Setup WNS","Hold WHS")[j],color=COLORS[j])
-        ax.bar_label(b,fmt="%.3f",padding=3)
-    ax.axhline(0,color="black",linewidth=.7);ax.set(xticks=x,xticklabels=NETWORKS,ylabel="Post-route slack (ns)",ylim=(0,.075))
-    ax.legend();save(fig,"routed_timing")
     fig,ax=plt.subplots(figsize=(5.5,3.5));counts=cfg["training_mixture"]["counts"]
     b=ax.bar(["Original","Augmented","Synthetic"],[counts[k] for k in "OAS"],color=COLORS);ax.bar_label(b,padding=3)
     ax.set_ylabel("Training recordings");ax.margins(y=.15);save(fig,"dataset_composition")
@@ -76,7 +59,7 @@ def main(output):
     ax.bar(labels,mean,yerr=std,capsize=3,color=["#489780" if k=="16/64/16" else "#52769b" for k in labels])
     ax.set(xlabel="Batch quotas O / A / S (96 samples)",ylabel="Development accuracy (%)",title="Historical dataset-ratio selection (six seeds)",ylim=(0,105))
     ax.tick_params(axis="x",rotation=25);save(fig,"dataset_ratio_selection")
-    print("Generated seven figures (SVG and PNG) in",output)
+    print("Generated four figures (SVG and PNG) in",output)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

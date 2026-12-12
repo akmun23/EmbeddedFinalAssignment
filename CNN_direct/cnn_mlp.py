@@ -177,7 +177,7 @@ def main():
     parser.add_argument("--dataset", type=Path, default=DATA_PATH)
     parser.add_argument("--epochs", type=int, default=EPOCHS)
     parser.add_argument("--architecture", choices=("direct", "strided"), default="strided",
-                        help="strided is a PyTorch-only temporal-style experiment.")
+                        help="strided is the deployed architecture. Use direct for the earlier CNN.")
     parser.add_argument("--results", type=Path,
                         help="Output directory (default: architecture-specific results folder).")
     args = parser.parse_args()

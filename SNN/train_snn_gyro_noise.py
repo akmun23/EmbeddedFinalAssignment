@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Retrain the deployed direct_mix_late_pointwise SNN with training-only gyro noise.
 
-Place this file in EmbeddedFinalAssignment/SNN/ and run:
-    python train_snn_gyro_noise.py --device cuda
+Run from the repository root with python SNN/train_snn_gyro_noise.py --device cuda
 
 Requires the repo's existing training dataset/dependencies (PyTorch, NumPy,
 SciPy). No Vitis installation is required. Existing weights are not overwritten.

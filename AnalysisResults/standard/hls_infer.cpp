@@ -1,4 +1,4 @@
-// C-simulation driver from AnalysisResults/evaluate_networks.py in EmbeddedFinalAssignment.
+// Replay one network on complete 147-sample windows for evaluate_standard.py.
 #include <cstdint>
 #include <fstream>
 #include <ap_int.h>
