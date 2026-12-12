@@ -1,10 +1,10 @@
 # Gesture network comparison
 
-The comparison uses 299 original validation recordings with one 147 × 6 window per filter mode. All accuracy denominators are 299 per filter and 897 pooled. The release archive and the original evaluation export agree on the validation recording IDs, labels, rates and all six window arrays.
+The deployed fixed-point networks are scored on the test set: 500 recordings (100 per class), one 147 × 6 window per filter path, so 500 windows per filter and 1,500 pooled. The float training comparison further down is scored on the 299 original validation recordings.
 
 | Deliverable | Files |
 |---|---|
-| Deployed HLS evaluation and common metric code | [evaluate_standard.py](evaluate_standard.py), [hls_infer.cpp](hls_infer.cpp) |
+| Deployed HLS evaluation and common metric code | [evaluate_standard.py](evaluate_standard.py), [hls_infer.cpp](hls_infer.cpp), [filter_effect.py](filter_effect.py) |
 | Standardized training | [train_protocol.py](train_protocol.py), [protocol.md](protocol.md) |
 | Results and run provenance | [training progress](results/protocol_training.log), [SNN timing pilot](results/snn_benchmark.json) |
 
@@ -23,31 +23,31 @@ The comparison uses 299 original validation recordings with one 147 × 6 window 
 | SNN | Q12 to float with two neural ticks per sample. Use the deployed topology and threshold parameterization, keep hard spikes and the surrogate gradient, and run convolution, voltage and readout in float |
 | Compute | PyTorch 2.7.1+cu118 on CPU with two intra-op threads. Sequential runs |
 
-## Deployed fixed-point HLS
+## Deployed fixed-point HLS, test set
 
 | Network | Unfiltered | FIR | IIR | Pooled | Pooled Wilson 95% CI |
 |---|---:|---:|---:|---:|---:|
-| GeoCNN | 299/299 | 299/299 | 299/299 | 897/897 (100%) | 99.57 to 100% |
-| Direct CNN | 287/299 | 296/299 | 296/299 | 879/897 (97.99%) | 96.85 to 98.72% |
-| SNN | 291/299 | 295/299 | 295/299 | 881/897 (98.21%) | 97.12 to 98.89% |
+| GeoCNN | 491/500 (98.2%) | 492/500 (98.4%) | 494/500 (98.8%) | 1477/1500 (98.46%) | 97.70 to 98.97% |
+| Direct CNN | 458/500 (91.6%) | 484/500 (96.8%) | 481/500 (96.2%) | 1423/1500 (94.86%) | 93.63 to 95.87% |
+| SNN | 474/500 (94.8%) | 479/500 (95.8%) | 476/500 (95.2%) | 1429/1500 (95.26%) | 94.07 to 96.23% |
 
-GeoCNN made zero errors on this validation export. The validation support per filter is 60 idle, 60 square, 60 triangle, 60 circle and 59 stroke. Deployed SNN results describe the event-driven `SNN.cpp` with SHA-256 `896d12953afae84236bcf5dc165cd37fed894d71540d99db8e24e3e605b67121`; its 897 predictions (299 recordings in three input modes) are identical to those of a dense-loop schedule of the same SNN. The prediction file has 2,691 rows, 897 for each network. The harness compiles the sources in the working tree.
+The test set holds 100 recordings of each class. The results come from the C++ simulation of the deployed HLS top functions with the weights in the repository, on the dataset with SHA-256 `20ec42df8a1f75d7543943dca85c458a887bb4046953c5a81374df81cac9f93c`. The SNN is `SNN.cpp` with SHA-256 `896d12953afae84236bcf5dc165cd37fed894d71540d99db8e24e3e605b67121`. The prediction file has 4,500 rows, 1,500 for each network. The harness compiles the sources in the working tree.
 
 Table percentages are truncated to two decimal places. The JSON files retain full precision.
 
-Pooled paired comparisons use the same recording/filter observations for both networks.
+[filter_effect.py](filter_effect.py) counts, for each network, the recordings that turn correct (gained) and the recordings that turn wrong (lost) when the input changes from one path to another.
 
-| Pair | Only first correct | Only second correct | Exact two-sided p |
+| Network | Unfiltered to FIR | Unfiltered to IIR | FIR to IIR |
 |---|---:|---:|---:|
-| GeoCNN / Direct CNN | 18 | 0 | 0.00000762939453125 |
-| GeoCNN / SNN | 16 | 0 | 0.000030517578125 |
-| Direct CNN / SNN | 10 | 12 | 0.8318119049072266 |
+| GeoCNN | 4 gained, 3 lost | 4 gained, 1 lost | 4 gained, 2 lost |
+| Direct CNN | 33 gained, 7 lost | 31 gained, 8 lost | 3 gained, 6 lost |
+| SNN | 10 gained, 5 lost | 11 gained, 9 lost | 1 gained, 4 lost |
 
-Per-mode and pooled results include [Wilson intervals and full metrics](results/deployed_validation_summary.json), [class metrics](results/deployed_validation_per_class.csv), [confusion matrices](results/deployed_validation_confusion.csv), [paired comparisons](results/deployed_validation_mcnemar.csv) and [window predictions](results/deployed_validation_predictions.csv).
+Per-mode and pooled results include [Wilson intervals and full metrics](results_test/deployed_test_summary.json), [class metrics](results_test/deployed_test_per_class.csv), [confusion matrices](results_test/deployed_test_confusion.csv), [filter effect counts](results_test/filter_effect.json) and [window predictions](results_test/deployed_test_predictions.csv).
 
-## Float training with one recipe
+## Float training with one recipe, validation recordings
 
-Accuracy is the mean over seeds 1, 2 and 3. The ± values are sample standard deviations in percentage points.
+The float models are scored on the 299 original validation recordings (897 recording/filter windows). Accuracy is the mean over seeds 1, 2 and 3. The ± values are sample standard deviations in percentage points.
 
 | Network | Unfiltered | FIR | IIR | Pooled |
 |---|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ Accuracy is the mean over seeds 1, 2 and 3. The ± values are sample standard de
 
 Every run completed 2,880 updates with finite losses. Each model saw 15,360 O, 61,440 A and 15,360 S windows per seed. The sampler index hashes match across models for each seed. Update timing includes sampling and optimization and excludes input preparation and final inference.
 
-[Float summary JSON](results/protocol_summary.json) · [Float summary CSV](results/protocol_summary.csv) · Full metrics, including exact paired tests, for [seed 1](results/float_seed1_summary.json), [seed 2](results/float_seed2_summary.json), and [seed 3](results/float_seed3_summary.json). The per-run JSON files contain all losses and settings. The accompanying .pt files contain the final model state and any fitted scaler.
+[Float summary JSON](results/protocol_summary.json) · [Float summary CSV](results/protocol_summary.csv) · Full metrics for [seed 1](results/float_seed1_summary.json), [seed 2](results/float_seed2_summary.json), and [seed 3](results/float_seed3_summary.json). The per-run JSON files contain all losses and settings. The accompanying .pt files contain the final model state and any fitted scaler.
 
 ## Exact run commands
 
@@ -73,8 +73,8 @@ The evaluator invoked g++ 13.3.0 with `-std=c++14 -O3 -Wno-unknown-pragmas` and 
 
 ## Limitations
 
-- All recordings come from one person with one sensor setup. The results describe the validation recordings of that person. Generalization to other people or capture setups is unmeasured.
-- Deployed checkpoints and HLS export choices reflect each network's own recipe and validation use. Float-to-HLS differences come from training, preprocessing and arithmetic together.
-- The three filter observations of each recording are correlated. Recordings of one person can also depend on each other. The pooled Wilson intervals and exact McNemar p-values are nominal window-level statistics. The pairwise p-values are unadjusted for multiple comparisons.
+- All recordings come from one person with one sensor setup. The results describe the recordings of that person. Generalization to other people or capture setups is unmeasured.
+- Deployed checkpoints follow each network's own recipe and are selected on the validation recordings. Float-to-HLS differences come from training, preprocessing and arithmetic together.
+- The three filter observations of each recording are correlated. Recordings of one person can also depend on each other. The pooled Wilson intervals are nominal window-level statistics.
 - Three seeds give a descriptive estimate of initialization and sampling variability. The fixed update budget leaves compute per update and parameter counts different and may put the architectures at different points in training.
 - The harness runs C++ simulation on already-windowed inputs. Board timing, streaming-window behavior and gesture confirmation are outside this measurement. Training ran on CPU, so the recorded timings describe this CPU setup.

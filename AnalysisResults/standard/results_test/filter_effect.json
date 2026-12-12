@@ -1,0 +1,44 @@
+{
+  "GeoCNN": {
+    "unfiltered_to_FIR": {
+      "gained": 4,
+      "lost": 3
+    },
+    "unfiltered_to_IIR": {
+      "gained": 4,
+      "lost": 1
+    },
+    "FIR_to_IIR": {
+      "gained": 4,
+      "lost": 2
+    }
+  },
+  "Direct CNN": {
+    "unfiltered_to_FIR": {
+      "gained": 33,
+      "lost": 7
+    },
+    "unfiltered_to_IIR": {
+      "gained": 31,
+      "lost": 8
+    },
+    "FIR_to_IIR": {
+      "gained": 3,
+      "lost": 6
+    }
+  },
+  "SNN": {
+    "unfiltered_to_FIR": {
+      "gained": 10,
+      "lost": 5
+    },
+    "unfiltered_to_IIR": {
+      "gained": 11,
+      "lost": 9
+    },
+    "FIR_to_IIR": {
+      "gained": 1,
+      "lost": 4
+    }
+  }
+}

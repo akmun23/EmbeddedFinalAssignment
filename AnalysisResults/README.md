@@ -6,16 +6,17 @@ From the repository root (the hardware collector reads the reports of the Vivado
 
 ```sh
 python3 -m pip install -r CNN_geo/training-requirements.txt
-python3 AnalysisResults/standard/evaluate_standard.py --split validation
+(cd AnalysisResults/standard && python3 evaluate_standard.py --split test --dataset ../../TestData/processed/dataset.npz --output results_test && python3 filter_effect.py)
 python3 AnalysisResults/collect_hardware.py
 ```
 
 The first command after installation compiles the tracked HLS tops with g++
 (set `VITIS_INCLUDE` to the Vitis `include` directory) and runs GeoCNN, Direct
 CNN and the SNN on the same
-299 original validation recordings in all three filter modes (897 windows),
+500 test recordings in all three filter modes (1,500 windows),
 through one metric code: accuracy with Wilson intervals, class precision,
-recall and F1, confusion matrices and exact McNemar tests.
+recall and F1 and confusion matrices. `filter_effect.py` counts the recordings
+that turn correct or wrong when the filter path changes.
 GeoCNN uses Q6 inputs; the other two use normalized Q12 inputs. This is
 fixed-point software inference on windowed recordings, not a continuous
 gesture event or on-board test. `standard/train_protocol.py` trains all

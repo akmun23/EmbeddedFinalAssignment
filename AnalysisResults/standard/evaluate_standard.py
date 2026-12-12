@@ -6,7 +6,6 @@ import csv
 from dataclasses import dataclass
 from functools import partial
 import hashlib
-from itertools import combinations
 import json
 import os
 from pathlib import Path
@@ -20,7 +19,6 @@ if __name__ == "__main__":
         os.environ[pool] = "1"
 
 import numpy as np
-from scipy.stats import binomtest
 
 
 WORK = Path(__file__).resolve().parent
@@ -80,8 +78,8 @@ def work_output(path):
 
 
 def load_evaluation(dataset=DATASET, split="validation"):
-    if split not in ("train", "validation"):
-        raise ValueError("Only train and validation splits are supported.")
+    if split not in ("train", "validation", "test"):
+        raise ValueError("Only train, validation and test splits are supported.")
     dataset = allowed_input(dataset)
     start_hash = digest(dataset)
     with np.load(dataset, allow_pickle=False) as data:
@@ -89,8 +87,8 @@ def load_evaluation(dataset=DATASET, split="validation"):
                 or set(data["modes"]) != set(MODES)):
             raise ValueError("Unexpected classes, channels, or modes.")
         splits = data["splits"]
-        if not set(splits).issubset({"train", "validation"}):
-            raise ValueError("This harness requires a training/validation export.")
+        if not set(splits).issubset({"train", "validation", "test"}):
+            raise ValueError("Unexpected split names in the dataset.")
         mask = splits == split
         if not mask.any() or (split == "validation" and data["training_only"][mask].any()):
             raise ValueError(f"Missing or invalid {split} split.")
@@ -174,22 +172,6 @@ def score_predictions(data, predictions):
     }
 
 
-def paired_mcnemar(data, predictions):
-    pairs = []
-    for (a, pa), (b, pb) in combinations(predictions.items(), 2):
-        ca, cb = pa == data.labels[:, None], pb == data.labels[:, None]
-        for (mode, x), (_, y) in zip(scope_arrays(ca), scope_arrays(cb)):
-            a_only = int(np.count_nonzero(x & ~y))
-            b_only = int(np.count_nonzero(~x & y))
-            n = a_only + b_only
-            pairs.append({"network_a": a, "network_b": b, "mode": mode,
-                          "both_correct": int(np.count_nonzero(x & y)),
-                          "a_only_correct": a_only, "b_only_correct": b_only,
-                          "both_wrong": int(np.count_nonzero(~x & ~y)),
-                          "p_exact_two_sided": float(binomtest(a_only, n).pvalue) if n else 1.0})
-    return pairs
-
-
 def write_json(path, obj):
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, indent=2, allow_nan=False) + "\n")
@@ -204,8 +186,7 @@ def write_csv(path, fields, rows):
 
 
 def write_evaluation(output, prefix, data, predictions, networks, **metadata):
-    comparison = paired_mcnemar(data, predictions)
-    bundle = {**data.metadata, **metadata, "networks": networks, "mcnemar_exact": comparison}
+    bundle = {**data.metadata, **metadata, "networks": networks}
     write_json(output / f"{prefix}_summary.json", bundle)
     acc = ("correct", "total", "accuracy", "wilson_95_low", "wilson_95_high")
     write_csv(output / f"{prefix}_summary.csv", ("network", "mode", *acc, "macro_f1"),
@@ -220,10 +201,6 @@ def write_evaluation(output, prefix, data, predictions, networks, **metadata):
               ((name, mode, CLASSES[i], CLASSES[j], count)
                for name, result in networks.items() for mode, entry in result["by_mode"].items()
                for i, row in enumerate(entry["confusion_matrix"]) for j, count in enumerate(row)))
-    paired = ("network_a", "network_b", "mode", "both_correct", "a_only_correct",
-              "b_only_correct", "both_wrong", "p_exact_two_sided")
-    write_csv(output / f"{prefix}_mcnemar.csv", paired,
-              ((row[k] for k in paired) for row in comparison))
     write_csv(output / f"{prefix}_predictions.csv",
               ("network", "mode", "recording_id", "expected", "prediction"),
               ((name, mode, rid, CLASSES[y], CLASSES[pred[i, j]])
@@ -262,7 +239,7 @@ def hls_predict(windows, *, name, hls, include, hashes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--split", choices=("validation", "train"), default="validation")
+    parser.add_argument("--split", choices=("validation", "train", "test"), default="validation")
     parser.add_argument("--dataset", type=Path, default=DATASET)
     parser.add_argument("--vitis-include", type=Path, default=VITIS_INCLUDE)
     parser.add_argument("--output", type=Path, default=WORK / "results")
