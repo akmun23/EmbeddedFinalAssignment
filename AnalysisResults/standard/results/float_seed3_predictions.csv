@@ -80,7 +80,7 @@ GeoCNN,unfiltered,square/square_20261208_093014_376107,square,square
 GeoCNN,unfiltered,square/square_20261208_093042_263936,square,square
 GeoCNN,unfiltered,square/square_20261208_093117_111498,square,square
 GeoCNN,unfiltered,square/square_20261208_093144_997621,square,square
-GeoCNN,unfiltered,square/square_20261208_093158_934077,square,square
+GeoCNN,unfiltered,square/square_20261208_093158_934077,square,triangle
 GeoCNN,unfiltered,square/square_20261208_093205_912060,square,square
 GeoCNN,unfiltered,square/square_20261208_093240_757930,square,square
 GeoCNN,unfiltered,square/square_20261208_093247_733963,square,square
@@ -98,7 +98,7 @@ GeoCNN,unfiltered,square/square_20261208_095624_882454,square,square
 GeoCNN,unfiltered,square/square_20261208_095652_722594,square,square
 GeoCNN,unfiltered,square/square_20261208_095659_697778,square,square
 GeoCNN,unfiltered,square/square_20261208_095734_498187,square,square
-GeoCNN,unfiltered,square/square_20261208_095741_458472,square,square
+GeoCNN,unfiltered,square/square_20261208_095741_458472,square,triangle
 GeoCNN,unfiltered,square/square_20261208_095816_274631,square,square
 GeoCNN,unfiltered,square/square_20261208_095844_114812,square,square
 GeoCNN,unfiltered,square/square_20261208_095851_075311,square,square
@@ -125,7 +125,7 @@ GeoCNN,unfiltered,triangle/triangle_20261208_101956_016977,triangle,triangle
 GeoCNN,unfiltered,triangle/triangle_20261208_102030_847583,triangle,triangle
 GeoCNN,unfiltered,triangle/triangle_20261208_102126_576593,triangle,triangle
 GeoCNN,unfiltered,triangle/triangle_20261208_102215_360543,triangle,triangle
-GeoCNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,square
+GeoCNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,triangle
 GeoCNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,triangle
 GeoCNN,unfiltered,triangle/triangle_20261208_102257_169039,triangle,triangle
 GeoCNN,unfiltered,triangle/triangle_20261208_102325_040704,triangle,triangle
@@ -246,7 +246,7 @@ GeoCNN,unfiltered,stroke/stroke_20261208_101113_844185,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_101127_764587,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_101141_684404,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_101223_460291,stroke,stroke
-GeoCNN,unfiltered,stroke/stroke_20261208_101251_300756,stroke,square
+GeoCNN,unfiltered,stroke/stroke_20261208_101251_300756,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_101258_276364,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_101319_155532,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_101333_076169,stroke,stroke
@@ -291,7 +291,7 @@ GeoCNN,unfiltered,stroke/stroke_20261208_105100_169644,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_105114_089025,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_105121_050920,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_105141_930513,stroke,stroke
-GeoCNN,unfiltered,stroke/stroke_20261208_105148_890570,stroke,stroke
+GeoCNN,unfiltered,stroke/stroke_20261208_105148_890570,stroke,idle
 GeoCNN,unfiltered,stroke/stroke_20261208_105223_690541,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_105258_474677,stroke,stroke
 GeoCNN,unfiltered,stroke/stroke_20261208_105340_234773,stroke,stroke
@@ -379,7 +379,7 @@ GeoCNN,FIR,square/square_20261208_093014_376107,square,square
 GeoCNN,FIR,square/square_20261208_093042_263936,square,square
 GeoCNN,FIR,square/square_20261208_093117_111498,square,square
 GeoCNN,FIR,square/square_20261208_093144_997621,square,square
-GeoCNN,FIR,square/square_20261208_093158_934077,square,square
+GeoCNN,FIR,square/square_20261208_093158_934077,square,triangle
 GeoCNN,FIR,square/square_20261208_093205_912060,square,square
 GeoCNN,FIR,square/square_20261208_093240_757930,square,square
 GeoCNN,FIR,square/square_20261208_093247_733963,square,square
@@ -424,7 +424,7 @@ GeoCNN,FIR,triangle/triangle_20261208_101956_016977,triangle,triangle
 GeoCNN,FIR,triangle/triangle_20261208_102030_847583,triangle,triangle
 GeoCNN,FIR,triangle/triangle_20261208_102126_576593,triangle,triangle
 GeoCNN,FIR,triangle/triangle_20261208_102215_360543,triangle,triangle
-GeoCNN,FIR,triangle/triangle_20261208_102229_296703,triangle,square
+GeoCNN,FIR,triangle/triangle_20261208_102229_296703,triangle,triangle
 GeoCNN,FIR,triangle/triangle_20261208_102250_192880,triangle,triangle
 GeoCNN,FIR,triangle/triangle_20261208_102257_169039,triangle,triangle
 GeoCNN,FIR,triangle/triangle_20261208_102325_040704,triangle,triangle
@@ -678,7 +678,7 @@ GeoCNN,IIR,square/square_20261208_093014_376107,square,square
 GeoCNN,IIR,square/square_20261208_093042_263936,square,square
 GeoCNN,IIR,square/square_20261208_093117_111498,square,square
 GeoCNN,IIR,square/square_20261208_093144_997621,square,square
-GeoCNN,IIR,square/square_20261208_093158_934077,square,square
+GeoCNN,IIR,square/square_20261208_093158_934077,square,triangle
 GeoCNN,IIR,square/square_20261208_093205_912060,square,square
 GeoCNN,IIR,square/square_20261208_093240_757930,square,square
 GeoCNN,IIR,square/square_20261208_093247_733963,square,square
@@ -723,7 +723,7 @@ GeoCNN,IIR,triangle/triangle_20261208_101956_016977,triangle,triangle
 GeoCNN,IIR,triangle/triangle_20261208_102030_847583,triangle,triangle
 GeoCNN,IIR,triangle/triangle_20261208_102126_576593,triangle,triangle
 GeoCNN,IIR,triangle/triangle_20261208_102215_360543,triangle,triangle
-GeoCNN,IIR,triangle/triangle_20261208_102229_296703,triangle,square
+GeoCNN,IIR,triangle/triangle_20261208_102229_296703,triangle,triangle
 GeoCNN,IIR,triangle/triangle_20261208_102250_192880,triangle,triangle
 GeoCNN,IIR,triangle/triangle_20261208_102257_169039,triangle,triangle
 GeoCNN,IIR,triangle/triangle_20261208_102325_040704,triangle,triangle
@@ -966,7 +966,7 @@ Direct CNN,unfiltered,square/square_20261208_091825_478931,square,square
 Direct CNN,unfiltered,square/square_20261208_091832_422932,square,triangle
 Direct CNN,unfiltered,square/square_20261208_091911_799638,square,square
 Direct CNN,unfiltered,square/square_20261208_091932_664148,square,square
-Direct CNN,unfiltered,square/square_20261208_091953_512188,square,triangle
+Direct CNN,unfiltered,square/square_20261208_091953_512188,square,square
 Direct CNN,unfiltered,square/square_20261208_092007_432320,square,square
 Direct CNN,unfiltered,square/square_20261208_092021_336343,square,square
 Direct CNN,unfiltered,square/square_20261208_092410_180692,square,square
@@ -1023,7 +1023,7 @@ Direct CNN,unfiltered,triangle/triangle_20261208_102030_847583,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102126_576593,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102215_360543,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,triangle
-Direct CNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102257_169039,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102325_040704,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102352_912534,triangle,triangle
@@ -1032,12 +1032,12 @@ Direct CNN,unfiltered,triangle/triangle_20261208_102413_824898,triangle,square
 Direct CNN,unfiltered,triangle/triangle_20261208_102448_656642,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102502_592875,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102516_528768,triangle,square
-Direct CNN,unfiltered,triangle/triangle_20261208_102523_504858,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_102523_504858,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102530_464916,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102551_360593,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102612_273182,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_102647_120644,triangle,square
-Direct CNN,unfiltered,triangle/triangle_20261208_102701_056498,triangle,triangle
+Direct CNN,unfiltered,triangle/triangle_20261208_102701_056498,triangle,square
 Direct CNN,unfiltered,triangle/triangle_20261208_105707_660300,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_105735_499581,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_105831_164174,triangle,triangle
@@ -1059,7 +1059,7 @@ Direct CNN,unfiltered,triangle/triangle_20261208_110412_173367,triangle,square
 Direct CNN,unfiltered,triangle/triangle_20261208_110426_077168,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_110500_877452,triangle,square
 Direct CNN,unfiltered,triangle/triangle_20261208_110521_756697,triangle,triangle
-Direct CNN,unfiltered,triangle/triangle_20261208_110528_717188,triangle,square
+Direct CNN,unfiltered,triangle/triangle_20261208_110528_717188,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_110542_621407,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_110603_501727,triangle,triangle
 Direct CNN,unfiltered,triangle/triangle_20261208_110645_261699,triangle,triangle
@@ -1288,7 +1288,7 @@ Direct CNN,FIR,square/square_20261208_095358_689328,square,square
 Direct CNN,FIR,square/square_20261208_095405_649583,square,square
 Direct CNN,FIR,square/square_20261208_095412_610032,square,square
 Direct CNN,FIR,square/square_20261208_095433_506079,square,square
-Direct CNN,FIR,square/square_20261208_095447_425038,square,square
+Direct CNN,FIR,square/square_20261208_095447_425038,square,triangle
 Direct CNN,FIR,square/square_20261208_095529_186255,square,square
 Direct CNN,FIR,square/square_20261208_095624_882454,square,square
 Direct CNN,FIR,square/square_20261208_095652_722594,square,square
@@ -1327,11 +1327,11 @@ Direct CNN,FIR,triangle/triangle_20261208_102257_169039,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102325_040704,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102352_912534,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102406_848419,triangle,triangle
-Direct CNN,FIR,triangle/triangle_20261208_102413_824898,triangle,square
+Direct CNN,FIR,triangle/triangle_20261208_102413_824898,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102448_656642,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102502_592875,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102516_528768,triangle,triangle
-Direct CNN,FIR,triangle/triangle_20261208_102523_504858,triangle,square
+Direct CNN,FIR,triangle/triangle_20261208_102523_504858,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102530_464916,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102551_360593,triangle,triangle
 Direct CNN,FIR,triangle/triangle_20261208_102612_273182,triangle,triangle
@@ -1423,7 +1423,7 @@ Direct CNN,FIR,circle/circle_20261208_114012_655837,circle,circle
 Direct CNN,FIR,circle/circle_20261208_114033_568023,circle,circle
 Direct CNN,FIR,circle/circle_20261208_114047_502728,circle,circle
 Direct CNN,FIR,circle/circle_20261208_114108_416268,circle,circle
-Direct CNN,FIR,circle/circle_20261208_114136_287682,circle,triangle
+Direct CNN,FIR,circle/circle_20261208_114136_287682,circle,circle
 Direct CNN,FIR,circle/circle_20261208_114143_247953,circle,circle
 Direct CNN,FIR,circle/circle_20261208_114157_183948,circle,circle
 Direct CNN,FIR,circle/circle_20261208_114204_160237,circle,circle
@@ -1587,7 +1587,7 @@ Direct CNN,IIR,square/square_20261208_095358_689328,square,square
 Direct CNN,IIR,square/square_20261208_095405_649583,square,square
 Direct CNN,IIR,square/square_20261208_095412_610032,square,square
 Direct CNN,IIR,square/square_20261208_095433_506079,square,square
-Direct CNN,IIR,square/square_20261208_095447_425038,square,square
+Direct CNN,IIR,square/square_20261208_095447_425038,square,triangle
 Direct CNN,IIR,square/square_20261208_095529_186255,square,square
 Direct CNN,IIR,square/square_20261208_095624_882454,square,square
 Direct CNN,IIR,square/square_20261208_095652_722594,square,square
@@ -1630,7 +1630,7 @@ Direct CNN,IIR,triangle/triangle_20261208_102413_824898,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_102448_656642,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_102502_592875,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_102516_528768,triangle,triangle
-Direct CNN,IIR,triangle/triangle_20261208_102523_504858,triangle,square
+Direct CNN,IIR,triangle/triangle_20261208_102523_504858,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_102530_464916,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_102551_360593,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_102612_273182,triangle,triangle
@@ -1655,7 +1655,7 @@ Direct CNN,IIR,triangle/triangle_20261208_110344_333616,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_110358_237614,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_110412_173367,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_110426_077168,triangle,triangle
-Direct CNN,IIR,triangle/triangle_20261208_110500_877452,triangle,triangle
+Direct CNN,IIR,triangle/triangle_20261208_110500_877452,triangle,square
 Direct CNN,IIR,triangle/triangle_20261208_110521_756697,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_110528_717188,triangle,triangle
 Direct CNN,IIR,triangle/triangle_20261208_110542_621407,triangle,triangle
@@ -1722,7 +1722,7 @@ Direct CNN,IIR,circle/circle_20261208_114012_655837,circle,circle
 Direct CNN,IIR,circle/circle_20261208_114033_568023,circle,circle
 Direct CNN,IIR,circle/circle_20261208_114047_502728,circle,circle
 Direct CNN,IIR,circle/circle_20261208_114108_416268,circle,circle
-Direct CNN,IIR,circle/circle_20261208_114136_287682,circle,triangle
+Direct CNN,IIR,circle/circle_20261208_114136_287682,circle,circle
 Direct CNN,IIR,circle/circle_20261208_114143_247953,circle,circle
 Direct CNN,IIR,circle/circle_20261208_114157_183948,circle,circle
 Direct CNN,IIR,circle/circle_20261208_114204_160237,circle,circle
@@ -1845,7 +1845,7 @@ SNN,unfiltered,idle/idle_20261208_090750_389045,idle,idle
 SNN,unfiltered,idle/idle_20261208_090757_349797,idle,idle
 SNN,unfiltered,idle/idle_20261208_090825_141415,idle,idle
 SNN,unfiltered,idle/idle_20261208_090832_101544,idle,idle
-SNN,unfiltered,idle/idle_20261208_090839_045482,idle,idle
+SNN,unfiltered,idle/idle_20261208_090839_045482,idle,stroke
 SNN,unfiltered,idle/idle_20261208_090845_988967,idle,idle
 SNN,unfiltered,idle/idle_20261208_090859_893851,idle,idle
 SNN,unfiltered,idle/idle_20261208_090906_853519,idle,idle
@@ -1923,7 +1923,7 @@ SNN,unfiltered,triangle/triangle_20261208_102229_296703,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_102250_192880,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_102257_169039,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_102325_040704,triangle,triangle
-SNN,unfiltered,triangle/triangle_20261208_102352_912534,triangle,square
+SNN,unfiltered,triangle/triangle_20261208_102352_912534,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_102406_848419,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_102413_824898,triangle,square
 SNN,unfiltered,triangle/triangle_20261208_102448_656642,triangle,triangle
@@ -1965,7 +1965,7 @@ SNN,unfiltered,triangle/triangle_20261208_110744_327027,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_110840_647544,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_110847_703554,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_110901_766873,triangle,triangle
-SNN,unfiltered,triangle/triangle_20261208_110922_887104,triangle,triangle
+SNN,unfiltered,triangle/triangle_20261208_110922_887104,triangle,square
 SNN,unfiltered,triangle/triangle_20261208_110929_941420,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_111012_182966,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_111115_542479,triangle,triangle
@@ -1973,7 +1973,7 @@ SNN,unfiltered,triangle/triangle_20261208_111122_581457,triangle,circle
 SNN,unfiltered,triangle/triangle_20261208_111129_638426,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_111157_798362,triangle,triangle
 SNN,unfiltered,triangle/triangle_20261208_111211_878792,triangle,triangle
-SNN,unfiltered,circle/circle_20261208_111540_375221,circle,triangle
+SNN,unfiltered,circle/circle_20261208_111540_375221,circle,circle
 SNN,unfiltered,circle/circle_20261208_111547_414072,circle,circle
 SNN,unfiltered,circle/circle_20261208_111554_454491,circle,triangle
 SNN,unfiltered,circle/circle_20261208_111601_510760,circle,circle
@@ -1993,7 +1993,7 @@ SNN,unfiltered,circle/circle_20261208_112029_062461,circle,circle
 SNN,unfiltered,circle/circle_20261208_112036_102180,circle,circle
 SNN,unfiltered,circle/circle_20261208_112043_142286,circle,circle
 SNN,unfiltered,circle/circle_20261208_112118_342568,circle,circle
-SNN,unfiltered,circle/circle_20261208_112125_398188,circle,stroke
+SNN,unfiltered,circle/circle_20261208_112125_398188,circle,circle
 SNN,unfiltered,circle/circle_20261208_112139_462211,circle,circle
 SNN,unfiltered,circle/circle_20261208_112146_517989,circle,circle
 SNN,unfiltered,circle/circle_20261208_113109_166739,circle,circle
@@ -2027,8 +2027,8 @@ SNN,unfiltered,circle/circle_20261208_114157_183948,circle,circle
 SNN,unfiltered,circle/circle_20261208_114204_160237,circle,circle
 SNN,unfiltered,circle/circle_20261208_114218_096122,circle,circle
 SNN,unfiltered,circle/circle_20261208_114225_072200,circle,circle
-SNN,unfiltered,circle/circle_20261208_114232_048031,circle,triangle
-SNN,unfiltered,circle/circle_20261208_114239_008638,circle,triangle
+SNN,unfiltered,circle/circle_20261208_114232_048031,circle,circle
+SNN,unfiltered,circle/circle_20261208_114239_008638,circle,circle
 SNN,unfiltered,circle/circle_20261208_114259_904321,circle,circle
 SNN,unfiltered,circle/circle_20261208_114306_880739,circle,circle
 SNN,unfiltered,circle/circle_20261208_114320_816285,circle,circle
@@ -2156,7 +2156,7 @@ SNN,FIR,square/square_20261208_091559_494628,square,square
 SNN,FIR,square/square_20261208_091613_399339,square,square
 SNN,FIR,square/square_20261208_091627_287114,square,square
 SNN,FIR,square/square_20261208_091655_111296,square,square
-SNN,FIR,square/square_20261208_091750_711443,square,square
+SNN,FIR,square/square_20261208_091750_711443,square,triangle
 SNN,FIR,square/square_20261208_091804_630668,square,square
 SNN,FIR,square/square_20261208_091825_478931,square,square
 SNN,FIR,square/square_20261208_091832_422932,square,triangle
@@ -2222,7 +2222,7 @@ SNN,FIR,triangle/triangle_20261208_102229_296703,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_102250_192880,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_102257_169039,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_102325_040704,triangle,triangle
-SNN,FIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_102352_912534,triangle,square
 SNN,FIR,triangle/triangle_20261208_102406_848419,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_102413_824898,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_102448_656642,triangle,triangle
@@ -2265,10 +2265,10 @@ SNN,FIR,triangle/triangle_20261208_110840_647544,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_110847_703554,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_110901_766873,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_110922_887104,triangle,triangle
-SNN,FIR,triangle/triangle_20261208_110929_941420,triangle,circle
+SNN,FIR,triangle/triangle_20261208_110929_941420,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_111012_182966,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_111115_542479,triangle,triangle
-SNN,FIR,triangle/triangle_20261208_111122_581457,triangle,triangle
+SNN,FIR,triangle/triangle_20261208_111122_581457,triangle,circle
 SNN,FIR,triangle/triangle_20261208_111129_638426,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_111157_798362,triangle,triangle
 SNN,FIR,triangle/triangle_20261208_111211_878792,triangle,triangle
@@ -2326,8 +2326,8 @@ SNN,FIR,circle/circle_20261208_114157_183948,circle,circle
 SNN,FIR,circle/circle_20261208_114204_160237,circle,circle
 SNN,FIR,circle/circle_20261208_114218_096122,circle,circle
 SNN,FIR,circle/circle_20261208_114225_072200,circle,circle
-SNN,FIR,circle/circle_20261208_114232_048031,circle,triangle
-SNN,FIR,circle/circle_20261208_114239_008638,circle,triangle
+SNN,FIR,circle/circle_20261208_114232_048031,circle,circle
+SNN,FIR,circle/circle_20261208_114239_008638,circle,circle
 SNN,FIR,circle/circle_20261208_114259_904321,circle,circle
 SNN,FIR,circle/circle_20261208_114306_880739,circle,circle
 SNN,FIR,circle/circle_20261208_114320_816285,circle,circle
@@ -2518,10 +2518,10 @@ SNN,IIR,triangle/triangle_20261208_102030_847583,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102126_576593,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102215_360543,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102229_296703,triangle,triangle
-SNN,IIR,triangle/triangle_20261208_102250_192880,triangle,square
+SNN,IIR,triangle/triangle_20261208_102250_192880,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102257_169039,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102325_040704,triangle,triangle
-SNN,IIR,triangle/triangle_20261208_102352_912534,triangle,triangle
+SNN,IIR,triangle/triangle_20261208_102352_912534,triangle,square
 SNN,IIR,triangle/triangle_20261208_102406_848419,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102413_824898,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_102448_656642,triangle,triangle
@@ -2564,14 +2564,14 @@ SNN,IIR,triangle/triangle_20261208_110840_647544,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_110847_703554,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_110901_766873,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_110922_887104,triangle,triangle
-SNN,IIR,triangle/triangle_20261208_110929_941420,triangle,circle
+SNN,IIR,triangle/triangle_20261208_110929_941420,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_111012_182966,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_111115_542479,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_111122_581457,triangle,circle
 SNN,IIR,triangle/triangle_20261208_111129_638426,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_111157_798362,triangle,triangle
 SNN,IIR,triangle/triangle_20261208_111211_878792,triangle,triangle
-SNN,IIR,circle/circle_20261208_111540_375221,circle,triangle
+SNN,IIR,circle/circle_20261208_111540_375221,circle,circle
 SNN,IIR,circle/circle_20261208_111547_414072,circle,circle
 SNN,IIR,circle/circle_20261208_111554_454491,circle,circle
 SNN,IIR,circle/circle_20261208_111601_510760,circle,circle
@@ -2619,13 +2619,13 @@ SNN,IIR,circle/circle_20261208_114012_655837,circle,circle
 SNN,IIR,circle/circle_20261208_114033_568023,circle,circle
 SNN,IIR,circle/circle_20261208_114047_502728,circle,circle
 SNN,IIR,circle/circle_20261208_114108_416268,circle,circle
-SNN,IIR,circle/circle_20261208_114136_287682,circle,circle
+SNN,IIR,circle/circle_20261208_114136_287682,circle,triangle
 SNN,IIR,circle/circle_20261208_114143_247953,circle,circle
 SNN,IIR,circle/circle_20261208_114157_183948,circle,circle
 SNN,IIR,circle/circle_20261208_114204_160237,circle,circle
 SNN,IIR,circle/circle_20261208_114218_096122,circle,circle
 SNN,IIR,circle/circle_20261208_114225_072200,circle,circle
-SNN,IIR,circle/circle_20261208_114232_048031,circle,triangle
+SNN,IIR,circle/circle_20261208_114232_048031,circle,circle
 SNN,IIR,circle/circle_20261208_114239_008638,circle,circle
 SNN,IIR,circle/circle_20261208_114259_904321,circle,circle
 SNN,IIR,circle/circle_20261208_114306_880739,circle,circle

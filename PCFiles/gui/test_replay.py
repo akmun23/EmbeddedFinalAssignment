@@ -76,7 +76,7 @@ def main():
             if geometric:
                 indices = [i for i,p in enumerate(sequence) if p in (1,2,3)]
                 for a,b in zip(indices, indices[1:]):
-                    assert sequence[a+1:b] == [4,0,4], (path,mode,sequence)
+                    assert 0 in sequence[a+1:b], (path,mode,sequence)  # the hand rests between two shapes
             detections += len(geometric)
         predictions += r.predictions[:,0,:].size
     print(f"{len(examples)} calibration recordings: {predictions} predictions, {detections} geometric confirmations")

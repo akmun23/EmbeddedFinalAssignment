@@ -98,13 +98,13 @@ counts correct predictions across all three views of those same recordings.
 
 | Deployed network | Raw | FIR | IIR | Correct across views |
 | --- | ---: | ---: | ---: | ---: |
-| GeoCNN | 98.2% | 98.4% | **98.8%** | 1,477 / 1,500 |
-| Direct CNN | 91.6% | **96.8%** | 96.2% | 1,423 / 1,500 |
-| SNN | 94.8% | **95.8%** | 95.2% | 1,429 / 1,500 |
+| GeoCNN | 97.4% | 97.8% | **98.0%** | 1,466 / 1,500 |
+| Direct CNN | 90.6% | 96.0% | **96.6%** | 1,416 / 1,500 |
+| SNN | 94.4% | 95.6% | **96.2%** | 1,431 / 1,500 |
 
-GeoCNN classified 494 of 500 recordings correctly with IIR. Filtering had
-the largest effect on the Direct CNN. Switching from Raw to FIR corrected
-33 errors and introduced 7, a net gain of 26 recordings.
+GeoCNN classified 490 of 500 recordings correctly with IIR.
+Filtering had the largest effect on the Direct CNN. Switching from Raw to
+IIR corrected 34 errors and introduced 4, a net gain of 30 recordings.
 
 [Summary and Wilson intervals](AnalysisResults/standard/results_test/deployed_test_summary.csv) ·
 [Per-class metrics](AnalysisResults/standard/results_test/deployed_test_per_class.csv) ·
@@ -113,10 +113,20 @@ the largest effect on the Direct CNN. Switching from Raw to FIR corrected
 
 All recordings come from one person. Generalization to other users remains
 untested. The three views are correlated, so pooled intervals are descriptive.
-Window accuracy does not measure continuous gesture detection. For example,
-the offline FIR replay of `filter_square_01` also confirms a triangle after
-the third square. The [replay regression](PCFiles/gui/test_replay.py)
-currently flags this extra event.
+The fixed gains of the hardware normalizer were fitted on the extrema of the
+original recordings, which include the validation recordings and not the test
+set. The O/A/S mixture was chosen in earlier development experiments that are
+listed in [selection_experiments.csv](AnalysisResults/dataset/selection_experiments.csv)
+and are not independent of the test windows.
+Window accuracy does not measure continuous gesture detection. The
+[replay regression](PCFiles/gui/test_replay.py) slides the window over 12
+continuous recordings. With the deployed GeoCNN each of the 36 recording and
+filter combinations confirms exactly the expected sequence: three shapes of the
+recorded class in the 27 shape runs and no shape in the nine stroke runs. The
+hand is confirmed at rest between two shapes. The
+[continuous validation](AnalysisResults/classification/geo_continuous_validation.json)
+over the 299 full validation streams finds the right shape in 539 of the 540
+gesture runs and one run of a wrong shape that is long enough to be confirmed.
 
 ### Performance on the board
 
@@ -264,12 +274,14 @@ Program the acquisition design, launch `DataTransmitter` and set both
 switches off for raw ADC samples. On Linux, run the recorder in a terminal.
 
 ```bash
-python -m pip install pyserial numpy matplotlib
+python -m pip install pyserial numpy matplotlib scipy
 python PCFiles/acquisition/DataRecorder.py --port /dev/ttyUSB1
 ```
 
 Press **1** for idle, **2** for square, **3** for triangle, **4** for circle
 or **5** for stroke. Press **Esc** to cancel a batch or **Q** to quit.
+A class stops after 200 accepted recordings (100 with `--test`); pass a higher
+`--repetitions` to record more.
 After one second to settle, the recorder saves two seconds before the cue,
 three seconds of motion and one second after. Each CSV has a JSON sidecar
 with timing, phases and session information.
@@ -310,75 +322,66 @@ triangle and circle. Idle and stroke use measured and augmented data.
 
 ### Model recipes
 
-**GeoCNN.** Train with the selected seed. The new checkpoint goes to
-`.build/geometry_classifier.npz`. The GUI continues to use the
-[bundled checkpoint](CNN_geo/models/geometry_classifier.npz).
-
-```bash
-python CNN_geo/trainGeometryClassifier.py --seed 8128
-python CNN_geo/geometryCnnModel.py --model .build/geometry_classifier.npz
-```
-
-**Direct CNN.** The default strided model trains with time and gain
-augmentation. Its checkpoint and scaler go to
-`CNN_direct/results/strided_12_experiment/`. The exporter folds batch
-normalization and checks the fixed-point predictions on 299 FIR validation
-windows before writing the model.
-
-```bash
-python CNN_direct/cnn_mlp.py
-python CNN_direct/evaluate_test_data.py --mode FIR
-python CNN_direct/direct_cnn_hls_export.py
-```
-
-Both CNN exporters update tracked HLS headers and test vectors. Review the
-changes with `git diff --stat` and rerun C simulation before deployment.
-
-**SNN.** The [deployed model](VitisFiles/hls/SNN/checkpoint.json) uses
-`direct_mix_late_pointwise`, seed 44, epoch 59. Its Linux CPU recipe uses
-60 epochs, 48 batches of 32 per epoch, 20% gyro augmentation and O/A/S
-fractions of 2/15, 8/15 and 1/3. Checkpoint selection uses validation data.
-
-```bash
-python SNN/sweep_snn_gyro_synthetic.py --noise .2 --synthetic 0.3333333333333333 --workers 1 --threads 2 --seed 44
-python SNN/export_hls.py --checkpoint .build/snn-gyro-synthetic-sweep/synthetic33_noise20/best.pt
-```
-
-The SNN exporter writes to a fresh `.build/snn-export/`. Compare its weights,
-metadata and integer vectors before replacing the packaged model. The
-deployed Direct CNN and SNN are distributed as integer exports. Retraining
-can produce different weights.
-
-<details>
-<summary>Shared floating-point training experiment</summary>
-
-[train_protocol.py](AnalysisResults/standard/train_protocol.py) compares
-architectures under a common budget. For each of seeds 1, 2 and 3, it
-checks that the networks saw identical recording and filter draws. Each
-uses 2,880 updates of 32 windows, cross-entropy, AdamW, weight decay 0.001,
-gradient clipping at 1 and a cosine learning rate from 0.003 to 0.0002.
-There is no extra online augmentation. The final step is scored once.
-
-Place the original release tar in `AnalysisResults/standard/data/`. The
-script verifies the archive, checks the installed files and matches the
-validation windows against the original export.
+All three networks are trained with the same recipe: cross-entropy, AdamW with
+weight decay 0.001, gradient clipping at 1, batches of 32 windows from the
+sampler above and a cosine learning rate from 0.003 to 0.0002 over 2,880
+updates. The last update is used. There is no early stopping. Every batch
+element is used as it is (30%), shifted by 8 or 16 samples in either direction
+(45%) or cut to a partial gesture by 32 to 80 samples (25%). Shifted windows are
+padded with zero motion, and a square, triangle or circle of which less than 60%
+of the path is left is labelled stroke. The three networks see the same draws.
+Each network is trained from seeds 1, 2 and 3 and the seed with the most
+correct validation windows is deployed: GeoCNN seed 1, Direct CNN seed 3 and
+SNN seed 1. Ties go to the lowest seed, as for the GeoCNN seeds 1 and 2. The test
+set takes no part in the choice of seeds or recipe.
 
 ```bash
 cd AnalysisResults/standard
 mkdir -p data
-cp /path/to/gesture-training-data-v2.tar data/
-python train_protocol.py --device cpu --benchmark --output tmp/pilot
+curl -L -o data/gesture-training-data-v2.tar \
+  https://github.com/PascalBjorstorp/EmbeddedFinalAssignment/releases/download/gesture-training-data-v2/gesture-training-data-v2.tar
 python train_protocol.py --device cpu --steps 2880 --output tmp/training
+python select_checkpoints.py --protocol tmp/training --output tmp/selected
 cd ../..
 ```
 
-The [three-seed results](AnalysisResults/standard/results/protocol_summary.csv)
-cover 897 validation views per seed. Mean pooled accuracy and sample standard
-deviation were 99.52% ± 0.23 for GeoCNN, 97.29% ± 0.28 for Direct CNN and
-97.62% ± 0.53 for SNN. The deployed models above used their own recipes and
-were evaluated on a separate test set.
+`train_protocol.py` checks the archive hash and that the three networks see
+identical recording and filter draws for each seed. It writes a floating-point
+checkpoint for every network and seed. The three-seed validation accuracies
+are in [protocol_summary.csv](AnalysisResults/standard/results/protocol_summary.csv).
+`select_checkpoints.py` picks the seed per network and writes the files the
+exporters read. `training_curves.py` repeats the selected training runs,
+checks that they end in the stored weights and writes the loss and accuracy
+during training to `results/training_curves.json`. The exporters round the weights to the formats of the HLS
+cores and write the constants and regression vectors.
 
-</details>
+```bash
+python CNN_geo/geometryCnnModel.py --model AnalysisResults/standard/tmp/selected/geometry_classifier.npz \
+  --dataset AnalysisResults/standard/data/trainingData_OAS_v2/dataset.npz
+cd CNN_direct
+python direct_cnn_hls_export.py \
+  --checkpoint ../AnalysisResults/standard/tmp/selected/strided_12_experiment/imu_cnn.pt \
+  --preprocessing ../AnalysisResults/standard/tmp/selected/strided_12_experiment/preprocessing.npz \
+  --dataset ../AnalysisResults/standard/data/trainingData_OAS_v2/dataset.npz
+cd ..
+python SNN/export_hls.py --checkpoint AnalysisResults/standard/tmp/selected/snn.pt --output .build/snn-export
+cp AnalysisResults/standard/tmp/selected/geometry_classifier.npz CNN_geo/models/
+python AnalysisResults/classification/geo_continuous_validation.py
+```
+
+The Direct CNN exporter checks that the fixed-point predictions on the 299
+FIR validation windows equal the floating-point ones and raises the weight
+width from 12 bits if they do not. The SNN exporter writes to a fresh
+directory. Copy `direct_weights.h` and `golden_vectors.bin` into
+`VitisFiles/hls/SNN/` and rerun the C simulation before deployment. The
+`cp` line puts the selected GeoCNN weights where the GUI replay reads them,
+and the continuous validation rewrites its json file for them. Retraining
+on another machine can give different weights.
+
+The [GeoCNN checkpoint](CNN_geo/models/geometry_classifier.npz) used by the
+GUI replay is the deployed model. `CNN_geo/trainGeometryClassifier.py` holds
+the GeoCNN model, the window shifts and the continuous validation that the
+shared recipe uses. Its own training loop is the earlier stand-alone trainer.
 
 <details>
 <summary>Rebuild the datasets, calibration and filters</summary>
@@ -432,8 +435,9 @@ done
 To reproduce the exact reference file from the deployed weights, run
 `python SNN/export_hls.py --golden-input VitisFiles/hls/SNN/golden_vectors.bin --output .build/replay`.
 The packed file stores 147 × 6 signed 16-bit inputs and five signed 32-bit
-scores per window. Its inputs differ from the current processed test set.
-Use the [test evaluator](#reproduce-the-comparison) for accuracy.
+scores per window. Its inputs are the 1,500 windows of the processed test set,
+so the file is a regression reference. Use the
+[test evaluator](#reproduce-the-comparison) for accuracy.
 
 With the AMD tools configured, open `VitisFiles/hls/` in Vitis to simulate,
 synthesize or package individual components. The SNN component uses

@@ -30,8 +30,9 @@ from evaluate_standard import (
 
 sys.path[:0] = [str(REPO), str(REPO / "CNN_geo")]
 from CNN_direct.cnn_mlp import StridedIMUCNN
-from geometryFeatures import feature_windows
-from trainGeometryClassifier import GeometryCNN
+from geometryFeatures import feature_windows, geometry
+from trainGeometryClassifier import GeometryCNN, PARTIAL_SHIFTS, WINDOW_SHIFTS, shifted_window
+from PCFiles.dataset.imu_hardware_settings import hardware_settings, normalize_q12
 from PCFiles.dataset.prepareTrainingMixture import V2_FILES, V2_FOLDER, V2_SHA256, prepare_v2
 from PCFiles.dataset.source_sampler import SourceBatchSampler
 from PCFiles.dataset.training_dataset import Dataset
@@ -53,6 +54,16 @@ IMPLEMENTATIONS = {
     "SNN": ("direct_mix_late_pointwise, float arithmetic", "SNN/train_snn_gyro_noise.py"),
 }
 SLUGS = {"GeoCNN": "geocnn", "Direct CNN": "direct_cnn", "SNN": "snn"}
+
+# Shared window augmentation. Per training window one draw decides whether it is used as it is (30 %), shifted by
+# one of WINDOW_SHIFTS samples (45 %) or cut to a partial gesture by one of PARTIAL_SHIFTS samples (25 %).
+# Shifting pads with zero motion in the compensated Q6 units. A geometric gesture of which less than
+# VISIBLE_MIN of the path is left in a partial window is labelled stroke. All three networks see the same draws.
+PARTIAL_SHARE = 0.25
+TOTAL_SHIFT_SHARE = 0.70
+VISIBLE_MIN = 0.60
+STROKE = CLASSES.index("stroke")
+SHIFTS = (*WINDOW_SHIFTS, *PARTIAL_SHIFTS)
 
 
 class FloatLIF(FixedLIF):
@@ -149,25 +160,92 @@ def training_inputs(name, data, device):
     return torch.as_tensor(np.ascontiguousarray(x), device=device), mean, std
 
 
+def validation_inputs(name, windows, mean, std):
+    """The network inputs of the evaluation windows, shape (recordings * modes, ...)."""
+    if name == "GeoCNN":
+        raw = geo_features(windows.q6, windows.rates)
+        return np.clip((raw - mean) / std, -10.0, 10.0)
+    x = windows.q12.reshape(-1, 147, 6)
+    if name == "Direct CNN":
+        x = ((x.astype(np.float32) / Q12 - mean) / std).transpose(0, 2, 1)
+    return x
+
+
+@torch.inference_mode()
+def float_logits(model, device, x):
+    model.eval()
+    out = []
+    for start in range(0, len(x), BATCH_SIZE):
+        logits = model(torch.as_tensor(np.ascontiguousarray(x[start:start+BATCH_SIZE]), device=device))
+        if not torch.isfinite(logits).all():
+            raise RuntimeError("The network produced non-finite logits.")
+        out.append(logits.cpu())
+    return torch.cat(out)
+
+
 def float_adapter(name, model, device, mean, std):
-    @torch.inference_mode()
     def adapter(windows):
-        if name == "GeoCNN":
-            raw = geo_features(windows.q6, windows.rates)
-            x = np.clip((raw - mean) / std, -10.0, 10.0)
-        else:
-            x = windows.q12.reshape(-1, 147, 6)
-            if name == "Direct CNN":
-                x = ((x.astype(np.float32) / Q12 - mean) / std).transpose(0, 2, 1)
-        model.eval()
-        ids = []
-        for start in range(0, len(x), BATCH_SIZE):
-            logits = model(torch.as_tensor(np.ascontiguousarray(x[start:start+BATCH_SIZE]), device=device))
-            if not torch.isfinite(logits).all():
-                raise RuntimeError(f"{name} produced non-finite logits.")
-            ids.append(logits.argmax(dim=1).cpu().numpy())
-        return np.concatenate(ids).reshape(windows.q12.shape[:2])
+        logits = float_logits(model, device, validation_inputs(name, windows, mean, std))
+        return logits.argmax(dim=1).numpy().reshape(windows.q12.shape[:2])
     return adapter
+
+
+class Augmentation:
+    """Draws and tables of the shared window augmentation (see the constants above)."""
+    def __init__(self, data, geo_stats, device):
+        self.device = device
+        with np.load(data.dataset.path, allow_pickle=False) as arrays:
+            q6 = np.stack([arrays[f"{mode}_q6"][data.rows] for mode in data.dataset.modes], axis=1)
+            rates = arrays["nn_rate_hz"][data.rows]
+        n, modes = q6.shape[:2]
+        flat = q6.reshape(-1, 147, 6)
+        flat_rates = np.repeat(rates, modes)
+        _, _, mu, k = hardware_settings()
+        self.pad_q12 = normalize_q12(np.zeros(6, dtype=np.int64), mu, k)
+        # Share of the path that stays visible in the partial windows, from the full 147-point reconstruction.
+        pos = np.concatenate([geometry(flat[i:i + 512], flat_rates[i:i + 512]) for i in range(0, len(flat), 512)])
+        arc = np.c_[np.zeros(len(pos)), np.cumsum(np.linalg.norm(np.diff(pos, axis=1), axis=2), axis=1)]
+        length = np.maximum(arc[:, -1], 1e-12)
+        visible = [arc[:, 146 - s] / length if s > 0 else (arc[:, -1] - arc[:, -s]) / length for s in PARTIAL_SHIFTS]
+        self.visible = torch.as_tensor(np.stack(visible), device=device, dtype=torch.float32)
+        mean, std = geo_stats
+        features = [feature_windows(shifted_window(flat, s), flat_rates) for s in SHIFTS]
+        self.geo = torch.as_tensor(np.clip((np.stack(features) - mean) / std, -10.0, 10.0),
+                                   device=device, dtype=torch.float32)
+
+    @staticmethod
+    def draws(seed, steps):
+        """(use, window shift, partial shift) per batch element, identical for every network."""
+        generator = torch.Generator().manual_seed(seed + 1000)
+        for _ in range(steps):
+            u = torch.rand(BATCH_SIZE, generator=generator)
+            j = torch.randint(len(WINDOW_SHIFTS), (BATCH_SIZE,), generator=generator)
+            k = torch.randint(len(PARTIAL_SHIFTS), (BATCH_SIZE,), generator=generator)
+            yield u, j, k
+
+    def batch(self, name, x, labels, ix, draw, stats):
+        u, j, k = (t.to(self.device) for t in draw)
+        partial, shifted = u < PARTIAL_SHARE, u < TOTAL_SHIFT_SHARE
+        target = labels[ix]
+        geometric = (target > 0) & (target < STROKE)
+        target = torch.where(geometric & partial & (self.visible[k, ix] < VISIBLE_MIN), STROKE, target)
+        shift = torch.where(partial, torch.as_tensor(PARTIAL_SHIFTS, device=self.device)[k],
+                            torch.as_tensor(WINDOW_SHIFTS, device=self.device)[j])
+        if name == "GeoCNN":
+            table = torch.where(partial, len(WINDOW_SHIFTS) + k, j)
+            return torch.where(shifted[:, None, None], self.geo[table, ix], x[ix]), target
+        shift = torch.where(shifted, shift, 0)
+        window = x[ix]
+        steps = torch.arange(147, device=self.device)[None] - shift[:, None]
+        inside = (steps >= 0) & (steps < 147)
+        pad = torch.as_tensor(self.pad_q12, device=self.device).float()
+        if name == "Direct CNN":
+            mean, std = (torch.as_tensor(t, device=self.device) for t in stats)
+            pad = ((pad / Q12) - mean) / std
+            moved = torch.gather(window, 2, steps.clamp(0, 146)[:, None, :].expand(-1, 6, -1))
+            return torch.where(inside[:, None, :], moved, pad[None, :, None].to(window.dtype)), target
+        moved = torch.gather(window, 1, steps.clamp(0, 146)[:, :, None].expand(-1, -1, 6))
+        return torch.where(inside[:, :, None], moved, pad[None, None, :].to(window.dtype)), target
 
 
 def new_model(name):
@@ -179,7 +257,7 @@ def sync(device):
         torch.cuda.synchronize(device)
 
 
-def fit(name, seed, steps, data, x, device, *, benchmark=False, warmup=0):
+def fit(name, seed, steps, data, x, device, stats=None, augmentation=None, *, benchmark=False, warmup=0, monitor=None):
     torch.manual_seed(seed)
     model = new_model(name).to(device)
     model.train()
@@ -189,19 +267,33 @@ def fit(name, seed, steps, data, x, device, *, benchmark=False, warmup=0):
     sampler = data.sampler(seed, steps)
     stream_hash = hashlib.sha256()
     losses = torch.empty(steps, device=device)
+    hits = torch.empty(steps, device=device)
     elapsed_by_step = []
     sync(device)
     start = time.monotonic()
+    draws = augmentation.draws(seed, steps) if augmentation is not None else None
     for step, batch in enumerate(sampler, 1):
         stream_hash.update(np.asarray(batch, dtype="<i4").tobytes())
         ix = torch.as_tensor(batch, device=device)
         optimizer.zero_grad(set_to_none=True)
-        loss = F.cross_entropy(model(x[ix]), labels[ix])
+        if augmentation is None:
+            inputs, target = x[ix], labels[ix]
+        else:
+            draw = next(draws)
+            for t in draw:
+                stream_hash.update(t.numpy().tobytes())
+            inputs, target = augmentation.batch(name, x, labels, ix, draw, stats)
+        logits = model(inputs)
+        loss = F.cross_entropy(logits, target)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), CLIP_GRAD, error_if_nonfinite=True)
         optimizer.step()
         schedule.step()
         losses[step - 1] = loss.detach()
+        hits[step - 1] = (logits.detach().argmax(dim=1) == target).float().mean()
+        if monitor is not None and (step % 96 == 0 or step == steps):
+            monitor(step, model)
+            model.train()
         if benchmark or step % 96 == 0 or step == steps:
             sync(device)
             elapsed = time.monotonic() - start
@@ -221,8 +313,9 @@ def fit(name, seed, steps, data, x, device, *, benchmark=False, warmup=0):
                       mean_seconds_per_step=float(durations.mean()),
                       median_seconds_per_step=float(np.median(durations)),
                       p95_seconds_per_step=float(np.quantile(durations, .95)))
+    extra = {"accuracies": hits.cpu().tolist()} if monitor is not None else {}
     return model, {"losses": values, "source_draws": sampler.audit(),
-                   "sampler_indices_sha256": stream_hash.hexdigest(), **timing}
+                   "sampler_indices_sha256": stream_hash.hexdigest(), **timing, **extra}
 
 
 def matched_validation(data):
@@ -276,7 +369,10 @@ def config(args, data, device):
         "loss": "cross_entropy", "gradient_norm_clip": CLIP_GRAD,
         "source_fractions": FRACTIONS, "sampler": "SourceBatchSampler with per-source class quotas",
         "training_modes_in_sampler_order": data.dataset.modes,
-        "online_augmentation": None, "checkpoint": "final_step", "device": str(device),
+        "online_augmentation": {"window_shifts": WINDOW_SHIFTS, "partial_shifts": PARTIAL_SHIFTS,
+                                "partial_share": PARTIAL_SHARE, "shifted_share": TOTAL_SHIFT_SHARE - PARTIAL_SHARE,
+                                "padding": "zero motion in compensated Q6 units", "visible_path_min": VISIBLE_MIN,
+                                "label_below": "stroke"}, "checkpoint": "final_step", "device": str(device),
         "torch_version": str(torch.__version__), "intraop_threads": THREADS, "interop_threads": 1,
         "archive_sha256": V2_SHA256, "archive_export_fingerprints": data.dataset.export_fingerprints,
         "source_sha256": {str(p): digest(p) for p in (Path(__file__), WORK / "evaluate_standard.py",
@@ -291,6 +387,7 @@ def run_protocol(args, data, device, output):
     for name in CORES:
         print(f"Preparing {name} training inputs", flush=True)
         prepared[name] = training_inputs(name, data, device)
+    augmentation = Augmentation(data, prepared["GeoCNN"][1:], device)
     runs = []
     for seed in SEEDS:
         evaluation = None
@@ -298,7 +395,7 @@ def run_protocol(args, data, device, output):
         hashes = set()
         for name in CORES:
             x, mean, std = prepared[name]
-            model, history = fit(name, seed, args.steps, data, x, device)
+            model, history = fit(name, seed, args.steps, data, x, device, (mean, std), augmentation)
             parameters = sum(p.numel() for p in model.parameters() if p.requires_grad)
             stem = output / f"{SLUGS[name]}_seed{seed}"
             torch.save({"model_state_dict": model.state_dict(), "seed": seed, "network": name,
@@ -329,7 +426,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
     parser.add_argument("--output", type=Path, default=WORK / "results")
-    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="cpu",
+                        help="cpu is the tested, deterministic setting")
     parser.add_argument("--steps", type=int)
     parser.add_argument("--benchmark", action="store_true", help="Run an SNN timing pilot on training only")
     args = parser.parse_args()
@@ -352,7 +450,8 @@ def main():
     if args.benchmark:
         x, _, _ = training_inputs("SNN", data, device)
         _, timing = fit("SNN", 100, args.steps, data, x, device, benchmark=True, warmup=8)
-        write_json(output / "snn_benchmark.json", {"config": config(args, data, device), "seed": 100, **timing})
+        write_json(output / "snn_benchmark.json", {"config": {**config(args, data, device), "online_augmentation": None},
+                                                   "seed": 100, **timing})
         print({k: v for k, v in timing.items() if k != "losses"}, flush=True)
     else:
         run_protocol(args, data, device, output)

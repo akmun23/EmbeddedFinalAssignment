@@ -5,8 +5,8 @@ GeoCNN,unfiltered,idle,triangle,0
 GeoCNN,unfiltered,idle,circle,0
 GeoCNN,unfiltered,idle,stroke,0
 GeoCNN,unfiltered,square,idle,0
-GeoCNN,unfiltered,square,square,58
-GeoCNN,unfiltered,square,triangle,2
+GeoCNN,unfiltered,square,square,59
+GeoCNN,unfiltered,square,triangle,1
 GeoCNN,unfiltered,square,circle,0
 GeoCNN,unfiltered,square,stroke,0
 GeoCNN,unfiltered,triangle,idle,0
@@ -80,8 +80,8 @@ GeoCNN,pooled,idle,triangle,0
 GeoCNN,pooled,idle,circle,0
 GeoCNN,pooled,idle,stroke,0
 GeoCNN,pooled,square,idle,0
-GeoCNN,pooled,square,square,178
-GeoCNN,pooled,square,triangle,2
+GeoCNN,pooled,square,square,179
+GeoCNN,pooled,square,triangle,1
 GeoCNN,pooled,square,circle,0
 GeoCNN,pooled,square,stroke,0
 GeoCNN,pooled,triangle,idle,0
@@ -105,20 +105,20 @@ Direct CNN,unfiltered,idle,triangle,0
 Direct CNN,unfiltered,idle,circle,0
 Direct CNN,unfiltered,idle,stroke,0
 Direct CNN,unfiltered,square,idle,0
-Direct CNN,unfiltered,square,square,58
-Direct CNN,unfiltered,square,triangle,2
+Direct CNN,unfiltered,square,square,57
+Direct CNN,unfiltered,square,triangle,3
 Direct CNN,unfiltered,square,circle,0
 Direct CNN,unfiltered,square,stroke,0
 Direct CNN,unfiltered,triangle,idle,0
-Direct CNN,unfiltered,triangle,square,9
-Direct CNN,unfiltered,triangle,triangle,51
-Direct CNN,unfiltered,triangle,circle,0
+Direct CNN,unfiltered,triangle,square,6
+Direct CNN,unfiltered,triangle,triangle,53
+Direct CNN,unfiltered,triangle,circle,1
 Direct CNN,unfiltered,triangle,stroke,0
 Direct CNN,unfiltered,circle,idle,0
 Direct CNN,unfiltered,circle,square,0
 Direct CNN,unfiltered,circle,triangle,2
-Direct CNN,unfiltered,circle,circle,57
-Direct CNN,unfiltered,circle,stroke,1
+Direct CNN,unfiltered,circle,circle,58
+Direct CNN,unfiltered,circle,stroke,0
 Direct CNN,unfiltered,stroke,idle,0
 Direct CNN,unfiltered,stroke,square,0
 Direct CNN,unfiltered,stroke,triangle,0
@@ -130,14 +130,14 @@ Direct CNN,FIR,idle,triangle,0
 Direct CNN,FIR,idle,circle,0
 Direct CNN,FIR,idle,stroke,0
 Direct CNN,FIR,square,idle,0
-Direct CNN,FIR,square,square,58
-Direct CNN,FIR,square,triangle,2
+Direct CNN,FIR,square,square,55
+Direct CNN,FIR,square,triangle,5
 Direct CNN,FIR,square,circle,0
 Direct CNN,FIR,square,stroke,0
 Direct CNN,FIR,triangle,idle,0
-Direct CNN,FIR,triangle,square,3
-Direct CNN,FIR,triangle,triangle,57
-Direct CNN,FIR,triangle,circle,0
+Direct CNN,FIR,triangle,square,0
+Direct CNN,FIR,triangle,triangle,59
+Direct CNN,FIR,triangle,circle,1
 Direct CNN,FIR,triangle,stroke,0
 Direct CNN,FIR,circle,idle,0
 Direct CNN,FIR,circle,square,0
@@ -155,13 +155,13 @@ Direct CNN,IIR,idle,triangle,0
 Direct CNN,IIR,idle,circle,0
 Direct CNN,IIR,idle,stroke,0
 Direct CNN,IIR,square,idle,0
-Direct CNN,IIR,square,square,59
-Direct CNN,IIR,square,triangle,1
+Direct CNN,IIR,square,square,56
+Direct CNN,IIR,square,triangle,4
 Direct CNN,IIR,square,circle,0
 Direct CNN,IIR,square,stroke,0
 Direct CNN,IIR,triangle,idle,0
-Direct CNN,IIR,triangle,square,2
-Direct CNN,IIR,triangle,triangle,58
+Direct CNN,IIR,triangle,square,3
+Direct CNN,IIR,triangle,triangle,57
 Direct CNN,IIR,triangle,circle,0
 Direct CNN,IIR,triangle,stroke,0
 Direct CNN,IIR,circle,idle,0
@@ -180,20 +180,20 @@ Direct CNN,pooled,idle,triangle,0
 Direct CNN,pooled,idle,circle,0
 Direct CNN,pooled,idle,stroke,0
 Direct CNN,pooled,square,idle,0
-Direct CNN,pooled,square,square,175
-Direct CNN,pooled,square,triangle,5
+Direct CNN,pooled,square,square,168
+Direct CNN,pooled,square,triangle,12
 Direct CNN,pooled,square,circle,0
 Direct CNN,pooled,square,stroke,0
 Direct CNN,pooled,triangle,idle,0
-Direct CNN,pooled,triangle,square,14
-Direct CNN,pooled,triangle,triangle,166
-Direct CNN,pooled,triangle,circle,0
+Direct CNN,pooled,triangle,square,9
+Direct CNN,pooled,triangle,triangle,169
+Direct CNN,pooled,triangle,circle,2
 Direct CNN,pooled,triangle,stroke,0
 Direct CNN,pooled,circle,idle,0
 Direct CNN,pooled,circle,square,0
 Direct CNN,pooled,circle,triangle,4
-Direct CNN,pooled,circle,circle,175
-Direct CNN,pooled,circle,stroke,1
+Direct CNN,pooled,circle,circle,176
+Direct CNN,pooled,circle,stroke,0
 Direct CNN,pooled,stroke,idle,0
 Direct CNN,pooled,stroke,square,0
 Direct CNN,pooled,stroke,triangle,0
@@ -210,39 +210,39 @@ SNN,unfiltered,square,triangle,2
 SNN,unfiltered,square,circle,0
 SNN,unfiltered,square,stroke,0
 SNN,unfiltered,triangle,idle,0
-SNN,unfiltered,triangle,square,4
-SNN,unfiltered,triangle,triangle,55
-SNN,unfiltered,triangle,circle,1
+SNN,unfiltered,triangle,square,6
+SNN,unfiltered,triangle,triangle,54
+SNN,unfiltered,triangle,circle,0
 SNN,unfiltered,triangle,stroke,0
 SNN,unfiltered,circle,idle,0
 SNN,unfiltered,circle,square,0
-SNN,unfiltered,circle,triangle,2
-SNN,unfiltered,circle,circle,58
+SNN,unfiltered,circle,triangle,1
+SNN,unfiltered,circle,circle,59
 SNN,unfiltered,circle,stroke,0
-SNN,unfiltered,stroke,idle,1
+SNN,unfiltered,stroke,idle,0
 SNN,unfiltered,stroke,square,0
 SNN,unfiltered,stroke,triangle,0
 SNN,unfiltered,stroke,circle,0
-SNN,unfiltered,stroke,stroke,58
+SNN,unfiltered,stroke,stroke,59
 SNN,FIR,idle,idle,60
 SNN,FIR,idle,square,0
 SNN,FIR,idle,triangle,0
 SNN,FIR,idle,circle,0
 SNN,FIR,idle,stroke,0
 SNN,FIR,square,idle,0
-SNN,FIR,square,square,57
-SNN,FIR,square,triangle,3
+SNN,FIR,square,square,58
+SNN,FIR,square,triangle,2
 SNN,FIR,square,circle,0
 SNN,FIR,square,stroke,0
 SNN,FIR,triangle,idle,0
-SNN,FIR,triangle,square,0
-SNN,FIR,triangle,triangle,59
+SNN,FIR,triangle,square,1
+SNN,FIR,triangle,triangle,58
 SNN,FIR,triangle,circle,1
 SNN,FIR,triangle,stroke,0
 SNN,FIR,circle,idle,0
 SNN,FIR,circle,square,0
-SNN,FIR,circle,triangle,2
-SNN,FIR,circle,circle,58
+SNN,FIR,circle,triangle,1
+SNN,FIR,circle,circle,59
 SNN,FIR,circle,stroke,0
 SNN,FIR,stroke,idle,0
 SNN,FIR,stroke,square,0
@@ -255,19 +255,19 @@ SNN,IIR,idle,triangle,0
 SNN,IIR,idle,circle,0
 SNN,IIR,idle,stroke,0
 SNN,IIR,square,idle,0
-SNN,IIR,square,square,56
-SNN,IIR,square,triangle,4
+SNN,IIR,square,square,58
+SNN,IIR,square,triangle,2
 SNN,IIR,square,circle,0
 SNN,IIR,square,stroke,0
 SNN,IIR,triangle,idle,0
 SNN,IIR,triangle,square,0
-SNN,IIR,triangle,triangle,59
-SNN,IIR,triangle,circle,1
+SNN,IIR,triangle,triangle,60
+SNN,IIR,triangle,circle,0
 SNN,IIR,triangle,stroke,0
 SNN,IIR,circle,idle,0
 SNN,IIR,circle,square,0
-SNN,IIR,circle,triangle,2
-SNN,IIR,circle,circle,58
+SNN,IIR,circle,triangle,1
+SNN,IIR,circle,circle,59
 SNN,IIR,circle,stroke,0
 SNN,IIR,stroke,idle,0
 SNN,IIR,stroke,square,0
@@ -280,22 +280,22 @@ SNN,pooled,idle,triangle,0
 SNN,pooled,idle,circle,0
 SNN,pooled,idle,stroke,0
 SNN,pooled,square,idle,0
-SNN,pooled,square,square,171
-SNN,pooled,square,triangle,9
+SNN,pooled,square,square,174
+SNN,pooled,square,triangle,6
 SNN,pooled,square,circle,0
 SNN,pooled,square,stroke,0
 SNN,pooled,triangle,idle,0
-SNN,pooled,triangle,square,4
-SNN,pooled,triangle,triangle,173
-SNN,pooled,triangle,circle,3
+SNN,pooled,triangle,square,7
+SNN,pooled,triangle,triangle,172
+SNN,pooled,triangle,circle,1
 SNN,pooled,triangle,stroke,0
 SNN,pooled,circle,idle,0
 SNN,pooled,circle,square,0
-SNN,pooled,circle,triangle,6
-SNN,pooled,circle,circle,174
+SNN,pooled,circle,triangle,3
+SNN,pooled,circle,circle,177
 SNN,pooled,circle,stroke,0
-SNN,pooled,stroke,idle,1
+SNN,pooled,stroke,idle,0
 SNN,pooled,stroke,square,0
 SNN,pooled,stroke,triangle,0
 SNN,pooled,stroke,circle,0
-SNN,pooled,stroke,stroke,176
+SNN,pooled,stroke,stroke,177

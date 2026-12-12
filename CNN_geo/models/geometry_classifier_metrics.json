@@ -1,10 +1,10 @@
 {
- "seed": 8128,
- "validation_accuracy": 1.0,
- "validation_errors": 0,
- "shortest_correct_run": 32,
- "longest_wrong_run": 14,
- "missed": 0,
- "false_shapes": 0,
+ "seed": 1,
+ "validation_accuracy": 0.9988851727982163,
+ "validation_errors": 1,
+ "shortest_correct_run": 13,
+ "longest_wrong_run": 54,
+ "missed": 1,
+ "false_shapes": 1,
  "correct_runs": 540
 }

@@ -1,13 +1,13 @@
 {
-  "seed": 8128,
-  "validation_correct": 897,
-  "validation_n": 897,
+  "changed_vs_float": 143,
   "continuous_windows": 88032,
-  "changed_vs_float": 76,
-  "shortest_correct_run": 32,
-  "longest_wrong_run": 14,
-  "missed": 0,
-  "false_shapes": 0,
+  "false_shapes": 1,
   "geometric_runs": 540,
-  "threshold": 27
+  "longest_wrong_run": 54,
+  "missed": 1,
+  "seed": 1,
+  "shortest_correct_run": 15,
+  "threshold": 27,
+  "validation_correct": 896,
+  "validation_n": 897
 }

@@ -1,7 +1,6 @@
 {
   "model": "direct_mix_late_pointwise",
-  "seed": 44,
-  "epoch": 59,
+  "seed": 1,
   "parameter_count": 14208,
   "beta_q15": [
     28824,
@@ -9,46 +8,31 @@
     28824
   ],
   "threshold_q12": [
-    2237,
-    1101,
-    735
+    2478,
+    1221,
+    836
   ],
-  "checkpoint_sha256": "16e040c99c4909d88ba3895f5d3e604665f586729016f36a9e22f83b043c821a",
-  "golden_sha256": "da49113bb65c627c13d80ad0661a9601127c6217df2485bb49f7cba86443b550",
+  "checkpoint_sha256": "53a4dade785cd750277d6333d7dbe8316ea3a2cce602ac884e20b7e94cad79cc",
+  "golden_sha256": "37360f40445c5d478484e5bc254474cfbd7e39a24b738e23525498225889a9c0",
+  "weights_sha256": "7b1481893e50925c8b07fb4a41398be274d93e443aa994e57b23e4b5d24a4528",
   "modes": [
     "unfiltered",
     "FIR",
     "IIR"
   ],
   "vectors": 1500,
-  "validation_accuracy": 0.9866220735785953,
+  "validation_accuracy": 0.9810479375696767,
   "training_settings": {
-    "architecture": "direct_mix_late_pointwise",
-    "parameters": 14208,
-    "seed": 44,
-    "epochs": 60,
-    "steps": 48,
+    "recipe": "shared protocol",
+    "steps": 2880,
     "batch_size": 32,
-    "noise": 0.2,
-    "granularity": "sample",
-    "fractions": {
-      "O": 0.13333333333333336,
-      "A": 0.5333333333333334,
-      "S": 0.3333333333333333
-    },
-    "device": "cpu",
-    "threads": 2,
-    "logical_cpus": [
-      4,
-      5
-    ],
-    "beta_q15": 28824,
-    "dataset_fingerprints": {
-      "dataset.npz": "170d7ee9d75ab7ca7557bbd36fa8f67f2489693268fe00580cfca3d87411445c",
-      "manifest.csv": "07d2a070ba891f2f795b49f67c827b7a141432ea4d41268a676231cfd5f71f8c",
-      "normalization.json": "cfa1c1e9f55d3a429491daf6d1b4717ae499e6afaad5d11b75fc1180c0e1dbb3",
-      "export_config.json": "777110a3661911cd96c0c0c778a409e3b4779be919299b072fba86e2fecc2907",
-      "lineage.csv": "1ee2a7831665258f900fc88ebf38ef1dbd939984cb993bc98a3f390bf7b8e956"
-    }
-  }
+    "optimizer": "AdamW",
+    "initial_lr": 0.003,
+    "min_lr": 0.0002,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "augmentation": "shared window shifts and partial windows",
+    "arithmetic": "float training, Q12 rounding at export"
+  },
+  "updates": 2880
 }

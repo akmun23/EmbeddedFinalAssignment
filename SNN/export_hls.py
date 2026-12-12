@@ -51,7 +51,7 @@ def main():
         ck=torch.load(a.checkpoint,map_location="cpu",weights_only=True)
         model=DirectSNN()
         model.load_state_dict(ck["model"],strict=True)
-        meta={"checkpoint_sha256":digest(a.checkpoint),"epoch":ck.get("epoch"),"training_settings":ck.get("settings",{})}
+        meta={"checkpoint_sha256":digest(a.checkpoint),"seed":ck.get("seed"),"updates":ck.get("steps",ck.get("epoch")),"training_settings":ck.get("settings",{})}
     else:
         model=load_deployed(a.header)
         meta={"source_header_sha256":digest(a.header)}
